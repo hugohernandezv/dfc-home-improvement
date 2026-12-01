@@ -102,7 +102,7 @@ def thumb(s): return M[s]["thumb"]
 # Google tag (gtag.js) — Google Ads / Analytics
 # Cache-busting version for styles.css / *.js links. Bump on any CSS or JS change,
 # or browsers keep serving their cached copy (Caddy sends no Cache-Control).
-ASSET_VER = "20261120b"
+ASSET_VER = "20261201a"
 
 GTAG = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QRMHK61G1N"></script>
@@ -201,6 +201,25 @@ def tools_menu(prefix="", current=False):
         </div>
       </div>"""
 
+# ---------------------------------------------------------------- ABOUT MENU
+# The "About" dropdown in the desktop nav: Our Process, Service Areas and the
+# blog as a short list. Same open/close behaviour as Tools (hover or focus,
+# closed by default). The mobile menu lists these as plain links instead.
+ABOUT_KEYS = ("process", "areas", "blog")
+def about_menu(prefix="", current=""):
+    cur = ' current' if current in ABOUT_KEYS else ''
+    def item(href, label, key):
+        cls = ' class="current"' if key == current else ''
+        return f'<a href="{prefix}{href}"{cls}>{label}</a>'
+    return f"""<div class="nav-drop{cur}">
+        <button class="nav-drop-btn" type="button" aria-haspopup="true">About <i class="nav-caret" aria-hidden="true"></i></button>
+        <div class="nav-drop-menu nav-drop-menu--list">
+          {item("our-process.html", "Our Process", "process")}
+          {item("index.html#areas", "Service Areas", "areas")}
+          {item("blog/", "Blog", "blog")}
+        </div>
+      </div>"""
+
 # ---------------------------------------------------------------- HEADER
 def header(current):
     def link(href, label, key):
@@ -210,10 +229,8 @@ def header(current):
         link("new-construction.html", "New Construction", "new"),
         link("renovations.html", "Renovations", "ren"),
         link("portfolio.html", "Portfolio", "portfolio"),
-        link("our-process.html", "Our Process", "process"),
-        link("index.html#areas", "Service Areas", "areas"),
+        about_menu("", current),
         tools_menu("" , current == "tools"),
-        link("blog/", "Blog", "blog"),
         link("contact.html", "Contact", "contact"),
     ])
     m_nav = "\n        ".join([
@@ -223,8 +240,8 @@ def header(current):
         '<a href="portfolio.html">Portfolio</a>',
         '<a href="our-process.html">Our Process</a>',
         '<a href="index.html#areas">Service Areas</a>',
-        f'<a href="{AI_TOOL_PAGE}">AI Kitchen Inspiration</a>',
         '<a href="blog/">Blog</a>',
+        f'<a href="{AI_TOOL_PAGE}">AI Kitchen Inspiration</a>',
         '<a href="contact.html">Contact</a>',
     ])
     return f"""

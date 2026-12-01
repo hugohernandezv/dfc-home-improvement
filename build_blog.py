@@ -16,7 +16,7 @@ EMAIL = "admin@dfchomeimprovement.com"
 
 # Cache-busting version for styles.css / *.js links. Bump on any CSS or JS change,
 # or browsers keep serving their cached copy (Caddy sends no Cache-Control).
-ASSET_VER = "20261120b"
+ASSET_VER = "20261201a"
 
 GTAG = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QRMHK61G1N"></script>
@@ -120,7 +120,14 @@ HEADER = f"""<header class="site-header" id="siteHeader">
     <a href="/new-construction.html">New Construction</a>
     <a href="/renovations.html">Renovations</a>
     <a href="/portfolio.html">Portfolio</a>
-    <a href="/blog/" class="current">Blog</a>
+    <div class="nav-drop current">
+        <button class="nav-drop-btn" type="button" aria-haspopup="true">About <i class="nav-caret" aria-hidden="true"></i></button>
+        <div class="nav-drop-menu nav-drop-menu--list">
+          <a href="/our-process.html">Our Process</a>
+          <a href="/index.html#areas">Service Areas</a>
+          <a href="/blog/" class="current">Blog</a>
+        </div>
+      </div>
     <div class="nav-drop">
         <button class="nav-drop-btn" type="button" aria-haspopup="true">Tools <i class="nav-caret" aria-hidden="true"></i></button>
         <div class="nav-drop-menu nav-drop-menu--feature">
@@ -158,6 +165,8 @@ HEADER = f"""<header class="site-header" id="siteHeader">
     <a href="/new-construction.html">New Construction</a>
     <a href="/renovations.html">Renovations</a>
     <a href="/portfolio.html">Portfolio</a>
+    <a href="/our-process.html">Our Process</a>
+    <a href="/index.html#areas">Service Areas</a>
     <a href="/blog/">Blog</a>
     <a href="/ai-kitchen-inspiration.html">AI Kitchen Inspiration</a>
     <a href="/contact.html">Contact</a>

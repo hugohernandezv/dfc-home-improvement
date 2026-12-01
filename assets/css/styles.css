@@ -159,11 +159,11 @@ strong { color: var(--ink); font-weight: 600; }
 
 .nav { display: flex; align-items: center; gap: clamp(16px, 1.9vw, 36px); }
 .nav a, .nav-drop-btn, .header-phone { white-space: nowrap; }
-/* With eight menu items the phone number is the first thing to give way on
-   narrower laptops; it stays in the footer, the CTA band and the mobile bar. */
+/* The phone number is the first thing to give way on narrower laptops;
+   it stays in the footer, the CTA band and the mobile bar. */
 .header-cta { white-space: nowrap; }
 @media (max-width: 1366px) { .header-phone { display: none; } }
-/* Small laptops and landscape tablets: the full eight-item menu no longer fits
+/* Small laptops and landscape tablets: the full menu no longer fits
    beside the buttons, so switch to the compact header (Call / Text / menu). */
 @media (max-width: 1220px) {
   /* .site-header prefix: these must beat the base header rules further down */
@@ -239,6 +239,16 @@ strong { color: var(--ink); font-weight: 600; }
 .nf-cta svg { width: 15px; height: 15px; transition: transform .3s var(--ease); }
 .nav-feature:hover .nf-cta svg { transform: translateX(4px); }
 .nav-drop.current .nav-drop-btn { box-shadow: inset 0 -1.5px 0 currentColor; }
+/* "About" dropdown: a short list of plain links (Our Process, Service Areas, Blog) */
+.nav-drop-menu--list { min-width: 200px; padding: 8px; }
+.site-header .nav .nav-drop-menu--list a {
+  display: block; padding: 10px 14px; border-radius: 6px;
+  color: var(--ink); transition: background .2s, color .2s;
+}
+.nav .nav-drop-menu--list a::after { display: none; }
+.site-header .nav .nav-drop-menu--list a:hover,
+.site-header .nav .nav-drop-menu--list a:focus-visible { background: var(--paper-2); }
+.site-header .nav .nav-drop-menu--list a.current { color: var(--sage-deep); font-weight: 600; }
 
 .header-right { display: flex; align-items: center; gap: 22px; }
 .header-phone {
