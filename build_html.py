@@ -102,7 +102,7 @@ def thumb(s): return M[s]["thumb"]
 # Google tag (gtag.js) — Google Ads / Analytics
 # Cache-busting version for styles.css / *.js links. Bump on any CSS or JS change,
 # or browsers keep serving their cached copy (Caddy sends no Cache-Control).
-ASSET_VER = "20261201d"
+ASSET_VER = "20261201e"
 
 GTAG = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QRMHK61G1N"></script>
@@ -471,10 +471,27 @@ def build_index():
     </div>
   </section>
   <script src="assets/js/google.js?v={ASSET_VER}" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {{
+      var w = document.querySelector('.who-video'); if (!w) return;
+      var v = w.querySelector('video'), b = w.querySelector('.vid-play');
+      b.addEventListener('click', function () {{
+        w.classList.add('playing'); v.controls = true; v.play();
+        if (window.dfcTrack) window.dfcTrack('video_play', {{ video_title: 'How we work', link_location: 'who_we_are' }}, 'VideoPlay');
+      }});
+    }});
+  </script>
 
   <!-- WHO WE ARE (sage) -->
   <section class="section bg-sage who">
     <div class="wrap">
+      <div class="who-video reveal">
+        <video preload="none" playsinline poster="assets/video/dfc-how-we-work-poster.jpg?v={ASSET_VER}" aria-label="How DFC Home Improvement works, a 70 second video">
+          <source src="assets/video/dfc-how-we-work.mp4?v={ASSET_VER}" type="video/mp4">
+        </video>
+        <button class="vid-play" type="button" aria-label="Play the video: how we work"></button>
+        <span class="vid-cap">How we work · 1:10</span>
+      </div>
       <div class="split split--center">
         <div class="reveal">
           <p class="eyebrow">Who we are</p>
