@@ -582,6 +582,7 @@ body.menu-open { overflow: hidden; }
 .who-head { max-width: 1020px; margin-bottom: clamp(32px, 4.5vw, 60px); }
 .who-grid { display: grid; grid-template-columns: 2fr 1fr; gap: clamp(32px, 4.5vw, 72px); align-items: center; }
 .who-grid .body p + p { margin-top: 1.1em; }
+.who-ctas { margin-top: 2em; display: flex; flex-wrap: wrap; gap: 12px 14px; }
 /* white frame so the paper-toned video reads on sage */
 .who-video { position: relative; padding: clamp(6px, 0.7vw, 10px); background: #fff; border-radius: 8px; box-shadow: 0 34px 70px -40px rgba(13, 8, 5, 0.45); }
 .who-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 4px; background: var(--paper); }

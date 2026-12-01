@@ -102,7 +102,7 @@ def thumb(s): return M[s]["thumb"]
 # Google tag (gtag.js) — Google Ads / Analytics
 # Cache-busting version for styles.css / *.js links. Bump on any CSS or JS change,
 # or browsers keep serving their cached copy (Caddy sends no Cache-Control).
-ASSET_VER = "20261201h"
+ASSET_VER = "20261201i"
 
 GTAG = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QRMHK61G1N"></script>
@@ -500,7 +500,7 @@ def build_index():
         <div class="body reveal d1">
           <p>DFC Home Improvement is a Class A licensed general contractor and design-build specialist serving homeowners across Northern Virginia, including Fairfax, Arlington, Alexandria, Falls Church, Vienna and McLean, as well as Washington DC and the Richmond area. We handle kitchen and bathroom remodeling, whole-home renovations, additions and custom construction with one team coordinating the project from planning through final walkthrough.</p>
           <p>From 3D design and permitting to materials, construction and project management, the process stays with one accountable team so homeowners are not left coordinating multiple companies.</p>
-          <p style="margin-top:1.6em"><a class="link-arrow" href="renovations.html">Explore what we do {ARROW}</a></p>
+          <div class="who-ctas"><a class="btn btn--sage" href="ai-kitchen-inspiration.html">Preview your kitchen with AI</a><a class="btn" href="contact.html">Contact us</a></div>
         </div>
       </div>
     </div>
