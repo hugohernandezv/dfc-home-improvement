@@ -102,7 +102,7 @@ def thumb(s): return M[s]["thumb"]
 # Google tag (gtag.js) — Google Ads / Analytics
 # Cache-busting version for styles.css / *.js links. Bump on any CSS or JS change,
 # or browsers keep serving their cached copy (Caddy sends no Cache-Control).
-ASSET_VER = "20261201e"
+ASSET_VER = "20261201g"
 
 GTAG = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QRMHK61G1N"></script>
@@ -482,20 +482,19 @@ def build_index():
     }});
   </script>
 
-  <!-- WHO WE ARE (sage) -->
+  <!-- WHO WE ARE (sage): title across the top, then the "How we work" video (about 60%) with the text beside it -->
   <section class="section bg-sage who">
-    <div class="wrap">
-      <div class="who-video reveal">
-        <video preload="none" playsinline poster="assets/video/dfc-how-we-work-poster.jpg?v={ASSET_VER}" aria-label="How DFC Home Improvement works, a 70 second video">
-          <source src="assets/video/dfc-how-we-work.mp4?v={ASSET_VER}" type="video/mp4">
-        </video>
-        <button class="vid-play" type="button" aria-label="Play the video: how we work"></button>
-        <span class="vid-cap">How we work · 1:10</span>
+    <div class="wrap who-wrap">
+      <div class="who-head reveal">
+        <p class="eyebrow">Who we are</p>
+        <h2>A more deliberate way to build, remodel and invest in your home.</h2>
       </div>
-      <div class="split split--center">
-        <div class="reveal">
-          <p class="eyebrow">Who we are</p>
-          <h2>A more deliberate way to build, remodel and invest in your home.</h2>
+      <div class="who-grid">
+        <div class="who-video reveal">
+          <video preload="none" playsinline poster="assets/video/dfc-how-we-work-poster-v3.jpg?v={ASSET_VER}" aria-label="How DFC Home Improvement works, a 70 second video">
+            <source src="assets/video/dfc-how-we-work.mp4?v={ASSET_VER}" type="video/mp4">
+          </video>
+          <button class="vid-play" type="button" aria-label="Play the video: how we work"></button>
         </div>
         <div class="body reveal d1">
           <p>DFC Home Improvement is a Class A licensed general contractor and design-build specialist serving homeowners across Northern Virginia, including Fairfax, Arlington, Alexandria, Falls Church, Vienna and McLean, as well as Washington DC and the Richmond area. We handle kitchen and bathroom remodeling, whole-home renovations, additions and custom construction with one team coordinating the project from planning through final walkthrough.</p>

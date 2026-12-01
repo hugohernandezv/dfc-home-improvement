@@ -577,15 +577,23 @@ body.menu-open { overflow: hidden; }
    WHO WE ARE (sage)
    ============================================================ */
 .who .eyebrow { color: var(--accent-ink); }
-/* "How we work" video at the top of Who we are: white frame so the paper-toned video reads on sage */
-.who-video { position: relative; margin: 0 0 clamp(44px, 6vw, 80px); padding: clamp(6px, 0.8vw, 10px); background: #fff; border-radius: 8px; box-shadow: 0 34px 70px -40px rgba(13, 8, 5, 0.45); }
+/* Who we are: title across the top, then the "How we work" video (about 60%) with the text beside it */
+.who-wrap { max-width: 1600px; }
+.who-head { max-width: 1020px; margin-bottom: clamp(32px, 4.5vw, 60px); }
+.who-grid { display: grid; grid-template-columns: 2fr 1fr; gap: clamp(32px, 4.5vw, 72px); align-items: center; }
+.who-grid .body p + p { margin-top: 1.1em; }
+/* white frame so the paper-toned video reads on sage */
+.who-video { position: relative; padding: clamp(6px, 0.7vw, 10px); background: #fff; border-radius: 8px; box-shadow: 0 34px 70px -40px rgba(13, 8, 5, 0.45); }
 .who-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 4px; background: var(--paper); }
-.who-video .vid-play { position: absolute; left: 50%; top: 50%; width: clamp(64px, 7vw, 96px); aspect-ratio: 1; border: 0; border-radius: 50%; background: var(--accent); cursor: pointer; transform: translate(-50%, -50%); box-shadow: 0 18px 40px -14px rgba(13, 8, 5, 0.55), 0 0 0 10px rgba(255, 255, 255, 0.35); display: flex; align-items: center; justify-content: center; transition: transform 0.35s var(--ease), background 0.35s var(--ease); }
-.who-video .vid-play::before { content: ""; margin-left: 4px; border-style: solid; border-width: 0.62em 0 0.62em 1em; border-color: transparent transparent transparent #fff; font-size: clamp(18px, 2vw, 26px); }
+/* a big centred play button with a soft pulse: it should read as a video at a glance */
+.who-video .vid-play { position: absolute; left: 50%; top: 50%; width: clamp(72px, 7vw, 124px); aspect-ratio: 1; border: 0; padding: 0; border-radius: 50%; background: var(--accent); cursor: pointer; transform: translate(-50%, -50%); box-shadow: 0 20px 44px -14px rgba(13, 8, 5, 0.6), 0 0 0 10px rgba(255, 255, 255, 0.28); display: flex; align-items: center; justify-content: center; transition: transform 0.35s var(--ease), background 0.35s var(--ease); }
+.who-video .vid-play::before { content: ""; margin-left: 5px; border-style: solid; border-width: 0.62em 0 0.62em 1em; border-color: transparent transparent transparent #fff; font-size: clamp(20px, 1.9vw, 32px); }
+.who-video .vid-play::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.75); animation: vidPulse 2.6s var(--ease) infinite; pointer-events: none; }
+@keyframes vidPulse { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.7); opacity: 0; } }
 .who-video .vid-play:hover, .who-video .vid-play:focus-visible { background: var(--accent-ink); transform: translate(-50%, -50%) scale(1.06); }
-.who-video .vid-cap { position: absolute; left: clamp(16px, 2.4vw, 34px); bottom: clamp(16px, 2.4vw, 34px); padding: 0.55em 1em; border-radius: 999px; background: rgba(255, 255, 255, 0.94); color: var(--ink); font-size: clamp(12px, 1vw, 14px); font-weight: 600; letter-spacing: 0.06em; pointer-events: none; }
-.who-video.playing .vid-play, .who-video.playing .vid-cap { display: none; }
-@media (prefers-reduced-motion: reduce) { .who-video .vid-play { transition: none; } }
+.who-video.playing .vid-play { display: none; }
+@media (max-width: 1180px) { .who-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .who-video .vid-play { transition: none; } .who-video .vid-play::after { animation: none; display: none; } }
 
 /* ============================================================
    SERVICE PILLARS (2-up large cards)
