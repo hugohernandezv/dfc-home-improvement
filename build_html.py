@@ -102,7 +102,7 @@ def thumb(s): return M[s]["thumb"]
 # Google tag (gtag.js) — Google Ads / Analytics
 # Cache-busting version for styles.css / *.js links. Bump on any CSS or JS change,
 # or browsers keep serving their cached copy (Caddy sends no Cache-Control).
-ASSET_VER = "20261201g"
+ASSET_VER = "20261201h"
 
 GTAG = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QRMHK61G1N"></script>
@@ -494,6 +494,7 @@ def build_index():
           <video preload="none" playsinline poster="assets/video/dfc-how-we-work-poster-v3.jpg?v={ASSET_VER}" aria-label="How DFC Home Improvement works, a 70 second video">
             <source src="assets/video/dfc-how-we-work.mp4?v={ASSET_VER}" type="video/mp4">
           </video>
+          <span class="vid-tag" aria-hidden="true">How we work</span>
           <button class="vid-play" type="button" aria-label="Play the video: how we work"></button>
         </div>
         <div class="body reveal d1">
