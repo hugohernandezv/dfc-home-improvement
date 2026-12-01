@@ -162,10 +162,10 @@ strong { color: var(--ink); font-weight: 600; }
 /* The phone number is the first thing to give way on narrower laptops;
    it stays in the footer, the CTA band and the mobile bar. */
 .header-cta { white-space: nowrap; }
-@media (max-width: 1460px) { .header-phone { display: none; } }
+@media (max-width: 1500px) { .header-phone { display: none; } }
 /* Small laptops and landscape tablets: the full menu no longer fits
    beside the buttons, so switch to the compact header (Call / Text / menu). */
-@media (max-width: 1260px) {
+@media (max-width: 1140px) {
   /* .site-header prefix: these must beat the base header rules further down */
   .site-header .nav, .site-header .header-cta, .site-header .header-fin, .site-header .header-portal { display: none; }
   .site-header .header-quick { display: inline-flex; }
@@ -368,6 +368,15 @@ body.menu-open .site-header .brand .mark-black { display: none; }
 body.menu-open .site-header .nav-toggle span { background: #fff; }
 body.menu-open .site-header .header-quick { color: #fff; border-color: rgba(255,255,255,.6); }
 body.menu-open .site-header .header-quick[href^="tel:"] { background: #fff; border-color: #fff; color: var(--ink); }
+/* Narrow laptops (and wide screens with a browser sidebar): keep the full menu
+   by tightening the header instead of switching to the phone header early. */
+@media (min-width: 1141px) and (max-width: 1360px) {
+  .site-header { padding-inline: 32px; gap: 20px; }
+  .site-header .nav { gap: 20px; }
+  .site-header .nav a, .site-header .nav-drop-btn { font-size: 0.92rem; }
+  .site-header .header-right { gap: 16px; }
+  .site-header .header-fin > a, .site-header .header-cta { padding: 0.78em 1.1em; letter-spacing: 0.1em; }
+}
 
 .nav-toggle { display: none; flex-direction: column; justify-content: center; gap: 6px; width: 46px; height: 46px; border: 0; background: transparent; padding: 0; }
 .nav-toggle span { display: block; width: 28px; height: 2px; background: #fff; margin-left: auto; transition: transform .4s var(--ease), opacity .3s, background .3s; }
