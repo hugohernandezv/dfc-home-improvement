@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Social Media Calendar, Dec 15 to Jan 13 | DFC Home Improvement</title>
+<meta name="theme-color" content="#313d2c">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0805; --ink-soft:rgba(13,8,5,.70); --ink-mute:rgba(13,8,5,.52);
+  --paper:#f5f1ea; --white:#fff; --line:rgba(13,8,5,.14); --line-soft:rgba(13,8,5,.08);
+  --accent:#9a6e4c; --accent-ink:#7c573a; --sage-soft:#e9ede3; --sage:#7b8a70; --sage-deep:#313d2c;
+  --head:"Urbanist",system-ui,-apple-system,sans-serif; --sans:"DM Sans",system-ui,-apple-system,sans-serif;
+  --gutter:clamp(20px,5vw,72px);
+  /* pillars */
+  --p-spot:#9a6e4c; --p-tips:#313d2c; --p-season:#b08a3e; --p-3d:#4f6b80; --p-story:#a65a4a; --p-build:#6f6a63; --p-style:#7b8a70;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:-.01em;line-height:1.12;margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gutter)}
+.eyebrow{font:600 12px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+
+/* header band: real DFC kitchen behind a directional sage scrim */
+.top{position:relative;color:#fff;background:var(--sage-deep);overflow:hidden}
+.top-bg{position:absolute;inset:0;background:url(assets/img/kitchen-monteiro-ave.jpg) center 55%/cover no-repeat}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(28,36,25,.95) 0%,rgba(28,36,25,.86) 42%,rgba(28,36,25,.45) 75%,rgba(28,36,25,.25) 100%)}
+.top .wrap{position:relative;z-index:1;padding-top:34px;padding-bottom:clamp(48px,7vw,84px)}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:clamp(40px,6vw,72px)}
+.top-bar img{height:76px;width:auto}
+.private{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 14px;color:rgba(255,255,255,.85)}
+.top .eyebrow{color:#e7cdb5}
+.top h1{font-size:clamp(34px,5vw,60px);max-width:15em}
+.top h1 em{font-style:italic;color:#e7cdb5;font-weight:500}
+.top .lead{max-width:40em;margin:20px 0 0;color:rgba(255,255,255,.82);font-size:clamp(16px,1.4vw,18px)}
+.stats{display:flex;flex-wrap:wrap;gap:18px 44px;margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18);max-width:980px}
+.stat b{display:block;font:600 clamp(28px,3vw,38px)/1 var(--head);color:#fff}
+.stat span{display:block;margin-top:8px;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.66)}
+
+section{padding:clamp(56px,7vw,96px) 0}
+.sec-head{max-width:760px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(28px,3.2vw,40px)}
+.sec-head p{color:var(--ink-soft);margin:14px 0 0}
+
+/* how it works */
+.how{background:var(--white)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{background:var(--paper);border-radius:10px;padding:26px 24px 24px;border:1px solid var(--line-soft)}
+.step .no{font:600 13px/1 var(--head);letter-spacing:.12em;color:var(--accent)}
+.step h3{font-size:20px;margin:14px 0 8px}
+.step p{margin:0;color:var(--ink-soft);font-size:15px}
+.step.now{background:var(--sage-deep);color:#fff;border-color:var(--sage-deep)}
+.step.now p{color:rgba(255,255,255,.78)}
+.step.now .no{color:#e7cdb5}
+
+/* made from */
+.made{background:var(--sage-soft)}
+.made-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px}
+.made-card{background:var(--white);border-radius:10px;padding:28px 26px;border:1px solid var(--line-soft)}
+.made-card .ico{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;background:var(--sage-soft);color:var(--sage-deep);margin-bottom:16px}
+.made-card .ico svg{width:24px;height:24px}
+.made-card h3{font-size:20px;margin-bottom:8px}
+.made-card .share{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.made-card p{margin:0;color:var(--ink-soft);font-size:15px}
+.made-card ul{margin:12px 0 0;padding:0;list-style:none;font-size:15px;color:var(--ink-soft)}
+.made-card li{padding:6px 0 6px 20px;position:relative;border-top:1px solid var(--line-soft)}
+.made-card li::before{content:"";position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+/* pillars legend */
+.pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:10px}
+.pill{display:flex;gap:14px;align-items:flex-start;background:var(--white);border:1px solid var(--line-soft);border-radius:10px;padding:16px 18px}
+.pill i{flex:none;width:12px;height:12px;border-radius:3px;margin-top:6px;background:var(--c)}
+.pill b{font:600 16px/1.3 var(--head)}
+.pill b small{font:500 13px var(--sans);color:var(--ink-mute);margin-left:6px}
+.pill p{margin:3px 0 0;font-size:14px;color:var(--ink-soft);line-height:1.45}
+
+/* month grid */
+.cal{background:var(--paper)}
+.rounds{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0 0 18px;font-size:14px;color:var(--ink-soft)}
+.rounds span{display:inline-flex;align-items:center;gap:8px}
+.rounds i{width:14px;height:14px;border-radius:3px;border:1px solid var(--line);background:var(--white)}
+.rounds i.r2{background:repeating-linear-gradient(135deg,#fff 0 5px,#efe9df 5px 10px)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);padding:0 4px 6px}
+.cell{position:relative;min-height:118px;background:var(--white);border:1px solid var(--line-soft);border-radius:8px;padding:10px 10px 10px 12px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;overflow:hidden}
+.cell::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.cell.r2{background:repeating-linear-gradient(135deg,#fff 0 7px,#faf7f2 7px 14px)}
+a.cell:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(13,8,5,.35);border-color:var(--line)}
+.cell .d{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font:600 15px/1 var(--head)}
+.cell .d small{font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.cell .p{font:600 10px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.cell .t{font-size:13px;line-height:1.35;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cell .av{position:absolute;right:8px;bottom:8px;font:600 9px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;background:var(--sage-soft);color:var(--sage-deep);border-radius:4px;padding:4px 5px}
+.cell.off{background:transparent;border:1px dashed var(--line-soft);min-height:0}
+.cell.off::before{display:none}
+.cell.off .d{color:var(--ink-mute);font-weight:500}
+
+/* day cards */
+.days{background:var(--white)}
+.round-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding-bottom:16px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.round-head h2{font-size:clamp(24px,2.6vw,32px)}
+.round-head p{margin:0;color:var(--ink-soft);font-size:15px}
+.round + .round{margin-top:64px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{display:grid;grid-template-columns:128px 1fr;gap:20px;background:var(--paper);border:1px solid var(--line-soft);border-radius:12px;padding:16px;scroll-margin-top:24px;transition:box-shadow .3s ease}
+.card:target{box-shadow:0 0 0 2px var(--accent)}
+.thumb{position:relative;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:var(--sage-deep);display:flex;flex-direction:column;gap:2px}
+.thumb .im{position:relative;flex:1;min-height:0}
+.thumb .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .im span{position:absolute;left:6px;bottom:6px;font:600 9px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(13,8,5,.6);padding:4px 6px;border-radius:3px}
+.thumb.tile{align-items:center;justify-content:center;text-align:center;color:#fff;padding:14px;background:var(--c)}
+.thumb.tile svg{width:34px;height:34px;opacity:.95}
+.thumb.tile img.mark{width:56px;height:auto}
+.thumb.tile b{display:block;margin-top:12px;font:600 11px/1.35 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.card .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:10px}
+.card .date{font:600 15px/1 var(--head);margin-right:4px}
+.chip{font:600 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:6px 9px;white-space:nowrap}
+.chip.pl{color:#fff;background:var(--c)}
+.chip.st{background:var(--white);border:1px solid var(--line);color:var(--ink-soft)}
+.chip.st.ready{background:#e3efdc;border-color:#b9d1ab;color:#2f5a22}
+.chip.st.needs{background:#f6e7da;border-color:#e2c4a8;color:var(--accent-ink)}
+.card h3{font-size:19px;line-height:1.25;margin-bottom:8px}
+.card p{margin:0;font-size:15px;color:var(--ink-soft)}
+.card .from{margin-top:10px;font-size:13px;color:var(--ink-mute)}
+.card .from b{font-weight:600;color:var(--ink-soft)}
+
+/* closing note */
+.next{background:var(--sage-deep);color:#fff}
+.next .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.next h2{font-size:clamp(26px,3vw,36px)}
+.next .eyebrow{color:#e7cdb5}
+.next p{margin:0 0 14px;color:rgba(255,255,255,.8)}
+.next ul{margin:0;padding:0;list-style:none}
+.next li{padding:14px 0;border-top:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.85)}
+.next li b{color:#fff;font-weight:600}
+footer{background:#14100c;color:rgba(255,255,255,.6);font-size:13px;padding:22px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+footer a{color:rgba(255,255,255,.8);text-decoration:none}
+footer a:hover{color:#fff}
+
+/* fade up */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}a.cell:hover{transform:none}}
+
+@media (max-width:1100px){.steps{grid-template-columns:repeat(2,1fr)}.made-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.next .wrap{grid-template-columns:1fr;gap:20px}}
+@media (max-width:760px){
+  .grid{gap:4px}
+  .cell{min-height:64px;padding:8px 6px 8px 9px;gap:4px}
+  .cell::before{width:3px}
+  .cell .t,.cell .av{display:none}
+  .cell .p{font-size:0}
+  .cell .p::before{content:"";display:block;width:10px;height:10px;border-radius:50%;background:var(--c)}
+  .cell .d{font-size:14px;flex-direction:column;align-items:flex-start;gap:3px}
+  .dow{font-size:10px;letter-spacing:.06em;padding:0 2px 4px}
+  .steps{grid-template-columns:1fr}
+  .card{grid-template-columns:96px 1fr;gap:14px;padding:14px}
+  .top-bar img{height:58px}
+  .top::after{background:linear-gradient(180deg,rgba(28,36,25,.86) 0%,rgba(28,36,25,.92) 100%)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px}
+}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="top-bar">
+      <img src="assets/logo/dfc-logo-white.png" alt="DFC Home Improvement" width="58" height="76">
+      <span class="private">Private review page</span>
+    </div>
+    <p class="eyebrow">TikTok · Instagram Reels · Facebook Reels</p>
+    <h1>Your first 30 days of videos, <em>December 15 to January 13</em></h1>
+    <p class="lead">One short vertical video every day. Below is the plan for each day: the topic, what it shows and what we make it from. Please look over the topics and reply to our email with anything you want to change, swap or add.</p>
+    <div class="stats">
+      <div class="stat"><b>30</b><span>Videos, one a day</span></div>
+      <div class="stat"><b>17</b><span>December videos, round 1</span></div>
+      <div class="stat"><b>13</b><span>January topics, round 2</span></div>
+      <div class="stat"><b>3</b><span>Platforms per video</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="how">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">How this month works</p>
+      <h2>You approve everything before it posts</h2>
+      <p>Each video runs about 20 to 45 seconds, vertical, with captions on screen. The same video goes to TikTok, Instagram Reels and Facebook Reels, and every one comes with its caption, keywords and hashtags written for you.</p>
+    </div>
+    <div class="steps">
+      <div class="step now rv"><div class="no">01 · NOW</div><h3>Review the topics</h3><p>Look over the days below and reply with any changes. Swap, cut or add anything you like.</p></div>
+      <div class="step rv"><div class="no">02</div><h3>We make the videos</h3><p>We produce the videos in weekly batches and send each batch for your approval a few days before it posts.</p></div>
+      <div class="step rv"><div class="no">03</div><h3>You post, for now</h3><p>Until the Page and Instagram access is set up, approved videos go in your Drive folder with the caption and hashtags ready to paste.</p></div>
+      <div class="step rv"><div class="no">04</div><h3>We take over posting</h3><p>Once access is in place, we schedule and post every video for you, every day.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="made">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">What the videos are made from</p>
+      <h2>Your own projects, your own people</h2>
+      <p>Almost the whole month comes from the media you shared with us. Real projects make the strongest videos, so that is where we start.</p>
+    </div>
+    <div class="made-grid">
+      <div class="made-card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 21v-6h4v6"/></svg></div>
+        <p class="share">27 of 30 videos</p>
+        <h3>Your projects and footage</h3>
+        <ul>
+          <li>Before, 3D design and finished photos of your projects</li>
+          <li>Homeowner interviews and the porch testimonial</li>
+          <li>Brian's videos and your finished reels</li>
+          <li>Jobsite photos and footage, drone shots and 3D renders</li>
+        </ul>
+      </div>
+      <div class="made-card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></svg></div>
+        <p class="share">3 videos, from January 6</p>
+        <h3>An AI avatar of Brian</h3>
+        <p>Brian records one short clip on camera so we can build his avatar, and he approves every script before we make the video. TikTok asks for an AI label on these, and we add it.</p>
+      </div>
+      <div class="made-card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <p class="share">Always labeled</p>
+        <h3>AI design ideas</h3>
+        <p>When a video shows an AI kitchen preview from your website tool, it is labeled as a design idea. Your concept ad visuals are never shown as finished DFC projects.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cal" id="calendar">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">The calendar</p>
+      <h2>December 15 to January 13</h2>
+      <p>Each color is a type of video, so the feed never repeats itself two days in a row. Tap a day to read its plan.</p>
+    </div>
+    <div class="pillars rv" id="pillars"></div>
+    <div class="rounds rv" style="margin-top:34px">
+      <span><i></i>December 15 to 31: in production now</span>
+      <span><i class="r2"></i>January 1 to 13: topics for your review</span>
+    </div>
+    <div class="grid rv" id="grid" aria-label="Calendar of daily videos"></div>
+  </div>
+</section>
+
+<section class="days">
+  <div class="wrap" id="rounds"></div>
+</section>
+
+<section class="next">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">What we need from you</p>
+      <h2>Three small things to keep the month on track</h2>
+    </div>
+    <div>
+      <ul>
+        <li><b>Your notes on the topics.</b> Reply to our email with any day you want to change. Any day you do not mention stays as planned.</li>
+        <li><b>A short recording of Brian</b> for the avatar, before the end of December, so the January tips videos are ready on time. We will send simple instructions.</li>
+        <li><b>The Page and Instagram access</b>, when you have a moment. Until then, you post from the Drive folder.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Prepared for DFC Home Improvement · Private page, not listed on your website or in search</span>
+    <a href="https://icreateyoursite.com" target="_blank" rel="noopener">Prepared by iCreate Your Site</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var P = {
+    spot:   {n:'Project spotlight', c:'var(--p-spot)',   d:'One finished DFC project, from before to the reveal.'},
+    tips:   {n:"Brian's tips",      c:'var(--p-tips)',   d:'Brian answers the questions homeowners ask before they hire.'},
+    season: {n:'Seasonal', c:'var(--p-season)', d:'Timely topics: winter, the holidays and planning the new year.'},
+    d3:     {n:'Design in 3D',      c:'var(--p-3d)',     d:'The 3D design next to the finished room. Your strongest difference.'},
+    story:  {n:'Client stories',    c:'var(--p-story)',  d:'Homeowners talking about DFC in their own words.'},
+    build:  {n:'Behind the build',  c:'var(--p-build)',  d:'The jobsite, mid-project: how the work gets done.'},
+    style:  {n:'Style guide',       c:'var(--p-style)',  d:'Finishes and pairings that work, shown in DFC kitchens.'}
+  };
+  var I = {
+    video:'<path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.87a.5.5 0 0 0-.75-.43L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+    spark:'<path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/>',
+    hammer:'<path d="m15 12-8.37 8.37a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.91-1.91A2 2 0 0 1 19 8.17V7l-2.26-2.26a6 6 0 0 0-4.2-1.76L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.17a2 2 0 0 1 1.41.59L18.5 14.5"/>',
+    wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>'
+  };
+  var A = 'assets/', PR = A+'process/';
+  // kind: img = photos (stacked when more than one), tile = icon tile
+  var D = [
+    // ---- Round 1: December
+    ['2026-12-15','story','“It was like building a Lego set, for real.”','The porch and deck family on watching their project come together, on time and even in the rain, over footage of the finished porch.','The porch testimonial and job footage','ready',{img:[[A+'social-calendar/porch-client.jpg']]}],
+    ['2026-12-16','d3','We built it in 3D first','White and Navy Chef’s Kitchen: the before, the 3D design and the finished kitchen, blending one into the next.','Your before, 3D and finished photos','prod',{img:[[PR+'p06-before.jpg','Before'],[PR+'p06-3d.jpg','3D'],[PR+'p06-final.jpg','Finished']]}],
+    ['2026-12-17','build','Adding a second storey to a brick rambler','The addition going up, start to finish, in a fast sequence of progress photos.','Construction progress photos','prod',{tile:'hammer',t:'Progress photos'}],
+    ['2026-12-18','tips','What homeowners think vs. reality','Brian on why a bathroom remodel is more than taking things out and putting them back in.','Brian’s video, cut vertical with captions','prod',{tile:'video',t:'Brian on camera'}],
+    ['2026-12-19','spot','The geometric backsplash kitchen','Monteiro Ave, Richmond: a dated, closed-off kitchen turned bright, with a charcoal island and a bold black-and-white backsplash.','Your before and finished photos','prod',{img:[[PR+'p01-before.jpg','Before'],[PR+'p01-final.jpg','Finished']]}],
+    ['2026-12-20','season','Before the hard freeze','Quick winter checks for exposed pipes, ice dams and icy steps and decks, from your blog post on freeze protection.','Your blog post and project photos','prod',{img:[[A+'img/outdoor-polecat-patio-2.jpg']]}],
+    ['2026-12-21','story','“This is my forever home.”','A homeowner on why she finally remodeled her kitchen and bathroom, and how it turned out.','Her interview and the finished kitchen','prod',{img:[[A+'social-calendar/homeowner-kitchen.jpg']]}],
+    ['2026-12-23','style','Warm wood with crisp white','Warm Shaker Kitchen: designed in 3D with a white marble island, then built with a wood butcher-block island when the owners wanted more warmth.','Your 3D and finished photos','prod',{img:[[PR+'p04-3d.jpg','3D'],[PR+'p04-final.jpg','Finished']]}],
+    ['2026-12-22','season','What your kitchen told you this holiday','The signs a kitchen is ready for a remodel, from your Thanksgiving blog post, shown over real DFC kitchens.','Your blog post and kitchen photos','prod',{img:[[A+'img/kitchen-channing-street.jpg']]}],
+    ['2026-12-24','season','Happy holidays from DFC','A short holiday greeting over a few seconds of your favorite finished rooms.','Your logo reel and project photos','prod',{tile:'mark',t:'Holiday greeting'}],
+    ['2026-12-25','spot','Five details we love','Close-ups only: a marble waterfall island, a brass bridge faucet, the geometric backsplash, a gold pot filler and statement pendants.','Your finished photos','prod',{img:[[PR+'p11-final.jpg'],[PR+'p01-final-2.jpg'],[PR+'p09-final-2.jpg']]}],
+    ['2026-12-27','spot','The Ginger custom build','The new build from the 3D design to the drone shots of the real thing.','Your 3D renders, photos and drone shots','prod',{img:[[A+'img/3d-ginger-1-thumb.jpg','3D design']]}],
+    ['2026-12-26','tips','Renovate or build new?','Brian on what drives the cost of each: tying an addition into an existing house versus land clearing and site work on a new build.','Brian’s video, cut vertical with captions','prod',{tile:'video',t:'Brian on camera'}],
+    ['2026-12-29','spot','Before and after','A fast run of before-and-after reveals, recut for vertical with captions.','Your finished before-and-after reels','prod',{img:[[PR+'p03-before.jpg','Before'],[PR+'p03-final.jpg','Finished']]}],
+    ['2026-12-28','d3','Sunroom addition and deck, in 3D','A slow walk through the 3D design of a sunroom addition and deck.','Your 3D renders','prod',{img:[[A+'img/3d-sunroom-deck-1-thumb.jpg','3D'],[A+'img/3d-sunroom-deck-2-thumb.jpg','3D']]}],
+    ['2026-12-30','season','Want a spring remodel? It starts in winter','Design, 3D and permits happen over the winter, so the build can start in spring.','Your winter remodeling blog post and 3D renders','prod',{img:[[A+'img/3d-covered-patio-1-thumb.jpg','3D design']]}],
+    ['2026-12-31','spot','A year of DFC projects','One quick shot from each project, cut to music, to close out the year.','Your finished photos and footage','prod',{img:[[PR+'p06-final.jpg'],[PR+'p02-final.jpg'],[PR+'p10-final.jpg']]}],
+    // ---- Round 2: January
+    ['2027-01-01','season','New year, new plans: how we work','A vertical cut of the new “How we work” video from your homepage.','The homepage video','review',{img:[[A+'video/dfc-how-we-work-poster-v3.jpg']]}],
+    ['2027-01-03','season','Financing with a soft credit check','Planning a project this year? Checking your financing options will not affect your credit score.','Text on screen over your project photos','review',{tile:'wallet',t:'Financing'}],
+    ['2027-01-02','story','A pot filler for the puppy','A fun moment from a homeowner interview: the pot filler she uses for her dog’s water bowl.','Her interview and kitchen footage','review',{img:[[A+'social-calendar/homeowner-pot-filler.jpg']]}],
+    ['2027-01-04','build','Week one of a remodel','What the first days of a remodel look like on site.','Your jobsite footage','review',{tile:'hammer',t:'Jobsite footage'}],
+    ['2027-01-05','style','Three kitchen pairings that last','White with navy, white with charcoal and white with soft gray, each shown in a DFC kitchen.','Your finished photos','review',{img:[[PR+'p06-final.jpg','Navy'],[PR+'p01-final.jpg','Charcoal'],[PR+'p09-final.jpg','Soft gray']]}],
+    ['2027-01-06','tips','What decides how long a remodel takes','Brian’s avatar on the four steps, design and 3D, permits, materials and construction, from your remodel timeline blog post.','AI avatar of Brian','needs',{tile:'spark',t:'AI avatar of Brian'}],
+    ['2027-01-07','spot','The marble spa bath','Monteiro Ave, Richmond: a cramped bath rebuilt as a marble spa with a soaking tub and a glass walk-in shower.','Your before, 3D and finished photos','review',{img:[[PR+'p02-before.jpg','Before'],[PR+'p02-3d.jpg','3D'],[PR+'p02-final.jpg','Finished']]}],
+    ['2027-01-08','tips','Deck pro tips','Your deck pro tips video, recut for vertical with captions.','Your finished deck tips video','review',{img:[[A+'img/outdoor-15th-street-deck-thumb.jpg']]}],
+    ['2027-01-09','d3','Classic White and Gray: from 3D to real','White cabinets, a soft-gray island and warm wood floors, shown in 3D and then finished.','Your 3D and finished photos','review',{img:[[PR+'p09-3d.jpg','3D'],[PR+'p09-final.jpg','Finished']]}],
+    ['2027-01-10','tips','One team from design to build','Brian’s avatar on why design-build keeps the whole project in one set of hands.','AI avatar of Brian','needs',{tile:'spark',t:'AI avatar of Brian'}],
+    ['2027-01-11','d3','Preview your kitchen with AI','A screen recording of the AI tool on your website turning a kitchen photo into a new design. Labeled as an AI idea.','The AI tool on your website','review',{img:[[A+'img/ai-example-before.jpg','Photo'],[A+'img/ai-example-after.jpg','AI idea']]}],
+    ['2027-01-12','tips','Three questions to ask before you hire a contractor','Brian’s avatar on licensing, insurance and seeing the design before the build. DFC is Class A licensed and insured.','AI avatar of Brian','needs',{tile:'spark',t:'AI avatar of Brian'}],
+    ['2027-01-13','spot','The farmhouse exterior','A tired facade turned into a bright farmhouse with a covered porch: before, 3D and finished.','Your before, 3D and finished photos','review',{img:[[PR+'p10-before.jpg','Before'],[PR+'p10-3d.jpg','3D'],[PR+'p10-final.jpg','Finished']]}]
+  ];
+  D.sort(function(a,b){return a[0]<b[0]?-1:1});
+  var ST = {ready:['ready','Ready: sample sent'], prod:['','In production'], review:['','Topic for review'], needs:['needs',"Needs Brian's recording"]};
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var esc = function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+  var day = function(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])};
+  var byDate = {}; D.forEach(function(r){byDate[r[0]]=r});
+  var iso = function(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
+
+  // legend with counts
+  var counts = {}; D.forEach(function(r){counts[r[1]]=(counts[r[1]]||0)+1});
+  document.getElementById('pillars').innerHTML = Object.keys(P).sort(function(a,b){return counts[b]-counts[a]}).map(function(k){
+    return '<div class="pill" style="--c:'+P[k].c+'"><i></i><div><b>'+esc(P[k].n)+'<small>'+counts[k]+' days</small></b><p>'+esc(P[k].d)+'</p></div></div>';
+  }).join('');
+
+  // month grid: Mon Dec 14 to Sun Jan 17
+  var g = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(x){return '<div class="dow">'+x+'</div>'}).join('');
+  for (var d = day('2026-12-14'); d <= day('2027-01-17'); d.setDate(d.getDate()+1)) {
+    var k = iso(d), r = byDate[k], first = d.getDate()===1 || k==='2026-12-14';
+    var lab = '<span>'+d.getDate()+'</span>'+(first||k==='2026-12-15'?'<small>'+MON[d.getMonth()]+'</small>':'');
+    if (!r) { g += '<div class="cell off" aria-hidden="true"><div class="d">'+lab+'</div></div>'; continue; }
+    g += '<a class="cell'+(d.getFullYear()===2027?' r2':'')+'" href="#d-'+k+'" style="--c:'+P[r[1]].c+'">'
+       + '<div class="d">'+lab+'</div><div class="p">'+esc(P[r[1]].n)+'</div><div class="t">'+esc(r[2])+'</div>'
+       + (r[5]==='needs'?'<span class="av">Avatar</span>':'')+'</a>';
+  }
+  document.getElementById('grid').innerHTML = g;
+
+  // day cards, in two rounds
+  function thumb(r){
+    var m = r[6], c = P[r[1]].c;
+    if (m.tile) {
+      var art = m.tile==='mark' ? '<img class="mark" src="assets/logo/dfc-mark-white.png" alt="">'
+              : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[m.tile]+'</svg>';
+      return '<div class="thumb tile" style="--c:'+c+'">'+art+'<b>'+esc(m.t)+'</b></div>';
+    }
+    return '<div class="thumb">'+m.img.map(function(x){
+      return '<div class="im"><img src="'+x[0]+'" alt="" loading="lazy">'+(x[1]?'<span>'+esc(x[1])+'</span>':'')+'</div>';
+    }).join('')+'</div>';
+  }
+  function card(r){
+    var d = day(r[0]), s = ST[r[5]];
+    return '<article class="card rv" id="d-'+r[0]+'" style="--c:'+P[r[1]].c+'">'+thumb(r)
+      + '<div><div class="meta"><span class="date">'+DOW[d.getDay()]+', '+MON[d.getMonth()]+' '+d.getDate()+'</span>'
+      + '<span class="chip pl">'+esc(P[r[1]].n)+'</span><span class="chip st '+s[0]+'">'+esc(s[1])+'</span></div>'
+      + '<h3>'+esc(r[2])+'</h3><p>'+esc(r[3])+'</p><p class="from"><b>Made from:</b> '+esc(r[4])+'</p></div></article>';
+  }
+  var dec = D.filter(function(r){return r[0]<'2027'}), jan = D.filter(function(r){return r[0]>'2027'});
+  document.getElementById('rounds').innerHTML =
+      '<div class="round"><div class="round-head rv"><h2>Round 1: December 15 to 31</h2><p>In production now. Videos come to you in weekly batches for approval.</p></div><div class="cards">'+dec.map(card).join('')+'</div></div>'
+    + '<div class="round"><div class="round-head rv"><h2>Round 2: January 1 to 13</h2><p>Topics for your review. Production starts after your notes.</p></div><div class="cards">'+jan.map(card).join('')+'</div></div>';
+
+  // fade up on scroll
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(function(e){e.classList.add('in')}); return; }
+  var io = new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);} })},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+  if (location.hash) { var t = document.querySelector(location.hash); if (t) { els.forEach(function(e){e.classList.add('in')}); t.scrollIntoView(); } }
+})();
+</script>
+</body>
+</html>
