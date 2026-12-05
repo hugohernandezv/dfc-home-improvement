@@ -721,8 +721,9 @@ body.menu-open { overflow: hidden; }
 .footer-col a:hover { color: #fff; }
 .footer-contact a.big { font-family: var(--head); font-size: 1.6rem; font-weight: 600; color: #fff; margin-bottom: 8px; }
 .footer-map { display: block; width: 100%; max-width: 340px; height: 180px; border: 0; border-radius: 8px; margin-top: 16px; filter: grayscale(0.35) contrast(1.02); }
-.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; padding-block: 30px; font-size: 0.86rem; color: var(--ink-mute); }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; padding-block: 30px; font-size: 0.86rem; color: rgba(255,255,255,.55); }
 .footer-bottom .fb-right { display: flex; gap: 22px; color: var(--on-night); }
+.footer-bottom a { color: rgba(255,255,255,.72); }
 .footer-bottom a:hover { color: #fff; }
 .footer-social { display: flex; gap: 12px; margin-top: 22px; }
 .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; color: var(--on-night); transition: color .3s, background .3s, border-color .3s; margin: 0; }
