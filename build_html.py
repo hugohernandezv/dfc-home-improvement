@@ -102,7 +102,7 @@ def thumb(s): return M[s]["thumb"]
 # Google tag (gtag.js) — Google Ads / Analytics
 # Cache-busting version for styles.css / *.js links. Bump on any CSS or JS change,
 # or browsers keep serving their cached copy (Caddy sends no Cache-Control).
-ASSET_VER = "20261205d"
+ASSET_VER = "20261205e"
 
 GTAG = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QRMHK61G1N"></script>
@@ -221,6 +221,13 @@ def about_menu(prefix="", current=""):
         </div>
       </div>"""
 
+# ---------------------------------------------------------------- AI SEARCH (header)
+# "Ask anything": a pill at the end of the menu, and an icon in the compact header.
+# Both open the panel built by assets/js/ai-search.js (answers from /api/ask).
+AI_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.6 15.6L21 21"/><path d="M10.5 6.9c.3 1.8 1.6 3.1 3.4 3.4-1.8.3-3.1 1.6-3.4 3.4-.3-1.8-1.6-3.1-3.4-3.4 1.8-.3 3.1-1.6 3.4-3.4z" fill="currentColor" stroke="none"/></svg>'
+AI_NAV_BTN = '<button class="ai-nav-btn" type="button" data-ai-open aria-label="Ask our AI a question about your project"><span class="ai-nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.6 15.6L21 21"/><path d="M10.5 6.9c.3 1.8 1.6 3.1 3.4 3.4-1.8.3-3.1 1.6-3.4 3.4-.3-1.8-1.6-3.1-3.4-3.4 1.8-.3 3.1-1.6 3.4-3.4z" fill="currentColor" stroke="none"/></svg></span><span class="ai-nav-lbl">Ask anything</span></button>'
+AI_QUICK = '<button class="ai-quick" type="button" data-ai-open aria-label="Ask our AI a question about your project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.6 15.6L21 21"/><path d="M10.5 6.9c.3 1.8 1.6 3.1 3.4 3.4-1.8.3-3.1 1.6-3.4 3.4-.3-1.8-1.6-3.1-3.4-3.4 1.8-.3 3.1-1.6 3.4-3.4z" fill="currentColor" stroke="none"/></svg></button>'
+
 # ---------------------------------------------------------------- HEADER
 def header(current):
     def link(href, label, key):
@@ -233,6 +240,7 @@ def header(current):
         about_menu("", current),
         tools_menu("" , current == "tools"),
         link("contact.html", "Contact", "contact"),
+        AI_NAV_BTN,
     ])
     m_nav = "\n        ".join([
         '<a href="index.html">Home</a>',
@@ -259,6 +267,7 @@ def header(current):
     <a class="header-phone" href="tel:{PHONE_TEL}">{PHONE_DISP}</a>
     <span class="header-fin"><a href="{FINANCING_URL}" target="_blank" rel="noopener" aria-describedby="finTip">Financing Available</a><span class="header-fin-tip" id="finTip" role="tooltip"><strong>Soft credit check</strong>It will not affect your credit score.</span></span>
     <a class="btn header-cta" href="{JOBBER_FORM}" target="_blank" rel="noopener">Free Consultation</a>
+    {AI_QUICK}
     <a class="header-quick" href="tel:{PHONE_TEL}" aria-label="Call {PHONE_DISP}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a>
     <a class="header-quick" href="sms:{PHONE_TEL}" aria-label="Text {PHONE_DISP}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.8L3 20.5l1.4-4.6A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg><span>Text</span></a>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -356,6 +365,7 @@ def footer():
 </footer>
 <script src="assets/js/track.js?v={ASSET_VER}" defer></script>
 <script src="assets/js/script.js?v={ASSET_VER}" defer></script>
+<script src="assets/js/ai-search.js?v={ASSET_VER}" defer></script>
 </body>
 </html>"""
 

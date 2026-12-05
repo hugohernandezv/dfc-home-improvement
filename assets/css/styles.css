@@ -162,10 +162,10 @@ strong { color: var(--ink); font-weight: 600; }
 /* The phone number is the first thing to give way on narrower laptops;
    it stays in the footer, the CTA band and the mobile bar. */
 .header-cta { white-space: nowrap; }
-@media (max-width: 1500px) { .header-phone { display: none; } }
+@media (max-width: 1660px) { .header-phone { display: none; } }
 /* Small laptops and landscape tablets: the full menu no longer fits
    beside the buttons, so switch to the compact header (Call / Text / menu). */
-@media (max-width: 1140px) {
+@media (max-width: 1180px) {
   /* .site-header prefix: these must beat the base header rules further down */
   .site-header .nav, .site-header .header-cta, .site-header .header-fin, .site-header .header-portal { display: none; }
   .site-header .header-quick { display: inline-flex; }
@@ -370,7 +370,7 @@ body.menu-open .site-header .header-quick { color: #fff; border-color: rgba(255,
 body.menu-open .site-header .header-quick[href^="tel:"] { background: #fff; border-color: #fff; color: var(--ink); }
 /* Narrow laptops (and wide screens with a browser sidebar): keep the full menu
    by tightening the header instead of switching to the phone header early. */
-@media (min-width: 1141px) and (max-width: 1360px) {
+@media (min-width: 1181px) and (max-width: 1360px) {
   .site-header { padding-inline: 32px; gap: 20px; }
   .site-header .nav { gap: 20px; }
   .site-header .nav a, .site-header .nav-drop-btn { font-size: 0.92rem; }
@@ -1209,4 +1209,122 @@ form.lead-form .form-actions { grid-column: 1 / -1; display: flex; align-items: 
 @media (max-width: 700px) {
   .ab-hero-bg::after, .pband-bg::after { background: linear-gradient(180deg, rgba(13,8,5,.5) 0%, rgba(13,8,5,.58) 100%); }
   .pband--cta .pband-bg::after { background: rgba(13,8,5,.5); }
+}
+
+/* ============================================================
+   AI SEARCH: "Ask anything" in the header (2026-12-05)
+   Pill at the end of the menu (icon only on narrower laptops), an icon in
+   the compact header, and the answer panel (built by ai-search.js).
+   ============================================================ */
+@property --ai-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes aiSpin { to { --ai-a: 360deg; } }
+@keyframes aiCalm { to { opacity: .28; } }
+@keyframes aiDot { 0%, 80%, 100% { transform: scale(.4); opacity: .45; } 40% { transform: scale(1); opacity: 1; } }
+@keyframes aiTwinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.14) rotate(12deg); } }
+@keyframes aiListen { 0%, 100% { box-shadow: 0 0 0 0 rgba(154,110,76,.5); } 50% { box-shadow: 0 0 0 7px rgba(154,110,76,0); } }
+
+.ai-nav-btn {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px 8px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  font: inherit; font-size: .92rem; font-weight: 500; letter-spacing: .01em; color: var(--sage-deep);
+  background: transparent; border: 1px solid rgba(49,61,44,.22);
+  transition: background .3s var(--ease), box-shadow .3s var(--ease), transform .3s var(--ease);
+}
+.ai-nav-btn::before {   /* soft clay + sage glow ring: turns for a few seconds after the page loads, then calms */
+  content: ""; position: absolute; inset: -3px; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--ai-a), #9a6e4c, #e7c9a8, #7b8a70, #313d2c, #9a6e4c);
+  filter: blur(5px); opacity: .7;
+  animation: aiSpin 3.6s linear 3, aiCalm 1.2s ease 10.8s forwards;
+}
+/* the white face sits on ::after: inside the button's own stacking context a z-index:-1 child paints over the
+   button's background, so the glow (::before) would otherwise wash over the label */
+.ai-nav-btn::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #fff; pointer-events: none; }
+.ai-nav-btn:hover, .ai-nav-btn.is-on { box-shadow: 0 10px 24px -14px rgba(13,8,5,.5); transform: translateY(-1px); }
+.ai-nav-btn:hover::before, .ai-nav-btn.is-on::before { opacity: .75; }
+.ai-nav-ic { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--sage-deep); color: #fff; flex: none; }
+.ai-nav-ic svg { width: 15px; height: 15px; }
+.ai-quick {
+  display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; cursor: pointer;
+  border-radius: 4px; border: 1px solid var(--ink); background: transparent; color: var(--ink);
+}
+.ai-quick svg { width: 19px; height: 19px; }
+body.menu-open .site-header .ai-quick { color: #fff; border-color: rgba(255,255,255,.6); }
+@media (max-width: 1480px) {   /* icon only, so the full menu keeps its room */
+  .ai-nav-btn { padding: 7px; }
+  .ai-nav-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ai-nav-ic { width: 26px; height: 26px; }
+}
+@media (max-width: 1180px) { .site-header .ai-quick { display: inline-flex; } }
+@media (prefers-reduced-motion: reduce) { .ai-nav-btn::before { animation: none; opacity: .35; } .ap-spark { animation: none !important; } }
+
+/* the panel */
+.ask-pop {
+  position: fixed; z-index: 80; width: min(620px, calc(100vw - 24px));
+  border-radius: 16px; color: var(--ink);
+  background: radial-gradient(500px 220px at 100% 0%, rgba(223,229,214,.8), rgba(223,229,214,0) 70%), var(--paper);
+  border: 1px solid rgba(13,8,5,.08); box-shadow: 0 40px 80px -30px rgba(13,8,5,.45), 0 12px 24px -16px rgba(13,8,5,.25);
+  opacity: 0; transform: translateY(8px); transition: opacity .22s var(--ease), transform .22s var(--ease);
+}
+.ask-pop.show { opacity: 1; transform: none; }
+.ap-body { overflow-y: auto; overscroll-behavior: contain; padding: 22px 22px 16px; border-radius: inherit; }
+.ask-pop[hidden] { display: none; }
+.ask-pop [hidden] { display: none !important; }
+.ap-tail { position: absolute; top: -8px; width: 16px; height: 16px; background: #eceee6; border-left: 1px solid rgba(13,8,5,.08); border-top: 1px solid rgba(13,8,5,.08); transform: rotate(45deg); }
+.ap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.ap-intro { font-family: var(--head); font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.35; color: var(--ink); }
+.ap-close { flex: none; width: 32px; height: 32px; margin: -4px -6px 0 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-soft); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.ap-close:hover { background: rgba(13,8,5,.06); color: var(--ink); }
+.ap-form {
+  display: flex; align-items: center; gap: 6px; margin-top: 16px; padding: 6px 6px 6px 16px; border-radius: 999px;
+  background: #fff; border: 1.5px solid var(--sage-deep); box-shadow: 0 0 0 5px rgba(49,61,44,.07), 0 16px 34px -22px rgba(13,8,5,.45);
+}
+.ap-spark { display: inline-flex; color: var(--accent); flex: none; animation: aiTwinkle 2.6s ease-in-out infinite; }
+.ap-spark svg { width: 18px; height: 18px; }
+.ap-form input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; padding: 11px 4px; font: inherit; font-size: 1rem; color: var(--ink); }
+.ap-form input::placeholder { color: var(--ink-mute); }
+.ap-mic, .ap-send { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; transition: background .2s, transform .2s; }
+.ap-mic { background: var(--sage-soft); color: var(--sage-deep); }
+.ap-mic:hover { background: var(--sage-soft2); }
+.ap-mic.listening { background: var(--accent); color: #fff; animation: aiListen 1.4s ease infinite; }
+.ap-mic svg { width: 18px; height: 18px; }
+.ap-send { background: var(--sage-deep); color: #fff; }
+.ap-send:hover { background: var(--ink); transform: translateX(1px); }
+.ap-send svg { width: 18px; height: 18px; }
+.ap-send.loading { opacity: .6; pointer-events: none; }
+.ap-chips-wrap { margin-top: 18px; }
+.ap-chips-lbl { font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); }
+.ap-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ap-chip {
+  padding: 9px 15px; border-radius: 999px; cursor: pointer; text-align: left;
+  font: inherit; font-size: .9rem; color: var(--ink); background: #fff; border: 1px solid rgba(13,8,5,.12);
+  transition: border-color .2s, background .2s, transform .2s;
+}
+.ap-chip:hover { border-color: var(--sage-deep); background: #fbfbf8; transform: translateY(-1px); }
+.ap-answer { margin-top: 18px; padding: 18px 20px; border-radius: 14px; background: #fff; border: 1px solid rgba(13,8,5,.07); box-shadow: 0 18px 40px -30px rgba(13,8,5,.5); }
+.ap-echo { font-size: .82rem; color: var(--ink-mute); }
+.ap-echo span { color: var(--ink-soft); font-style: italic; }
+.ap-lead { margin-top: 8px; font-family: var(--head); font-size: 1.12rem; line-height: 1.5; color: var(--ink); }
+.ap-more { margin-top: 8px; font-size: .95rem; line-height: 1.6; color: var(--ink-soft); }
+.ap-err { font-family: var(--sans); font-size: 1rem; }
+.ap-loading { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: var(--ink-soft); font-size: .95rem; }
+.ap-dots { display: inline-flex; gap: 4px; }
+.ap-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: aiDot 1.2s infinite ease-in-out; }
+.ap-dots span:nth-child(2) { animation-delay: .15s; } .ap-dots span:nth-child(3) { animation-delay: .3s; }
+.ap-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.ap-book, .ap-read { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; font-size: .86rem; font-weight: 600; transition: background .2s, border-color .2s, transform .2s; }
+.ap-book { background: var(--accent); color: #fff; box-shadow: 0 10px 22px -12px rgba(154,110,76,.8); }
+.ap-book:hover { background: var(--accent-ink); transform: translateY(-1px); }
+.ap-book svg, .ap-read svg { width: 16px; height: 16px; flex: none; }
+.ap-read { color: var(--sage-deep); background: var(--sage-soft); border: 1px solid rgba(49,61,44,.15); max-width: 100%; }
+.ap-read span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ap-read em { font-style: normal; font-weight: 500; color: var(--ink-soft); }
+.ap-read:hover { border-color: var(--sage-deep); transform: translateY(-1px); }
+.ap-note { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(13,8,5,.08); text-align: center; font-size: .76rem; color: var(--ink-mute); }
+@media (max-width: 600px) {
+  .ask-pop { border-radius: 14px; }
+  .ap-body { padding: 18px 16px 14px; }
+  .ap-mic, .ap-send { width: 38px; height: 38px; }
+  .ap-form { padding-left: 12px; }
+  .ap-answer { padding: 16px; }
+  .ap-read span { white-space: normal; }
 }
