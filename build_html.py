@@ -102,7 +102,7 @@ def thumb(s): return M[s]["thumb"]
 # Google tag (gtag.js) — Google Ads / Analytics
 # Cache-busting version for styles.css / *.js links. Bump on any CSS or JS change,
 # or browsers keep serving their cached copy (Caddy sends no Cache-Control).
-ASSET_VER = "20261201i"
+ASSET_VER = "20261205a"
 
 GTAG = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QRMHK61G1N"></script>
@@ -205,7 +205,7 @@ def tools_menu(prefix="", current=False):
 # The "About" dropdown in the desktop nav: Our Process, Service Areas and the
 # blog as a short list. Same open/close behaviour as Tools (hover or focus,
 # closed by default). The mobile menu lists these as plain links instead.
-ABOUT_KEYS = ("process", "areas", "blog")
+ABOUT_KEYS = ("about", "process", "areas", "blog")
 def about_menu(prefix="", current=""):
     cur = ' current' if current in ABOUT_KEYS else ''
     def item(href, label, key):
@@ -214,6 +214,7 @@ def about_menu(prefix="", current=""):
     return f"""<div class="nav-drop{cur}">
         <button class="nav-drop-btn" type="button" aria-haspopup="true">About <i class="nav-caret" aria-hidden="true"></i></button>
         <div class="nav-drop-menu nav-drop-menu--list">
+          {item("about.html", "About Us", "about")}
           {item("our-process.html", "Our Process", "process")}
           {item("index.html#areas", "Service Areas", "areas")}
           {item("blog/", "Blog", "blog")}
@@ -238,6 +239,7 @@ def header(current):
         '<a href="new-construction.html">New Construction</a>',
         '<a href="renovations.html">Renovations</a>',
         '<a href="portfolio.html">Portfolio</a>',
+        '<a href="about.html">About Us</a>',
         '<a href="our-process.html">Our Process</a>',
         '<a href="index.html#areas">Service Areas</a>',
         '<a href="blog/">Blog</a>',
@@ -324,6 +326,7 @@ def footer():
         <a href="new-construction.html">New Construction</a>
         <a href="renovations.html">Renovations</a>
         <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About Us</a>
         <a href="our-process.html">Our Process</a>
         <a href="blog/">Blog</a>
         <a href="contact.html">Contact</a>
@@ -399,20 +402,30 @@ def build_index():
     trades_html = "\n".join(f'          <li><a href="{href}">{t}</a></li>' for t, href in trades)
 
     faqs = [
-        ("What areas does DFC Home Improvement serve?",
-         "DFC Home Improvement serves homeowners throughout Northern Virginia, including Fairfax, Vienna, McLean, Reston, Arlington, Alexandria, Falls Church and surrounding communities. We also take projects in Washington DC, Fredericksburg, Stafford and the Richmond area."),
-        ("What types of home remodeling projects do you handle?",
-         "We handle kitchen remodeling, bathroom remodeling, whole-home renovations, home additions, basement finishing, decks and outdoor living projects, as well as custom homes and new construction. Our team can also coordinate plumbing, electrical, HVAC and other work required for the project."),
-        ("Do you handle both the design and construction?",
-         "Yes. DFC Home Improvement is a design-build general contractor, which means one team can coordinate planning, design, permits, materials, construction and project management from the initial concept through the final walkthrough."),
-        ("Can I see what my renovation will look like before construction starts?",
-         "Yes. DFC Home Improvement uses photoreal 3D design and detailed material planning to help homeowners understand the proposed layout, finishes and overall direction of the project before construction begins."),
-        ("Do you build home additions in Northern Virginia?",
-         "Yes. We design and build home additions throughout Northern Virginia, including the Fairfax area. Our team can coordinate the design, permits, materials, construction and trades needed to add functional living space to an existing home."),
-        ("Does DFC Home Improvement build custom homes?",
-         "Yes. DFC Home Improvement provides custom home and new construction services, with one team coordinating the project from early planning and design through permits, construction and final completion."),
-        ("Is DFC Home Improvement licensed and insured?",
-         "Yes. DFC Home Improvement is a Class A licensed contractor in Virginia and is licensed in Washington DC. The company is bonded and insured and is also a BBB Accredited Business with an A+ rating."),
+        ("What does design-build mean, and why does it matter?",
+         "It means one team designs and builds your project. At DFC, the same people take you from the first conversation through 3D design and planning, permits, construction and the final walkthrough. You have one point of contact who knows every detail of your home and your plans, and we coordinate the designers, trades and inspections for you, so your project moves forward smoothly."),
+        ("Who will I be working with?",
+         "You work with Brian Stone and the DFC team from the first conversation. The people who plan your project are the people who see it through, so you always know who to call, and your questions are answered by someone who knows your home."),
+        ("Can I see my project before construction starts?",
+         "Yes. We design your project in photoreal 3D, so you can see the finished space, compare layouts and finishes, and make changes while they are still easy to make. It is a big part of how we make sure the finished room is exactly what you pictured."),
+        ("How do you price a project? Will there be surprises?",
+         "We believe in honest pricing and clear communication. Once we understand your goals, we walk you through a detailed, transparent estimate. If a decision would change the cost or the timeline along the way, we explain it to you first, so the choice is always yours."),
+        ("Do you take care of permits and inspections?",
+         "Yes. We handle the permits and inspections as part of your project, along with the materials, scheduling and trades, so you can focus on your family while we take care of the details."),
+        ("What kinds of projects do you take on?",
+         "Inside the home, we remodel kitchens, bathrooms, basements and attics and take on whole-home renovations. We also build home additions, custom homes and new construction, along with roofing, siding, decks and patios, garages and foundations. We handle the systems behind the walls too, including plumbing, electrical and HVAC, so everything behind the walls gets the same care as the finishes you see."),
+        ("How will we stay in touch while the work is underway?",
+         "Clear communication is one of our promises. You will know what is happening in your home, what comes next and who to call with a question. We keep a clean job site and treat your home and your family with respect from the first day to the last."),
+        ("What happens when the project is finished?",
+         "We walk through the finished project together, complete every punch-list item and leave your home clean. Our work is backed by a one-year workmanship warranty, and we are here for you after the project is complete."),
+        ("What areas do you serve?",
+         "We serve homeowners throughout Northern Virginia, including Fairfax, Vienna, McLean, Reston, Arlington, Alexandria and Falls Church, and we take on projects in Washington DC, Fredericksburg, Stafford and the Richmond area."),
+        ("Are you licensed and insured?",
+         "Yes. DFC Home Improvement is a Class A licensed contractor in Virginia and is licensed in Washington DC. We are bonded and insured, and we are a BBB Accredited Business with an A+ rating."),
+        ("Do you offer financing?",
+         "Yes. Through our financing partner, Express Financing Solutions, you can spread the cost of your project into monthly payments. Checking your options is a soft credit check, so it will not affect your credit score."),
+        ("How do we get started?",
+         f"Request a free consultation online or call us at {PHONE_DISP}. We will talk through your project, then set up a visit to your home to see the space and talk about your goals. The consultation is free, with no obligation."),
     ]
     faq_html = "\n".join(
         f"""        <details{' open' if i == 0 else ''}>
@@ -498,8 +511,8 @@ def build_index():
           <button class="vid-play" type="button" aria-label="Play the video: how we work"></button>
         </div>
         <div class="body reveal d1">
-          <p>DFC Home Improvement is a Class A licensed general contractor and design-build specialist serving homeowners across Northern Virginia, including Fairfax, Arlington, Alexandria, Falls Church, Vienna and McLean, as well as Washington DC and the Richmond area. We handle kitchen and bathroom remodeling, whole-home renovations, additions and custom construction with one team coordinating the project from planning through final walkthrough.</p>
-          <p>From 3D design and permitting to materials, construction and project management, the process stays with one accountable team so homeowners are not left coordinating multiple companies.</p>
+          <p>We are Brian Stone and the team at DFC Home Improvement, a Class A licensed design-build firm serving homeowners across Northern Virginia, including Fairfax, Arlington, Alexandria, Falls Church, Vienna and McLean, as well as Washington DC and the Richmond area. When you invite us into your home, we treat it with the care and respect we would want for our own.</p>
+          <p>One team takes your project from the first conversation through 3D design and planning, permits, construction and the final walkthrough. You have one team to call, and we coordinate every designer, trade and inspection for you. <a class="who-more" href="about.html">Get to know us</a></p>
           <div class="who-ctas"><a class="btn btn--sage" href="ai-kitchen-inspiration.html">Preview your kitchen with AI</a><a class="btn" href="contact.html">Contact us</a></div>
         </div>
       </div>
@@ -614,7 +627,7 @@ def build_index():
   <!-- FAQ -->
   <section class="section wrap" id="faq">
     <div class="head-row simple reveal" style="display:block;max-width:60ch;margin-bottom:clamp(34px,4vw,56px)">
-      <p class="eyebrow">FAQs</p><h2>Home remodeling questions, answered.</h2>
+      <p class="eyebrow">FAQs</p><h2>Your design-build questions, answered.</h2>
     </div>
     <div class="faq reveal" style="margin-inline:0">
 {faq_html}
@@ -628,6 +641,143 @@ def build_index():
               "Class A licensed design-build contractor for kitchen and bathroom remodeling, whole-home renovations and additions in Northern Virginia, including Fairfax.",
               "home"),
          body, "home")
+
+# ================================================================ ABOUT US
+# Who DFC is, in a personal voice: Brian and the team, design-build from the first
+# conversation to the final walkthrough, and why homeowners choose DFC. Facts come
+# from DFC's brochure, Hugo's 2026-12-05 brief and the verified Google review picks.
+ICO = {
+    "license": '<path d="M12 3l7 3v5.5c0 4.3-2.9 8.1-7 9.5-4.1-1.4-7-5.2-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.5"/>',
+    "cube":    '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+    "house":   '<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
+    "receipt": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9.5 8h5M9.5 12h5M9.5 16h3"/>',
+}
+def ico(name):
+    return ('<span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{ICO[name]}</svg></span>')
+
+def build_about():
+    steps = [
+        ("01", "The first conversation",
+         "We visit your home, listen to how you live and what you want to change, and talk openly about budget. It is an honest conversation about what is possible, with no pressure."),
+        ("02", "3D design &amp; planning",
+         "We design your space and model it in photoreal 3D, so you can see the finished room, compare layouts and choose finishes before anything is ordered or demolished."),
+        ("03", "Permits &amp; preparation",
+         "We take care of permits, inspections, materials and scheduling, and coordinate every trade your project needs."),
+        ("04", "Construction",
+         "Our licensed, insured crews build your project with clear, direct communication, so you always know what is happening in your home and what comes next. We keep a clean job site and respect your household throughout."),
+        ("05", "Final walkthrough",
+         "We walk through the finished project with you, complete every punch-list item and leave your home clean. Our work is backed by a one-year workmanship warranty, and we are here for you after the project is done."),
+    ]
+    steps_html = "\n".join(
+        f'        <div class="p-row reveal"><div class="p-no">{n}</div><h3>{t}</h3><p>{b}</p></div>'
+        for n, t, b in steps)
+
+    why = [
+        ("license", "Class A licensed",
+         "We hold a Class A contractor license in Virginia, the state's highest license class, and we are licensed in Washington DC. We are bonded, insured and a BBB Accredited Business with an A+ rating."),
+        ("cube", "See it before we build it",
+         'Our photoreal 3D designs let you walk through your new space, compare finishes and adjust the layout before construction begins. One homeowner said our renderings were &ldquo;accurate down to the drawer pulls.&rdquo;'),
+        ("house", "Full service, inside and out",
+         "Kitchens, bathrooms, basements, attics, additions, roofing, siding, decks, garages and foundations, including the plumbing, electrical and HVAC systems behind the walls. One team handles it all."),
+        ("receipt", "Honest pricing, no surprises",
+         "Our pricing is honest and detailed, and we keep you informed at every step. If a decision would change the cost or the timeline, we explain it to you first."),
+    ]
+    why_html = "\n".join(
+        f"""        <article class="why-card reveal d{i}">
+          {ico(k)}
+          <h3>{t}</h3>
+          <p>{d}</p>
+        </article>""" for i, (k, t, d) in enumerate(why, 1))
+
+    picks = {n: (proj, q) for n, proj, q in GOOGLE_REVIEWS_PICKS}
+    quotes = ["Sandra Perroni", "Shelton L", "Vincent Jacobucci"]
+    reviews_html = "\n".join(review_card(picks[n][1], f"{n} &middot; {picks[n][0]}") for n in quotes)
+
+    body = f"""
+<main id="top">
+{page_head("About Us", "The people behind DFC Home Improvement.", "We are Brian Stone and the DFC team, a Class A licensed design-build firm serving Northern Virginia, Washington DC and Richmond. We design your project, build it and stand behind it.")}
+
+  <!-- WHO WE ARE -->
+  <section class="section wrap">
+    <div class="svc-row">
+      <div class="stmt reveal">
+        <p class="eyebrow">Who we are</p>
+        <h2>We build every project as if it were our own home.</h2>
+        <p style="margin-top:1.1em">When you invite us into your home, you are trusting us with the place where your family lives, gathers and rests. We take that trust personally. It shapes everything we do, from the first visit to your home to the final walkthrough.</p>
+        <p style="margin-top:1em">DFC Home Improvement is a Class A licensed design-build firm led by owner Brian Stone. The same team that designs your project builds it, so you have one group of people who know your home, your budget and your plans, and one number to call. We coordinate the designers, trades and inspections for you.</p>
+        <p style="margin-top:1em">We work from Richmond to Washington DC and across Northern Virginia, on kitchens, bathrooms, basements and whole-home renovations, additions and new construction, inside and out.</p>
+      </div>
+      <div class="media reveal d1"><img src="{img('wholehome-gallery-01')}" alt="Open living room and kitchen from a whole-home renovation by DFC Home Improvement" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- DESIGN-BUILD, STEP BY STEP -->
+  <section class="section bg-sage" id="design-build">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="reveal"><p class="eyebrow">Design-build, explained</p><h2>One team, from the first conversation to the final walkthrough.</h2></div>
+        <p class="h-right reveal d1">With design-build, the people who design your project are the same people who build it. You always know who to call, and every decision stays connected from the first sketch to the last detail.</p>
+      </div>
+      <div class="process">
+{steps_html}
+      </div>
+      <p class="reveal" style="margin-top:clamp(28px,3vw,44px)"><a class="link-arrow" href="our-process.html">See real projects at every stage {ARROW}</a></p>
+    </div>
+  </section>
+
+  <!-- WHY HOMEOWNERS CHOOSE DFC -->
+  <section class="section wrap">
+    <div class="head-row">
+      <div class="reveal"><p class="eyebrow">Why homeowners choose DFC</p><h2>What sets us apart.</h2></div>
+      <p class="h-right reveal d1">The right credentials, a clear picture of the finished space, one team for everything and pricing you can trust.</p>
+    </div>
+    <div class="why-grid">
+{why_html}
+    </div>
+  </section>
+
+  <!-- VALUES BAND -->
+  <section class="feature bg-night">
+    <div class="f-copy reveal">
+      <p class="eyebrow on-dark">Our values</p>
+      <h2>Built on integrity. Led by faith.</h2>
+      <p style="margin-top:1.4em;color:rgba(255,255,255,.74)">Integrity and faith are the foundation of DFC, and they show up in the everyday details: honest answers about cost and timing, clear communication, and treating your home and your family with the care and respect they deserve.</p>
+      <p style="margin-top:1em;color:rgba(255,255,255,.74)">It is the same way we would want our own home to be treated.</p>
+    </div>
+    <div class="f-img"><img src="{img('wholehome-gallery-09')}" alt="Warm living room with a fireplace from a DFC Home Improvement renovation" loading="lazy"></div>
+  </section>
+
+  <!-- A NOTE FROM BRIAN -->
+  <section class="section bg-paper">
+    <div class="wrap about-note reveal">
+      <img class="an-photo" src="assets/img/brian-owner.jpg" alt="Brian Stone, owner of DFC Home Improvement" width="480" height="480" loading="lazy">
+      <div class="an-body">
+        <p class="eyebrow">A note from Brian</p>
+        <blockquote><p>When a family invites us into their home, they are trusting us with the place where their life happens. I take that seriously, and so does every person on our team. We listen first, we design it with you so you can see it before we build, and we tell you the truth about cost and timing. My goal is simple: when we finish, you love your home, and you would call us again.</p></blockquote>
+        <p class="an-sign"><strong>Brian Stone</strong>Owner, DFC Home Improvement</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section wrap">
+    <div class="head-row">
+      <div class="reveal"><p class="eyebrow">In our clients' words</p><h2>What homeowners say about working with us.</h2></div>
+      <p class="h-right reveal d1"><a class="link-arrow" href="{GOOGLE_MAPS_URL}" target="_blank" rel="noopener">Read our Google reviews {ARROW}</a></p>
+    </div>
+    <div class="reviews-grid about-reviews">
+{reviews_html}
+    </div>
+    <p class="reveal about-faq">Have questions about how design-build works? <a class="link-arrow" href="index.html#faq">Read our FAQ {ARROW}</a></p>
+  </section>
+{cta()}
+</main>"""
+    page("about.html",
+         head("About Us | DFC Home Improvement, Design-Build Remodeling in Northern Virginia",
+              "Meet DFC Home Improvement: Brian Stone and a Class A licensed design-build team serving Northern Virginia, Washington DC and Richmond. One team from the first conversation to the final walkthrough.",
+              "about"),
+         body, "about")
 
 # ================================================================ NEW CONSTRUCTION
 def build_new_construction():
@@ -1528,6 +1678,7 @@ if __name__ == "__main__":
                   THREED_GROUPS)
     build_category("Whole-Home Renovations", "portfolio-wholehome.html", "Whole-Home Renovations",
                    "Full-home transformations — living spaces, additions and finishes carried out end to end.")
+    build_about()
     build_process()
     build_contact()
     build_privacy()

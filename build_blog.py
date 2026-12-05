@@ -16,7 +16,7 @@ EMAIL = "admin@dfchomeimprovement.com"
 
 # Cache-busting version for styles.css / *.js links. Bump on any CSS or JS change,
 # or browsers keep serving their cached copy (Caddy sends no Cache-Control).
-ASSET_VER = "20261201i"
+ASSET_VER = "20261205a"
 
 GTAG = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QRMHK61G1N"></script>
@@ -123,6 +123,7 @@ HEADER = f"""<header class="site-header" id="siteHeader">
     <div class="nav-drop current">
         <button class="nav-drop-btn" type="button" aria-haspopup="true">About <i class="nav-caret" aria-hidden="true"></i></button>
         <div class="nav-drop-menu nav-drop-menu--list">
+          <a href="/about.html">About Us</a>
           <a href="/our-process.html">Our Process</a>
           <a href="/index.html#areas">Service Areas</a>
           <a href="/blog/" class="current">Blog</a>
@@ -166,6 +167,7 @@ HEADER = f"""<header class="site-header" id="siteHeader">
     <a href="/new-construction.html">New Construction</a>
     <a href="/renovations.html">Renovations</a>
     <a href="/portfolio.html">Portfolio</a>
+    <a href="/about.html">About Us</a>
     <a href="/our-process.html">Our Process</a>
     <a href="/index.html#areas">Service Areas</a>
     <a href="/blog/">Blog</a>
@@ -210,6 +212,7 @@ FOOTER = f"""<footer class="site-footer">
       <div class="footer-col">
         <h4>Explore</h4>
         <a href="/index.html">Home</a>
+        <a href="/about.html">About Us</a>
         <a href="/renovations.html">Renovations</a>
         <a href="/portfolio.html">Portfolio</a>
         <a href="/blog/">Blog</a>
