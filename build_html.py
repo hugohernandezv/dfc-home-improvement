@@ -102,7 +102,7 @@ def thumb(s): return M[s]["thumb"]
 # Google tag (gtag.js) — Google Ads / Analytics
 # Cache-busting version for styles.css / *.js links. Bump on any CSS or JS change,
 # or browsers keep serving their cached copy (Caddy sends no Cache-Control).
-ASSET_VER = "20261205f"
+ASSET_VER = "20261205g"
 
 GTAG = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QRMHK61G1N"></script>
@@ -222,11 +222,10 @@ def about_menu(prefix="", current=""):
       </div>"""
 
 # ---------------------------------------------------------------- AI SEARCH (header)
-# "Ask anything": a pill at the end of the menu, and an icon in the compact header.
+# Smart Search: a search-field pill between the menu and the buttons, and an icon in the compact header.
 # Both open the panel built by assets/js/ai-search.js (answers from /api/ask).
-AI_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.6 15.6L21 21"/><path d="M10.5 6.9c.3 1.8 1.6 3.1 3.4 3.4-1.8.3-3.1 1.6-3.4 3.4-.3-1.8-1.6-3.1-3.4-3.4 1.8-.3 3.1-1.6 3.4-3.4z" fill="currentColor" stroke="none"/></svg>'
-AI_NAV_BTN = '<button class="ai-nav-btn" type="button" data-ai-open aria-label="Ask our AI a question about your project"><span class="ai-nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.6 15.6L21 21"/><path d="M10.5 6.9c.3 1.8 1.6 3.1 3.4 3.4-1.8.3-3.1 1.6-3.4 3.4-.3-1.8-1.6-3.1-3.4-3.4 1.8-.3 3.1-1.6 3.4-3.4z" fill="currentColor" stroke="none"/></svg></span><span class="ai-nav-lbl">Ask anything</span></button>'
-AI_QUICK = '<button class="ai-quick" type="button" data-ai-open aria-label="Ask our AI a question about your project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.6 15.6L21 21"/><path d="M10.5 6.9c.3 1.8 1.6 3.1 3.4 3.4-1.8.3-3.1 1.6-3.4 3.4-.3-1.8-1.6-3.1-3.4-3.4 1.8-.3 3.1-1.6 3.4-3.4z" fill="currentColor" stroke="none"/></svg></button>'
+AI_NAV_BTN = '<button class="ai-nav-btn" type="button" data-ai-open aria-label="Ask our AI a question about your project"><span class="ai-nav-ic" aria-hidden="true"></span><span class="ai-nav-lbl"><span class="lbl-long">Click here to ask anything.</span><span class="lbl-short">Ask anything</span></span></button>'
+AI_QUICK = '<button class="ai-quick" type="button" data-ai-open aria-label="Ask our AI a question about your project"><span class="ai-nav-ic" aria-hidden="true"></span></button>'
 
 # ---------------------------------------------------------------- HEADER
 def header(current):
@@ -240,7 +239,6 @@ def header(current):
         about_menu("", current),
         tools_menu("" , current == "tools"),
         link("contact.html", "Contact", "contact"),
-        AI_NAV_BTN,
     ])
     m_nav = "\n        ".join([
         '<a href="index.html">Home</a>',
@@ -263,6 +261,7 @@ def header(current):
   <nav class="nav" aria-label="Primary">
       {nav}
   </nav>
+  {AI_NAV_BTN}
   <div class="header-right">
     <a class="header-phone" href="tel:{PHONE_TEL}">{PHONE_DISP}</a>
     <span class="header-fin"><a href="{FINANCING_URL}" target="_blank" rel="noopener" aria-describedby="finTip">Financing Available</a><span class="header-fin-tip" id="finTip" role="tooltip"><strong>Soft credit check</strong>It will not affect your credit score.</span></span>
@@ -649,6 +648,11 @@ def build_index():
         </div>
       </aside>
       <div class="faq faq--cards reveal d1">
+        <form class="faq-ask" data-ai-dock autocomplete="off">
+          <span class="ai-nav-ic" aria-hidden="true"></span>
+          <input type="text" maxlength="500" placeholder="Ask your own question&hellip;" aria-label="Ask your own question">
+          <button type="submit" aria-label="Ask">{ARROW}</button>
+        </form>
 {faq_html}
       </div>
     </div>

@@ -49,7 +49,7 @@ function ask_dir(string $name): string {
       browser's Sec-Fetch-Site must say same-origin. No CORS headers are ever sent, so other
       websites' scripts cannot call it from a visitor's browser.
    2. Only a JSON POST, with a small body (4 KB) and a question of at most 500 characters.
-   3. Per visitor: 6 a minute, 30 an hour, 80 a day. Site-wide: 1,500 a day.
+   3. Per visitor: 6 a minute, 20 an hour, 60 a day. Site-wide: 400 a day (Smart Search product numbers).
    ASK_ALLOWED_HOSTS (comma separated) can replace the default allowlist from Railway. */
 const ASK_HOSTS_DEFAULT = 'www.dfchomeimprovement.com,dfchomeimprovement.com,web-preview-3973.up.railway.app';
 
@@ -84,8 +84,8 @@ function ask_throttle(): void {
     $ip = ask_client_ip();
     $windows = [
         ['m', date('Y-m-d-H-i'), 6,  'Please wait a moment before asking another question.'],
-        ['h', date('Y-m-d-H'),   30, 'You have asked a lot of questions this hour. Please try again a little later, or give us a call at (703) 596-8375.'],
-        ['d', date('Y-m-d'),     80, 'You have reached today\'s limit for questions. Please give us a call at (703) 596-8375.'],
+        ['h', date('Y-m-d-H'),   20, 'You have asked a lot of questions this hour. Please try again a little later, or give us a call at (703) 596-8375.'],
+        ['d', date('Y-m-d'),     60, 'You have reached today\'s limit for questions. Please give us a call at (703) 596-8375.'],
     ];
     $hits = [];
     foreach ($windows as [$k, $win, $max, $msg]) {
@@ -96,7 +96,7 @@ function ask_throttle(): void {
     }
     $all = $dir . '/all-' . date('Y-m-d') . '.cnt';
     $t = (int)@file_get_contents($all);
-    if ($t >= 1500) ask_out(['error' => 'Our assistant is very busy today. Please give us a call at (703) 596-8375.'], 429);
+    if ($t >= 400) ask_out(['error' => 'Our assistant is very busy today. Please give us a call at (703) 596-8375.'], 429);
     foreach ($hits as $f => $n) @file_put_contents($f, (string)($n + 1), LOCK_EX);
     @file_put_contents($all, (string)($t + 1), LOCK_EX);
     if (random_int(1, 50) === 1) {   // now and then, clear counters older than two days
@@ -233,6 +233,8 @@ function ask_terms(string $q): array {
     $q = mb_strtolower(str_replace(['-', "\u{2013}", "\u{2014}", "'", "\u{2019}"], [' ', ' ', ' ', '', ''], $q));
     $stop = array_flip(explode(' ', ASK_STOP));
     $out = [];
+    // "how much is a kitchen remodel" is a cost question even without the word cost
+    if (preg_match('/\bhow much\b|\bafford|\bexpensive\b|\bcheap/', $q)) foreach (['cost' => 1.0, 'price' => .5, 'budget' => .5] as $t => $w) $out[$t] = $w;
     foreach (preg_split('/[^a-z0-9]+/', $q, -1, PREG_SPLIT_NO_EMPTY) as $w) {
         if ((strlen($w) < 3 && $w !== '3d') || isset($stop[$w])) continue;
         if (strlen($w) > 4 && str_ends_with($w, 's') && !str_ends_with($w, 'ss')) $w = substr($w, 0, -1);
@@ -318,6 +320,7 @@ $in = json_decode($CLI ? (string)getenv('ASK_JSON') : (string)file_get_contents(
 $question = trim(preg_replace('/\s+/u', ' ', (string)($in['question'] ?? '')));
 if ($question === '') ask_out(['error' => 'Please enter a question.'], 400);
 if (mb_strlen($question) > 500) $question = mb_substr($question, 0, 500);
+$src = in_array($in['src'] ?? '', ['header', 'faq'], true) ? $in['src'] : 'header';
 
 $key = (string)getenv('GOOGLE_AI_KEY');
 if ($key === '') ask_out(['error' => 'The assistant is not connected yet.'], 503);
@@ -341,6 +344,18 @@ if (is_array($gp) && !empty($gp['userRatingCount'])) {
         . ' Google reviews. This is the only review count or rating to give.';
 }
 
+/* Answer rules: written by iCreate from the client's "change this answer" notes, never by the client directly.
+   /data/ask-rules.json = [{"about": "a topic, not the exact question", "answer": "Make the answer: ... Put /page in links."}] */
+$rulesBlock = '';
+$rules = @json_decode((string)@file_get_contents(ask_dir('ask') . '/../ask-rules.json'), true);
+if (is_array($rules)) {
+    foreach ($rules as $r) {
+        $about = trim((string)($r['about'] ?? '')); $how = trim((string)($r['answer'] ?? ''));
+        if ($about !== '' && $how !== '') $rulesBlock .= "- When the question is about {$about}: {$how}\n";
+    }
+    if ($rulesBlock !== '') $rulesBlock = "Answer rules from the company (follow these over the sources and the guidance below whenever a question is about the same thing, in any wording):\n" . $rulesBlock . "\n";
+}
+
 $systemPrompt = <<<EOT
 You are the website assistant for DFC Home Improvement, a Class A licensed design-build firm led by owner Brian Stone. Answer homeowners' questions using ONLY the facts below and the sources from DFC's own website.
 
@@ -356,7 +371,7 @@ Always-true facts:
 - Free tools on the website (give their URL in "links" when a question is about them): AI Kitchen Inspiration, which shows a photo of your own kitchen remodeled (/ai-kitchen-inspiration.html); a remodel price range estimator (/estimate); 3D design examples (/portfolio-3d.html); the step by step process with real projects (/our-process.html).
 {$reviewLine}
 
-Sources from DFC's website for this question:
+{$rulesBlock}Sources from DFC's website for this question:
 {$srcText}
 How to answer:
 - "answer": 1 to 2 short sentences (about 30 words max) that directly answer the question. Lead with the actual answer, a number or a yes/no where possible. No greeting, no "great question".
@@ -366,7 +381,7 @@ How to answer:
 - Company facts (prices, timelines, policies, services, warranty, process, people) come only from the facts above and the sources. Never invent a price, timeline, policy, person, number or service.
 - When the facts and sources do not cover a question, give the helpful general guidance an experienced design-build remodeler would give (what usually drives the answer, such as scope, size, materials or structure), framed as general guidance, and point them to the free consultation for their specific project. Never say you are not sure or that the website does not say.
 - Speak as the company ("we", "our").
-- Plain conversational text on one line: no markdown, no bullet points, no line breaks, no em dashes. Write number ranges with "to" (for example "8 to 10 weeks").
+- Plain conversational text on one line: no markdown, no bullet points, no line breaks, no em dashes. Write number ranges with "to" (for example "8 to 10 weeks"). Write prices and numbers as figures ("$18,000 to $35,000"), never spelled out in words.
 - Never state a number (reviews, ratings, projects, years, prices, percentages, team size) unless it is in the facts above or the sources.
 - A one or two word message (like "basement" or "financing") is a topic: say briefly what we offer on it and link the most useful page.
 - A greeting or small talk: one friendly sentence, then ask what they are thinking of remodeling. Leave "details" empty.
@@ -405,25 +420,31 @@ curl_setopt_array($ch, [
 $res = curl_exec($ch);
 $http = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
 
-/* one line per question for "what are people asking" (no IP: a salted daily visitor hash only) */
-function ask_log(string $q, string $status, string $link, int $http, float $t0): void {
-    $page = (string)parse_url((string)($_SERVER['HTTP_REFERER'] ?? ''), PHP_URL_PATH);
-    $q = preg_replace(['/[^\s@]+@[^\s@]+/', '/\d{7,}/'], ['[email]', '[number]'], $q);
-    $row = ['t' => date('c'), 'q' => $q, 'page' => $page, 'link' => $link, 'status' => $status, 'http' => $http,
-            'ms' => (int)round((microtime(true) - $t0) * 1000), 'v' => substr(hash('sha256', date('Y-m-d') . '|' . ask_client_ip()), 0, 12)];
+/* One line per question, for "what people ask" (Smart Search: HOW-IT-WORKS.md, Logging). No IP: a salted daily
+   visitor hash only. The command-line ask (our tests) never logs. */
+function ask_log(string $q, string $status, array $reply, int $http, float $t0, string $src): void {
+    if (PHP_SAPI === 'cli') return;
+    $scrub = fn($t) => preg_replace(['/[^\s@]+@[^\s@]+/', '/\d{7,}/'], ['[email]', '[number]'], (string)$t);
+    $row = ['t' => date('c'), 'src' => $src, 'q' => $scrub($q),
+            'page' => (string)parse_url((string)($_SERVER['HTTP_REFERER'] ?? ''), PHP_URL_PATH),
+            'answer' => (string)($reply['answer'] ?? ''), 'details' => (string)($reply['details'] ?? ''),
+            'links' => array_values(array_map(fn($l) => $l['url'] ?? '', (array)($reply['links'] ?? []))),
+            'status' => $status, 'http' => $http, 'ms' => (int)round((microtime(true) - $t0) * 1000),
+            'v' => substr(hash('sha256', date('Y-m-d') . '|' . ask_client_ip()), 0, 12)];
     @file_put_contents(ask_dir('ask-log') . '/' . date('Y-m') . '.jsonl', json_encode($row, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) . "\n", FILE_APPEND | LOCK_EX);
 }
 
 $data = is_string($res) ? json_decode($res, true) : null;
 $raw = $data['candidates'][0]['content']['parts'][0]['text'] ?? null;
 if (!$raw) {
-    ask_log($question, 'error', '', $http, $t0);
+    ask_log($question, 'error', [], $http, $t0, $src);
     ask_out(['error' => 'No answer returned.'], 502);
 }
 $parsed = json_decode(trim($raw), true);
 if (!is_array($parsed) || empty($parsed['answer'])) {
-    ask_log($question, 'answered', '', $http, $t0);
-    ask_out(['answer' => trim(preg_replace('/\s+/u', ' ', $raw)), 'details' => '', 'links' => [], 'suggestions' => []]);
+    $plain = ['answer' => trim(preg_replace('/\s+/u', ' ', $raw)), 'details' => '', 'links' => [], 'suggestions' => []];
+    ask_log($question, 'answered', $plain, $http, $t0, $src);
+    ask_out($plain);
 }
 
 $clean = function ($s): string {
@@ -459,5 +480,5 @@ $out = [
     'links' => array_values($links),
     'suggestions' => array_slice($suggestions, 0, 3),
 ];
-ask_log($question, 'answered', $links ? array_key_first($links) : '', $http, $t0);
+ask_log($question, 'answered', $out, $http, $t0, $src);
 ask_out($out);
