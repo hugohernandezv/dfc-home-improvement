@@ -150,8 +150,9 @@
         setChips((d.suggestions || []).slice(0, 3), "Ask next");
       })
       .catch(function (err) {
-        var msg = err && err.message && /limit|busy|call/i.test(err.message) ? esc(err.message)
-          : "Sorry, we could not get an answer right now. Please try again, or call us at <strong>" + PHONE + "</strong>.";
+        // the server's own message for limits ("Please wait a moment...") reads better than the generic one
+        var m = err && err.name !== "TypeError" && err.message && !/^No answer|^Not allowed/.test(err.message) ? err.message : "";
+        var msg = m ? esc(m) : "Sorry, we could not get an answer right now. Please try again, or call us at <strong>" + PHONE + "</strong>.";
         answer.innerHTML = echo(q) + '<p class="ap-lead ap-err">' + msg + "</p>";
         setChips(EXAMPLES, "Popular questions");
       })

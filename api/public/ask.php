@@ -44,30 +44,73 @@ function ask_dir(string $name): string {
     return $dir;
 }
 
-/* Public endpoint that costs money per call: a per-visitor hourly cap and a site-wide daily ceiling. */
-function ask_throttle(int $perHour, int $perDay): void {
-    $dir = sys_get_temp_dir() . '/dfc-ask';
-    @mkdir($dir, 0700, true);
-    $mine = $dir . '/v-' . hash('sha256', ask_client_ip() . date('Y-m-d-H')) . '.cnt';
-    $n = (int)@file_get_contents($mine);
-    if ($n >= $perHour) ask_out(['error' => 'You have asked a lot of questions this hour. Please try again a little later, or give us a call at (703) 596-8375.'], 429);
-    $all = $dir . '/all-' . date('Y-m-d') . '.cnt';
-    $t = (int)@file_get_contents($all);
-    if ($t >= $perDay) ask_out(['error' => 'Our assistant is very busy today. Please give us a call at (703) 596-8375.'], 429);
-    @file_put_contents($mine, (string)($n + 1), LOCK_EX);
-    @file_put_contents($all, (string)($t + 1), LOCK_EX);
+/* ---------- protections (this endpoint costs money per question) ----------
+   1. Only DFC's own pages may ask: the Origin (or Referer) host must be on the allowlist, and a
+      browser's Sec-Fetch-Site must say same-origin. No CORS headers are ever sent, so other
+      websites' scripts cannot call it from a visitor's browser.
+   2. Only a JSON POST, with a small body (4 KB) and a question of at most 500 characters.
+   3. Per visitor: 6 a minute, 30 an hour, 80 a day. Site-wide: 1,500 a day.
+   ASK_ALLOWED_HOSTS (comma separated) can replace the default allowlist from Railway. */
+const ASK_HOSTS_DEFAULT = 'www.dfchomeimprovement.com,dfchomeimprovement.com,web-preview-3973.up.railway.app';
+
+function ask_allowed_hosts(): array {
+    $env = trim((string)getenv('ASK_ALLOWED_HOSTS'));
+    return array_values(array_filter(array_map('trim', explode(',', strtolower($env !== '' ? $env : ASK_HOSTS_DEFAULT)))));
 }
 
-/* The site to read: the host the visitor is on (Caddy passes it through), limited to DFC's own
-   domains and Railway preview hosts. SITE_ORIGIN overrides it for local testing. */
+/* host of the page that sent the question: Origin first, Referer when a browser leaves Origin out */
+function ask_page_host(): string {
+    foreach (['HTTP_ORIGIN', 'HTTP_REFERER'] as $h) {
+        $v = trim((string)($_SERVER[$h] ?? ''));
+        if ($v === '' || $v === 'null') continue;
+        $host = strtolower((string)parse_url($v, PHP_URL_HOST));
+        if ($host !== '') return $host;
+    }
+    return '';
+}
+
+function ask_guard(): void {
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') ask_out(['error' => 'POST only'], 405);
+    if (!in_array(ask_page_host(), ask_allowed_hosts(), true)) ask_out(['error' => 'Not allowed.'], 403);
+    $site = strtolower((string)($_SERVER['HTTP_SEC_FETCH_SITE'] ?? ''));
+    if ($site !== '' && $site !== 'same-origin') ask_out(['error' => 'Not allowed.'], 403);
+    if (!str_contains(strtolower((string)($_SERVER['CONTENT_TYPE'] ?? '')), 'application/json')) ask_out(['error' => 'Not allowed.'], 415);
+    if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 4096) ask_out(['error' => 'Question is too long.'], 413);
+}
+
+function ask_throttle(): void {
+    $dir = sys_get_temp_dir() . '/dfc-ask';
+    @mkdir($dir, 0700, true);
+    $ip = ask_client_ip();
+    $windows = [
+        ['m', date('Y-m-d-H-i'), 6,  'Please wait a moment before asking another question.'],
+        ['h', date('Y-m-d-H'),   30, 'You have asked a lot of questions this hour. Please try again a little later, or give us a call at (703) 596-8375.'],
+        ['d', date('Y-m-d'),     80, 'You have reached today\'s limit for questions. Please give us a call at (703) 596-8375.'],
+    ];
+    $hits = [];
+    foreach ($windows as [$k, $win, $max, $msg]) {
+        $f = $dir . '/' . $k . '-' . hash('sha256', $ip . '|' . $win) . '.cnt';
+        $n = (int)@file_get_contents($f);
+        if ($n >= $max) ask_out(['error' => $msg], 429);
+        $hits[$f] = $n;
+    }
+    $all = $dir . '/all-' . date('Y-m-d') . '.cnt';
+    $t = (int)@file_get_contents($all);
+    if ($t >= 1500) ask_out(['error' => 'Our assistant is very busy today. Please give us a call at (703) 596-8375.'], 429);
+    foreach ($hits as $f => $n) @file_put_contents($f, (string)($n + 1), LOCK_EX);
+    @file_put_contents($all, (string)($t + 1), LOCK_EX);
+    if (random_int(1, 50) === 1) {   // now and then, clear counters older than two days
+        foreach (glob($dir . '/*.cnt') ?: [] as $f) if (@filemtime($f) < time() - 2 * 86400) @unlink($f);
+    }
+}
+
+/* The site to read: the allowlisted page the question came from (preview answers from preview),
+   otherwise production. SITE_ORIGIN overrides it for local testing. */
 function ask_origin(): string {
     $env = trim((string)getenv('SITE_ORIGIN'));
     if ($env !== '') return rtrim($env, '/');
-    $host = strtolower((string)($_SERVER['HTTP_X_FORWARDED_HOST'] ?? $_SERVER['HTTP_HOST'] ?? ''));
-    $host = trim(explode(',', $host)[0]);
-    $host = preg_replace('/:\d+$/', '', $host);
-    if (preg_match('/^(www\.)?dfchomeimprovement\.com$/', $host)) return 'https://www.dfchomeimprovement.com';
-    if (preg_match('/^[a-z0-9-]+\.up\.railway\.app$/', $host)) return 'https://' . $host;
+    $host = ask_page_host();
+    if (in_array($host, ask_allowed_hosts(), true)) return 'https://' . ($host === 'dfchomeimprovement.com' ? 'www.dfchomeimprovement.com' : $host);
     return 'https://www.dfchomeimprovement.com';
 }
 
@@ -270,16 +313,15 @@ function ask_rank(array $rows, string $question, int $take = 7): array {
 
 /* Command line test: ASK_JSON='{"question":"..."}' SITE_ORIGIN=https://... GOOGLE_AI_KEY=... php ask.php */
 $CLI = PHP_SAPI === 'cli';
-if (!$CLI && ($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') { http_response_code(204); exit; }
-if (!$CLI && ($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') ask_out(['error' => 'POST only'], 405);
-$in = json_decode($CLI ? (string)getenv('ASK_JSON') : (string)file_get_contents('php://input'), true) ?: [];
+if (!$CLI) ask_guard();
+$in = json_decode($CLI ? (string)getenv('ASK_JSON') : (string)file_get_contents('php://input', false, null, 0, 4096), true) ?: [];
 $question = trim(preg_replace('/\s+/u', ' ', (string)($in['question'] ?? '')));
 if ($question === '') ask_out(['error' => 'Please enter a question.'], 400);
 if (mb_strlen($question) > 500) $question = mb_substr($question, 0, 500);
 
 $key = (string)getenv('GOOGLE_AI_KEY');
 if ($key === '') ask_out(['error' => 'The assistant is not connected yet.'], 503);
-if (!$CLI) ask_throttle(30, 1500);
+if (!$CLI) ask_throttle();
 
 $t0 = microtime(true);
 $origin = ask_origin();
