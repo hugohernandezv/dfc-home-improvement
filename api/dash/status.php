@@ -42,7 +42,7 @@ function status_run(): array {
         : ['name' => 'General APIs', 'state' => 'warn', 'text' => 'Not responding'];
 
     // Webhooks: the website's enquiry endpoint answers through the live site (refuses a GET with 405).
-    $w = http_probe(SITE_URL . '/api/enquiry', 8);
+    $w = http_probe(site_origin() . '/api/enquiry', 8);
     $rows[] = ($w['code'] === 405 || $w['code'] === 403)
         ? ['name' => 'Webhooks', 'state' => 'ok', 'text' => 'Operational']
         : ['name' => 'Webhooks', 'state' => 'warn', 'text' => 'Not responding'];
@@ -52,7 +52,7 @@ function status_run(): array {
     catch (Throwable $e) { $rows[] = ['name' => 'Dashboard', 'state' => 'down', 'text' => 'Storage error']; }
 
     // Website: the real homepage loads.
-    $s = http_probe(SITE_URL . '/', 10);
+    $s = http_probe(site_origin() . '/', 10);
     $rows[] = ($s['code'] === 200 && stripos($s['body'], 'DFC Home Improvement') !== false)
         ? ['name' => 'Website', 'state' => 'ok', 'text' => 'Online']
         : ['name' => 'Website', 'state' => 'down', 'text' => 'Not loading'];

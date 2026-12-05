@@ -107,8 +107,20 @@ function now(): string { return date('c'); }
 
 /* ---------------------------------------------------------------- sessions, sign-in, CSRF */
 
+/* Visitors always reach the dashboard over https (Railway's edge), but the site's Caddy talks to this
+   service over plain http inside Railway, so the forwarded scheme says http. Treat every real host as
+   https; only a local test on localhost gets a non-secure cookie. */
 function is_https(): bool {
-    return strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https' || !empty($_SERVER['HTTPS']);
+    $host = strtolower(preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? '')));
+    return !in_array($host, ['localhost', '127.0.0.1', '[::1]', ''], true);
+}
+
+/* The site this dashboard belongs to: the allowlisted host it is served from (preview checks
+   preview, live checks live), otherwise the live site. */
+function site_origin(): string {
+    $host = strtolower(preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? '')));
+    if ($host === 'web-preview-3973.up.railway.app') return 'https://' . $host;
+    return SITE_URL;
 }
 
 function start_session(): void {
