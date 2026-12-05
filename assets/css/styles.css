@@ -1032,8 +1032,8 @@ form.lead-form .form-actions { grid-column: 1 / -1; display: flex; align-items: 
 .ab-hero-bg img, .pband-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
 .ab-hero-bg::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(13,8,5,.82) 0%, rgba(13,8,5,.6) 42%, rgba(13,8,5,.18) 100%),
-              linear-gradient(0deg, rgba(13,8,5,.55) 0%, rgba(13,8,5,0) 45%);
+  background: linear-gradient(90deg, rgba(13,8,5,.7) 0%, rgba(13,8,5,.46) 38%, rgba(13,8,5,.12) 72%, rgba(13,8,5,0) 100%),
+              linear-gradient(0deg, rgba(13,8,5,.38) 0%, rgba(13,8,5,0) 40%);
 }
 .ab-hero-inner { position: relative; z-index: 1; width: 100%; padding-top: clamp(130px, 18vh, 190px); padding-bottom: clamp(48px, 7vw, 92px); }
 .ab-hero h1 { color: #fff; max-width: none; font-size: clamp(2.7rem, 6vw, 5.2rem); line-height: 1.02; margin-top: .5rem; }
@@ -1094,8 +1094,8 @@ form.lead-form .form-actions { grid-column: 1 / -1; display: flex; align-items: 
 
 /* photo bands (values + closing CTA) */
 .pband { position: relative; overflow: hidden; color: #fff; padding-block: clamp(96px, 13vw, 176px); }
-.pband-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,8,5,.84) 0%, rgba(13,8,5,.62) 48%, rgba(13,8,5,.25) 100%); }
-.pband--cta .pband-bg::after { background: radial-gradient(ellipse at center, rgba(13,8,5,.55) 0%, rgba(13,8,5,.78) 70%), rgba(13,8,5,.2); }
+.pband-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,8,5,.72) 0%, rgba(13,8,5,.48) 40%, rgba(13,8,5,.12) 74%, rgba(13,8,5,0) 100%); }
+.pband--cta .pband-bg::after { background: radial-gradient(ellipse 60% 70% at center, rgba(13,8,5,.56) 0%, rgba(13,8,5,.34) 60%, rgba(13,8,5,.12) 100%); }
 .pband-inner { position: relative; z-index: 1; }
 .pband h2 { color: #fff; max-width: 15ch; }
 .pband--values p { max-width: 58ch; margin-top: 1.3rem; color: rgba(255,255,255,.82); font-size: clamp(1.02rem, 1.2vw, 1.14rem); line-height: 1.65; }
@@ -1202,3 +1202,10 @@ form.lead-form .form-actions { grid-column: 1 / -1; display: flex; align-items: 
 .nowrap { white-space: nowrap; }
 @media (max-width: 700px) { .br-wide { display: none; } }
 .faq-side h2 { font-size: clamp(2rem, 2.9vw, 2.6rem); }
+/* lighter photo overlays (2026-12-05): a soft shadow keeps the text crisp */
+.ab-hero h1, .ab-hero-lead, .ab-hero .breadcrumb, .ab-hero .eyebrow, .pband h2, .pband p, .pband .eyebrow { text-shadow: 0 2px 22px rgba(13,8,5,.45), 0 1px 3px rgba(13,8,5,.3); }
+/* phones: the text spans the full width, so an even overlay instead of a left-to-right fade */
+@media (max-width: 700px) {
+  .ab-hero-bg::after, .pband-bg::after { background: linear-gradient(180deg, rgba(13,8,5,.5) 0%, rgba(13,8,5,.58) 100%); }
+  .pband--cta .pband-bg::after { background: rgba(13,8,5,.5); }
+}

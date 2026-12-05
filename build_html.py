@@ -102,7 +102,7 @@ def thumb(s): return M[s]["thumb"]
 # Google tag (gtag.js) — Google Ads / Analytics
 # Cache-busting version for styles.css / *.js links. Bump on any CSS or JS change,
 # or browsers keep serving their cached copy (Caddy sends no Cache-Control).
-ASSET_VER = "20261205b"
+ASSET_VER = "20261205c"
 
 GTAG = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QRMHK61G1N"></script>
@@ -845,7 +845,7 @@ def build_about():
       <p class="ab-center reveal about-faq">Have questions about how design-build works? <a class="link-arrow" href="index.html#faq">Read our FAQ {ARROW}</a></p>
     </div>
   </section>
-{cta_photo('outdoor-polecat-patio')}
+{cta_photo('wholehome-gallery-06')}
 </main>"""
     page("about.html",
          head("About Us | DFC Home Improvement, Design-Build Remodeling in Northern Virginia",
