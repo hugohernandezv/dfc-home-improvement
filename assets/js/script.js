@@ -52,6 +52,47 @@
     reveals.forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------- gentle parallax on photo bands (wide screens, motion allowed) ---------- */
+  var px = [].slice.call(doc.querySelectorAll("[data-parallax]"));
+  if (px.length && !reduce && window.matchMedia("(min-width: 1024px)").matches) {
+    var pxTick = false;
+    var para = function () {
+      pxTick = false;
+      var vh = window.innerHeight;
+      px.forEach(function (im) {
+        var r = im.parentNode.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        var shift = ((r.top + r.height / 2) - vh / 2) * -0.08;
+        im.style.transform = "translate3d(0," + shift.toFixed(1) + "px,0) scale(1.16)";
+      });
+    };
+    window.addEventListener("scroll", function () {
+      if (!pxTick) { pxTick = true; window.requestAnimationFrame(para); }
+    }, { passive: true });
+    para();
+  }
+
+  /* ---------- count-up numbers ([data-count], optional data-decimals) ---------- */
+  var counters = [].slice.call(doc.querySelectorAll("[data-count]"));
+  if (counters.length && !reduce && "IntersectionObserver" in window) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        cio.unobserve(en.target);
+        var el = en.target, end = parseFloat(el.getAttribute("data-count")),
+            dec = parseInt(el.getAttribute("data-decimals") || "0", 10), t0 = null;
+        var step = function (t) {
+          if (!t0) t0 = t;
+          var k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = (end * e).toFixed(dec);
+          if (k < 1) window.requestAnimationFrame(step);
+        };
+        window.requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { cio.observe(el); });
+  }
+
   /* ---------- portfolio filter ---------- */
   var filters = doc.getElementById("filters");
   var gallery = doc.getElementById("gallery");

@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="assets/logo/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261205a">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261205b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "DFC Home Improvement", "image": "https://www.dfchomeimprovement.com/assets/img/kitchen-thomas-jefferson.jpg", "url": "https://www.dfchomeimprovement.com/", "telephone": "+17035968375", "priceRange": "$$$", "slogan": "Your home should feel like a vacation.", "description": "Class A licensed design-build general contractor for custom homes, new construction, additions and whole-home renovations across Northern Virginia, Richmond and Washington DC.", "address": {"@type": "PostalAddress", "streetAddress": "3060 Williams Drive Suite 300", "addressLocality": "Fairfax", "addressRegion": "VA", "postalCode": "22031", "addressCountry": "US"}, "sameAs": ["https://www.instagram.com/dfchomeimprovement/", "https://www.facebook.com/DFCHome"], "areaServed": ["Northern Virginia", "Fairfax", "Fairfax Station", "Vienna", "Oakton", "McLean", "Arlington", "Alexandria", "Falls Church", "Annandale", "Burke", "Springfield", "Centreville", "Chantilly", "Herndon", "Reston", "Washington DC", "Fredericksburg", "Stafford", "Richmond"], "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": "63"}}</script>
 <!-- Meta Pixel Code -->
 <script>
@@ -222,7 +222,7 @@ src="https://www.facebook.com/tr?id=1029300153267702&ev=PageView&noscript=1"/></
         </a></div></div>
     </div>
   </section>
-  <script src="assets/js/google.js?v=20261205a" defer></script>
+  <script src="assets/js/google.js?v=20261205b" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var w = document.querySelector('.who-video'); if (!w) return;
@@ -243,8 +243,8 @@ src="https://www.facebook.com/tr?id=1029300153267702&ev=PageView&noscript=1"/></
       </div>
       <div class="who-grid">
         <div class="who-video reveal">
-          <video preload="none" playsinline poster="assets/video/dfc-how-we-work-poster-v3.jpg?v=20261205a" aria-label="How DFC Home Improvement works, a 70 second video">
-            <source src="assets/video/dfc-how-we-work.mp4?v=20261205a" type="video/mp4">
+          <video preload="none" playsinline poster="assets/video/dfc-how-we-work-poster-v3.jpg?v=20261205b" aria-label="How DFC Home Improvement works, a 70 second video">
+            <source src="assets/video/dfc-how-we-work.mp4?v=20261205b" type="video/mp4">
           </video>
           <span class="vid-tag" aria-hidden="true">How we work</span>
           <button class="vid-play" type="button" aria-label="Play the video: how we work"></button>
@@ -404,12 +404,22 @@ src="https://www.facebook.com/tr?id=1029300153267702&ev=PageView&noscript=1"/></
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section wrap" id="faq">
-    <div class="head-row simple reveal" style="display:block;max-width:60ch;margin-bottom:clamp(34px,4vw,56px)">
-      <p class="eyebrow">FAQs</p><h2>Your design-build questions, answered.</h2>
-    </div>
-    <div class="faq reveal" style="margin-inline:0">
+  <!-- FAQ: question cards beside an intro, a project photo and a contact card -->
+  <section class="section faq-sec" id="faq">
+    <div class="wrap faq-layout">
+      <aside class="faq-side reveal">
+        <p class="eyebrow">FAQs</p>
+        <h2>Your <span class="nowrap">design-build</span> questions, <span class="accent">answered.</span></h2>
+        <p class="faq-intro">Straight answers about how we work, from the first conversation to the final walkthrough.</p>
+        <div class="faq-photo"><img src="assets/img/kitchen-north-ave.jpg" alt="Finished white kitchen with a marble island by DFC Home Improvement" loading="lazy"></div>
+        <div class="faq-call">
+          <p class="fc-eyebrow">Still have a question?</p>
+          <a class="fc-phone" href="tel:+17035968375">(703) 596-8375</a>
+          <p>Call or text us, or request a free consultation and we will walk you through it.</p>
+          <div class="fc-links"><a href="sms:+17035968375">Text us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a href="contact.html">Free consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </aside>
+      <div class="faq faq--cards reveal d1">
         <details open>
           <summary>What does design-build mean, and why does it matter?</summary>
           <div class="faq-a"><p>It means one team designs and builds your project. At DFC, the same people take you from the first conversation through 3D design and planning, permits, construction and the final walkthrough. You have one point of contact who knows every detail of your home and your plans, and we coordinate the designers, trades and inspections for you, so your project moves forward smoothly.</p></div>
@@ -458,6 +468,7 @@ src="https://www.facebook.com/tr?id=1029300153267702&ev=PageView&noscript=1"/></
           <summary>How do we get started?</summary>
           <div class="faq-a"><p>Request a free consultation online or call us at (703) 596-8375. We will talk through your project, then set up a visit to your home to see the space and talk about your goals. The consultation is free, with no obligation.</p></div>
         </details>
+      </div>
     </div>
   </section>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does design-build mean, and why does it matter?", "acceptedAnswer": {"@type": "Answer", "text": "It means one team designs and builds your project. At DFC, the same people take you from the first conversation through 3D design and planning, permits, construction and the final walkthrough. You have one point of contact who knows every detail of your home and your plans, and we coordinate the designers, trades and inspections for you, so your project moves forward smoothly."}}, {"@type": "Question", "name": "Who will I be working with?", "acceptedAnswer": {"@type": "Answer", "text": "You work with Brian Stone and the DFC team from the first conversation. The people who plan your project are the people who see it through, so you always know who to call, and your questions are answered by someone who knows your home."}}, {"@type": "Question", "name": "Can I see my project before construction starts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We design your project in photoreal 3D, so you can see the finished space, compare layouts and finishes, and make changes while they are still easy to make. It is a big part of how we make sure the finished room is exactly what you pictured."}}, {"@type": "Question", "name": "How do you price a project? Will there be surprises?", "acceptedAnswer": {"@type": "Answer", "text": "We believe in honest pricing and clear communication. Once we understand your goals, we walk you through a detailed, transparent estimate. If a decision would change the cost or the timeline along the way, we explain it to you first, so the choice is always yours."}}, {"@type": "Question", "name": "Do you take care of permits and inspections?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We handle the permits and inspections as part of your project, along with the materials, scheduling and trades, so you can focus on your family while we take care of the details."}}, {"@type": "Question", "name": "What kinds of projects do you take on?", "acceptedAnswer": {"@type": "Answer", "text": "Inside the home, we remodel kitchens, bathrooms, basements and attics and take on whole-home renovations. We also build home additions, custom homes and new construction, along with roofing, siding, decks and patios, garages and foundations. We handle the systems behind the walls too, including plumbing, electrical and HVAC, so everything behind the walls gets the same care as the finishes you see."}}, {"@type": "Question", "name": "How will we stay in touch while the work is underway?", "acceptedAnswer": {"@type": "Answer", "text": "Clear communication is one of our promises. You will know what is happening in your home, what comes next and who to call with a question. We keep a clean job site and treat your home and your family with respect from the first day to the last."}}, {"@type": "Question", "name": "What happens when the project is finished?", "acceptedAnswer": {"@type": "Answer", "text": "We walk through the finished project together, complete every punch-list item and leave your home clean. Our work is backed by a one-year workmanship warranty, and we are here for you after the project is complete."}}, {"@type": "Question", "name": "What areas do you serve?", "acceptedAnswer": {"@type": "Answer", "text": "We serve homeowners throughout Northern Virginia, including Fairfax, Vienna, McLean, Reston, Arlington, Alexandria and Falls Church, and we take on projects in Washington DC, Fredericksburg, Stafford and the Richmond area."}}, {"@type": "Question", "name": "Are you licensed and insured?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. DFC Home Improvement is a Class A licensed contractor in Virginia and is licensed in Washington DC. We are bonded and insured, and we are a BBB Accredited Business with an A+ rating."}}, {"@type": "Question", "name": "Do you offer financing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Through our financing partner, Express Financing Solutions, you can spread the cost of your project into monthly payments. Checking your options is a soft credit check, so it will not affect your credit score."}}, {"@type": "Question", "name": "How do we get started?", "acceptedAnswer": {"@type": "Answer", "text": "Request a free consultation online or call us at (703) 596-8375. We will talk through your project, then set up a visit to your home to see the space and talk about your goals. The consultation is free, with no obligation."}}]}</script>
@@ -521,7 +532,7 @@ src="https://www.facebook.com/tr?id=1029300153267702&ev=PageView&noscript=1"/></
     </div>
   </div>
 </footer>
-<script src="assets/js/track.js?v=20261205a" defer></script>
-<script src="assets/js/script.js?v=20261205a" defer></script>
+<script src="assets/js/track.js?v=20261205b" defer></script>
+<script src="assets/js/script.js?v=20261205b" defer></script>
 </body>
 </html>

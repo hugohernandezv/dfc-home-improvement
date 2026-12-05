@@ -102,7 +102,7 @@ def thumb(s): return M[s]["thumb"]
 # Google tag (gtag.js) — Google Ads / Analytics
 # Cache-busting version for styles.css / *.js links. Bump on any CSS or JS change,
 # or browsers keep serving their cached copy (Caddy sends no Cache-Control).
-ASSET_VER = "20261205a"
+ASSET_VER = "20261205b"
 
 GTAG = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QRMHK61G1N"></script>
@@ -168,7 +168,7 @@ def head(title, desc, page):
 <link rel="apple-touch-icon" href="assets/logo/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css?v={ASSET_VER}">
 <script type="application/ld+json">{json.dumps(jsonld)}</script>
 {META_PIXEL}
@@ -624,13 +624,24 @@ def build_index():
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section wrap" id="faq">
-    <div class="head-row simple reveal" style="display:block;max-width:60ch;margin-bottom:clamp(34px,4vw,56px)">
-      <p class="eyebrow">FAQs</p><h2>Your design-build questions, answered.</h2>
-    </div>
-    <div class="faq reveal" style="margin-inline:0">
+  <!-- FAQ: question cards beside an intro, a project photo and a contact card -->
+  <section class="section faq-sec" id="faq">
+    <div class="wrap faq-layout">
+      <aside class="faq-side reveal">
+        <p class="eyebrow">FAQs</p>
+        <h2>Your <span class="nowrap">design-build</span> questions, <span class="accent">answered.</span></h2>
+        <p class="faq-intro">Straight answers about how we work, from the first conversation to the final walkthrough.</p>
+        <div class="faq-photo"><img src="{img('kitchen-north-ave')}" alt="Finished white kitchen with a marble island by DFC Home Improvement" loading="lazy"></div>
+        <div class="faq-call">
+          <p class="fc-eyebrow">Still have a question?</p>
+          <a class="fc-phone" href="tel:{PHONE_TEL}">{PHONE_DISP}</a>
+          <p>Call or text us, or request a free consultation and we will walk you through it.</p>
+          <div class="fc-links"><a href="sms:{PHONE_TEL}">Text us {ARROW}</a><a href="contact.html">Free consultation {ARROW}</a></div>
+        </div>
+      </aside>
+      <div class="faq faq--cards reveal d1">
 {faq_html}
+      </div>
     </div>
   </section>
   <script type="application/ld+json">{json.dumps(faq_jsonld)}</script>
@@ -651,27 +662,51 @@ ICO = {
     "cube":    '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
     "house":   '<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
     "receipt": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9.5 8h5M9.5 12h5M9.5 16h3"/>',
+    "chat":    '<path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 19.5l1.4-4.4A7.5 7.5 0 1 1 20 11.5z"/><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/>',
+    "permit":  '<rect x="5.5" y="4.5" width="13" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M8.8 13.2l2.2 2.2 4.3-4.5"/>',
+    "hardhat": '<path d="M3 17.5h18"/><path d="M5 17.5v-2.5a7 7 0 0 1 14 0v2.5"/><path d="M10 8.3V5.5h4v2.8"/>',
+    "key":     '<circle cx="8" cy="15.5" r="4"/><path d="M10.9 12.6L19 4.5M15.5 8l2.5 2.5M13.5 10l2 2"/>',
 }
-def ico(name):
-    return ('<span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+def ico(name, cls="why-ico"):
+    return (f'<span class="{cls}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
             f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{ICO[name]}</svg></span>')
+
+def cta_photo(photo):
+    """Closing call to action on a full-width project photo (house style photo band)."""
+    return f"""
+  <section class="pband pband--cta">
+    <div class="pband-bg"><img src="{img(photo)}" alt="" loading="lazy" data-parallax></div>
+    <div class="wrap pband-inner pband-center reveal">
+      <p class="eyebrow on-dark">Have something in mind?</p>
+      <h2>Let's build something worth <span class="accent">coming home to.</span></h2>
+      <div class="cta-actions">
+        <a class="btn btn--clay" href="contact.html">Request a free consultation</a>
+        <a class="link-arrow light" href="tel:{PHONE_TEL}">Call {PHONE_DISP} {ARROW}</a>
+        <a class="link-arrow light" href="sms:{PHONE_TEL}">Text us {ARROW}</a>
+      </div>
+    </div>
+  </section>"""
 
 def build_about():
     steps = [
-        ("01", "The first conversation",
-         "We visit your home, listen to how you live and what you want to change, and talk openly about budget. It is an honest conversation about what is possible, with no pressure."),
-        ("02", "3D design &amp; planning",
-         "We design your space and model it in photoreal 3D, so you can see the finished room, compare layouts and choose finishes before anything is ordered or demolished."),
-        ("03", "Permits &amp; preparation",
+        ("chat", "The first conversation",
+         "We visit your home, listen to how you live and what you want to change, and talk openly about budget. No pressure, just an honest conversation about what is possible."),
+        ("cube", "3D design &amp; planning",
+         "We design your space and model it in photoreal 3D, so you can see the finished room and choose finishes before anything is ordered or demolished."),
+        ("permit", "Permits &amp; preparation",
          "We take care of permits, inspections, materials and scheduling, and coordinate every trade your project needs."),
-        ("04", "Construction",
-         "Our licensed, insured crews build your project with clear, direct communication, so you always know what is happening in your home and what comes next. We keep a clean job site and respect your household throughout."),
-        ("05", "Final walkthrough",
-         "We walk through the finished project with you, complete every punch-list item and leave your home clean. Our work is backed by a one-year workmanship warranty, and we are here for you after the project is done."),
+        ("hardhat", "Construction",
+         "Our licensed, insured crews build your project with clear, direct communication, a clean job site and respect for your household."),
+        ("key", "Final walkthrough",
+         "We walk the finished project with you, complete every punch-list item and back our work with a one-year workmanship warranty."),
     ]
     steps_html = "\n".join(
-        f'        <div class="p-row reveal"><div class="p-no">{n}</div><h3>{t}</h3><p>{b}</p></div>'
-        for n, t, b in steps)
+        f"""      <li class="step reveal d{min(i, 5)}">
+        <span class="step-no">{i:02d}</span>
+        {ico(k, "step-ico")}
+        <h3>{t}</h3>
+        <p>{b}</p>
+      </li>""" for i, (k, t, b) in enumerate(steps, 1))
 
     why = [
         ("license", "Class A licensed",
@@ -684,76 +719,112 @@ def build_about():
          "Our pricing is honest and detailed, and we keep you informed at every step. If a decision would change the cost or the timeline, we explain it to you first."),
     ]
     why_html = "\n".join(
-        f"""        <article class="why-card reveal d{i}">
-          {ico(k)}
-          <h3>{t}</h3>
-          <p>{d}</p>
-        </article>""" for i, (k, t, d) in enumerate(why, 1))
+        f"""      <article class="why-card reveal d{i}">
+        {ico(k)}
+        <h3>{t}</h3>
+        <p>{d}</p>
+      </article>""" for i, (k, t, d) in enumerate(why, 1))
 
     picks = {n: (proj, q) for n, proj, q in GOOGLE_REVIEWS_PICKS}
     quotes = ["Sandra Perroni", "Shelton L", "Vincent Jacobucci"]
-    reviews_html = "\n".join(review_card(picks[n][1], f"{n} &middot; {picks[n][0]}") for n in quotes)
+    reviews_html = "\n".join(
+        f"""      <figure class="rv-card reveal d{i}">
+        <div class="rv-top"><span class="rv-stars" aria-label="5 out of 5 stars">★★★★★</span>{GOOGLE_G}</div>
+        <blockquote><p>&ldquo;{picks[n][1]}&rdquo;</p></blockquote>
+        <figcaption><span class="rv-av" aria-hidden="true">{n[0]}</span><span><strong>{n}</strong>{picks[n][0]}</span></figcaption>
+      </figure>""" for i, n in enumerate(quotes, 1))
 
     body = f"""
 <main id="top">
-{page_head("About Us", "The people behind DFC Home Improvement.", "We are Brian Stone and the DFC team, a Class A licensed design-build firm serving Northern Virginia, Washington DC and Richmond. We design your project, build it and stand behind it.")}
+
+  <!-- HERO: full-width project photo -->
+  <section class="ab-hero">
+    <div class="ab-hero-bg"><img src="{img('wholehome-gallery-03')}" alt="Living room with a wood accent wall and fireplace, remodeled by DFC Home Improvement" fetchpriority="high"></div>
+    <div class="wrap ab-hero-inner">
+      <p class="breadcrumb reveal"><a href="index.html">Home</a> / About Us</p>
+      <p class="eyebrow on-dark reveal">About DFC</p>
+      <h1 class="reveal d1">The people behind<br class="br-wide"> <span class="accent">DFC Home Improvement.</span></h1>
+      <p class="ab-hero-lead reveal d2">We are Brian Stone and the DFC team, a Class A licensed design-build firm serving Northern Virginia, Washington DC and Richmond. We design your project, build it and stand behind it.</p>
+      <div class="ab-hero-actions reveal d3">
+        <a class="btn btn--clay" href="contact.html">Request a free consultation</a>
+        <a class="btn btn--light" href="#design-build">How design-build works</a>
+      </div>
+      <ul class="ab-stats reveal d4" aria-label="DFC at a glance">
+        <li><strong>A</strong><span>Class A licensed</span></li>
+        <li><strong data-count="{GOOGLE_RATING}" data-decimals="1">{GOOGLE_RATING}</strong><span>Google rating</span></li>
+        <li><strong>A+</strong><span>BBB rating</span></li>
+        <li><strong>1</strong><span>Team, design to build</span></li>
+      </ul>
+    </div>
+  </section>
 
   <!-- WHO WE ARE -->
-  <section class="section wrap">
-    <div class="svc-row">
-      <div class="stmt reveal">
+  <section class="section ab-who">
+    <div class="wrap ab-who-grid">
+      <div class="ab-who-copy reveal">
         <p class="eyebrow">Who we are</p>
-        <h2>We build every project as if it were our own home.</h2>
-        <p style="margin-top:1.1em">When you invite us into your home, you are trusting us with the place where your family lives, gathers and rests. We take that trust personally. It shapes everything we do, from the first visit to your home to the final walkthrough.</p>
-        <p style="margin-top:1em">DFC Home Improvement is a Class A licensed design-build firm led by owner Brian Stone. The same team that designs your project builds it, so you have one group of people who know your home, your budget and your plans, and one number to call. We coordinate the designers, trades and inspections for you.</p>
-        <p style="margin-top:1em">We work from Richmond to Washington DC and across Northern Virginia, on kitchens, bathrooms, basements and whole-home renovations, additions and new construction, inside and out.</p>
+        <h2>We build every project as if it were <span class="accent">our own home.</span></h2>
+        <p class="lead">When you invite us into your home, you are trusting us with the place where your family lives, gathers and rests. We take that trust personally.</p>
+        <p>DFC Home Improvement is a Class A licensed design-build firm led by owner Brian Stone. The same team that designs your project builds it, so you have one group of people who know your home, your budget and your plans, and one number to call. We coordinate the designers, trades and inspections for you.</p>
+        <p>We work from Richmond to Washington DC and across Northern Virginia, on kitchens, bathrooms, basements and whole-home renovations, additions and new construction, inside and out.</p>
+        <p class="ab-who-link"><a class="link-arrow" href="portfolio.html">See our work {ARROW}</a></p>
       </div>
-      <div class="media reveal d1"><img src="{img('wholehome-gallery-01')}" alt="Open living room and kitchen from a whole-home renovation by DFC Home Improvement" loading="lazy"></div>
+      <div class="ab-collage reveal d1">
+        <img class="abc-main" src="{img('wholehome-gallery-01')}" alt="Open living room and kitchen from a whole-home renovation by DFC Home Improvement" loading="lazy">
+        <img class="abc-small" src="{img('kitchen-polecat-lane')}" alt="Finished kitchen by DFC Home Improvement" loading="lazy">
+        <div class="abc-badge">{ico("license", "abc-ico")}<span><strong>Class A licensed</strong>Design-build firm</span></div>
+      </div>
     </div>
   </section>
 
   <!-- DESIGN-BUILD, STEP BY STEP -->
-  <section class="section bg-sage" id="design-build">
+  <section class="section ab-steps" id="design-build">
     <div class="wrap">
-      <div class="head-row">
-        <div class="reveal"><p class="eyebrow">Design-build, explained</p><h2>One team, from the first conversation to the final walkthrough.</h2></div>
-        <p class="h-right reveal d1">With design-build, the people who design your project are the same people who build it. You always know who to call, and every decision stays connected from the first sketch to the last detail.</p>
+      <div class="ab-center reveal">
+        <p class="eyebrow">Design-build, explained</p>
+        <h2>One team, from the first conversation to the <span class="accent">final walkthrough.</span></h2>
+        <p class="lead">With design-build, the people who design your project are the same people who build it. You always know who to call, and every decision stays connected from the first sketch to the last detail.</p>
       </div>
-      <div class="process">
+      <ol class="steps">
 {steps_html}
-      </div>
-      <p class="reveal" style="margin-top:clamp(28px,3vw,44px)"><a class="link-arrow" href="our-process.html">See real projects at every stage {ARROW}</a></p>
+      </ol>
+      <p class="ab-center reveal" style="margin-top:clamp(34px,4vw,52px)"><a class="link-arrow" href="our-process.html">See real projects at every stage {ARROW}</a></p>
+    </div>
+  </section>
+
+  <!-- VALUES: photo band -->
+  <section class="pband pband--values">
+    <div class="pband-bg"><img src="{img('wholehome-gallery-09')}" alt="" loading="lazy" data-parallax></div>
+    <div class="wrap pband-inner reveal">
+      <p class="eyebrow on-dark">Our values</p>
+      <h2>Built on integrity. <span class="accent">Led by faith.</span></h2>
+      <p>Integrity and faith are the foundation of DFC, and they show up in the everyday details: honest answers about cost and timing, clear communication, and treating your home and your family with the care and respect they deserve. It is the same way we would want our own home to be treated.</p>
+      <ul class="value-chips">
+        <li>Honest answers</li><li>Clear communication</li><li>Care &amp; respect</li>
+      </ul>
     </div>
   </section>
 
   <!-- WHY HOMEOWNERS CHOOSE DFC -->
-  <section class="section wrap">
-    <div class="head-row">
-      <div class="reveal"><p class="eyebrow">Why homeowners choose DFC</p><h2>What sets us apart.</h2></div>
-      <p class="h-right reveal d1">The right credentials, a clear picture of the finished space, one team for everything and pricing you can trust.</p>
-    </div>
-    <div class="why-grid">
+  <section class="section ab-why">
+    <div class="wrap">
+      <div class="ab-center reveal">
+        <p class="eyebrow">Why homeowners choose DFC</p>
+        <h2>What sets us <span class="accent">apart.</span></h2>
+        <p class="lead">The right credentials, a clear picture of the finished space, one team for everything and pricing you can trust.</p>
+      </div>
+      <div class="why-grid">
 {why_html}
+      </div>
     </div>
-  </section>
-
-  <!-- VALUES BAND -->
-  <section class="feature bg-night">
-    <div class="f-copy reveal">
-      <p class="eyebrow on-dark">Our values</p>
-      <h2>Built on integrity. Led by faith.</h2>
-      <p style="margin-top:1.4em;color:rgba(255,255,255,.74)">Integrity and faith are the foundation of DFC, and they show up in the everyday details: honest answers about cost and timing, clear communication, and treating your home and your family with the care and respect they deserve.</p>
-      <p style="margin-top:1em;color:rgba(255,255,255,.74)">It is the same way we would want our own home to be treated.</p>
-    </div>
-    <div class="f-img"><img src="{img('wholehome-gallery-09')}" alt="Warm living room with a fireplace from a DFC Home Improvement renovation" loading="lazy"></div>
   </section>
 
   <!-- A NOTE FROM BRIAN -->
-  <section class="section bg-paper">
+  <section class="section ab-note">
     <div class="wrap about-note reveal">
-      <img class="an-photo" src="assets/img/brian-owner.jpg" alt="Brian Stone, owner of DFC Home Improvement" width="480" height="480" loading="lazy">
+      <div class="an-photo-wrap"><img class="an-photo" src="assets/img/brian-owner.jpg" alt="Brian Stone, owner of DFC Home Improvement" width="480" height="480" loading="lazy"></div>
       <div class="an-body">
-        <p class="eyebrow">A note from Brian</p>
+        <p class="eyebrow on-dark">A note from Brian</p>
         <blockquote><p>When a family invites us into their home, they are trusting us with the place where their life happens. I take that seriously, and so does every person on our team. We listen first, we design it with you so you can see it before we build, and we tell you the truth about cost and timing. My goal is simple: when we finish, you love your home, and you would call us again.</p></blockquote>
         <p class="an-sign"><strong>Brian Stone</strong>Owner, DFC Home Improvement</p>
       </div>
@@ -761,17 +832,20 @@ def build_about():
   </section>
 
   <!-- REVIEWS -->
-  <section class="section wrap">
-    <div class="head-row">
-      <div class="reveal"><p class="eyebrow">In our clients' words</p><h2>What homeowners say about working with us.</h2></div>
-      <p class="h-right reveal d1"><a class="link-arrow" href="{GOOGLE_MAPS_URL}" target="_blank" rel="noopener">Read our Google reviews {ARROW}</a></p>
-    </div>
-    <div class="reviews-grid about-reviews">
+  <section class="section ab-reviews">
+    <div class="wrap">
+      <div class="ab-center reveal">
+        <p class="eyebrow">In our clients' words</p>
+        <h2>What homeowners say about <span class="accent">working with us.</span></h2>
+        <a class="rv-summary" href="{GOOGLE_MAPS_URL}" target="_blank" rel="noopener">{GOOGLE_G}<span class="rv-stars" aria-hidden="true">★★★★★</span><strong>{GOOGLE_RATING}</strong> from {GOOGLE_REVIEWS} Google reviews</a>
+      </div>
+      <div class="rv-grid">
 {reviews_html}
+      </div>
+      <p class="ab-center reveal about-faq">Have questions about how design-build works? <a class="link-arrow" href="index.html#faq">Read our FAQ {ARROW}</a></p>
     </div>
-    <p class="reveal about-faq">Have questions about how design-build works? <a class="link-arrow" href="index.html#faq">Read our FAQ {ARROW}</a></p>
   </section>
-{cta()}
+{cta_photo('outdoor-polecat-patio')}
 </main>"""
     page("about.html",
          head("About Us | DFC Home Improvement, Design-Build Remodeling in Northern Virginia",
