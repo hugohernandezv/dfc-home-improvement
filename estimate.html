@@ -1310,7 +1310,21 @@ src="https://www.facebook.com/tr?id=1029300153267702&ev=PageView&noscript=1"/></
     payload.append('submitted_at',new Date().toISOString());
   }
 
+  /* A copy of every lead goes to the dashboard's Messages tab (never blocks or changes the email). */
+  function copyToDashboard(payload){
+    try{
+      var g=function(k){var v=payload.get(k);return v==null?'':String(v);};
+      var lines=[];
+      [['Project','projectType'],['Zip','zip'],['Scope','scope'],['Timeline','timeline'],['Address','address'],['Estimated range','rangeLabel'],['Photos','photoCount']].forEach(function(p){var v=g(p[1]);if(v&&v!=='0')lines.push(p[0]+': '+v);});
+      fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({
+        name:([g('firstName'),g('lastName')].join(' ').trim())||g('name'),email:g('email'),phone:g('phone'),
+        service:g('projectType')||'Cost guide',message:lines.join('\n')||'Asked for the free 2026 Northern Virginia cost guide.',
+        source:g('source').replace(/ \(dfchomeimprovement\.com\/estimate\)/,'')})}).catch(function(){});
+    }catch(e){}
+  }
+
   function postLead(payload){
+    copyToDashboard(payload);
     return fetch(FORMSUBMIT_ENDPOINT,{
       method:'POST',
       headers:{'Accept':'application/json'},
@@ -1427,6 +1441,6 @@ src="https://www.facebook.com/tr?id=1029300153267702&ev=PageView&noscript=1"/></
 
 })();
 </script>
-<script src="/assets/js/track.js?v=20261205g" defer></script>
+<script src="/assets/js/track.js?v=20261205h" defer></script>
 </body>
 </html>

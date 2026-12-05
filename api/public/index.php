@@ -6,6 +6,15 @@ if ($path === '/api/google') {
     require __DIR__ . '/google.php';
     exit;
 }
+// Client dashboard (iCreate Dashboard 3.0) at /login. Its code lives outside the web root in /dash.
+if ($path === '/login' || str_starts_with($path, '/login/')) {
+    require (is_dir('/dash') ? '/dash' : __DIR__ . '/../dash') . '/app.php';
+    exit;
+}
+if ($path === '/api/enquiry') {
+    require (is_dir('/dash') ? '/dash' : __DIR__ . '/../dash') . '/enquiry.php';
+    exit;
+}
 if ($path === '/api/ask') {
     require __DIR__ . '/ask.php';
     exit;

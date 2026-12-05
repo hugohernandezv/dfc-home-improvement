@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>[Company Name]: your website in July 2026</title>
+<!--
+  MONTHLY REPORT
+  ──────────────────────────────────────────────────────────────────────────
+  Built to look like the dashboard, not like a newsletter. Same canvas
+  (#f5f6f8), same white cards with a hairline border and an 18px radius, same
+  navy rail colour on the masthead, same brand blue. A client who opens this
+  and then opens their dashboard should feel they are in one place.
+
+  NO COMPARISONS: nothing in here is measured against last month. A good month
+  reads fine either way, and a bad one turns the report into bad news landing
+  in the client's inbox unprompted. The figures stand on their own.
+
+  RHYTHM: a stack of soft cards rather than full-bleed bands. VISITORS opens
+  it, set big, then contacts received, then the charts, then the care card.
+  The only inverted card is that care section at the bottom, which is the
+  retention argument.
+
+  WHY VISITORS AND NOT CONTACTS: visitors is the biggest honest number a
+  website makes, and the only one that is never embarrassing. Contacts led
+  the report once, and on a quiet month that meant opening an email that said
+  "2" in 54px. Both numbers are true; only one of them should be the first
+  thing seen. Do not swap them back.
+
+  THE CHARTS ARE TABLE CELLS. Every bar in here is a <td> with a percentage
+  width and a bgcolor. Nothing is an image and nothing is SVG, on purpose:
+    - Outlook on Windows renders through Word. No SVG, no conic-gradient,
+      no CSS transforms. A pie chart drawn any clever way is a blank space.
+    - Images are blocked by default in Outlook and in plenty of other
+      clients, so a chart shipped as a PNG shows the reader nothing at all.
+    - A table cell with a width and a bgcolor renders in every client there
+      is, including Outlook 2007.
+  So the pie chart is a STACKED BAR: the same slices laid end to end, with a
+  legend under it. It reads at a glance and it cannot fail to render. Do not
+  "improve" it into a circle.
+
+  Vertical bars (busiest days) are each their own little table with a spacer
+  row above the coloured row. valign on a td is the one layout rule Outlook
+  and Gmail agree on, so the bars sit on the baseline everywhere.
+
+  NO MONEY FIGURE: this report carries no estimated value in money, by
+  design. Most clients publish no prices, so the figure could not be built for
+  them, and a report that exists in two different versions stops being the
+  same document. Website value lives on the Analytics tab instead.
+
+  NO PER-CLIENT COLOURS. Same as the dashboard: the default blue (#1a6fa0), its
+  three tints and the gold, for every client. Only their logo, their name and
+  their numbers change. Every client's report is recognisably the same
+  document, and nobody has to remix a colour ramp per build.
+
+  IMAGES: my two logos are hosted at icreateyoursite.com/email/ and are already
+  absolute. The CLIENT logo and the icons/ here are RELATIVE so this file
+  previews on your computer — before a real send, upload them to the client's
+  own website at /email/ and change every src to the full https:// address.
+  Steps in Backend Setup.txt: UPLOAD THE REPORT'S IMAGES TO THE CLIENT'S WEBSITE.
+
+  Email rules obeyed: tables for layout, inline styles, no webfonts (Outlook
+  strips them; Georgia ships everywhere), no JS, no flexbox.
+  KNOWN: Outlook on Windows ignores border-radius, so it renders these cards
+  square. Everything else about the layout is identical there, which is why
+  nothing depends on the corners.
+-->
+<style>
+  /* Apple Mail and iOS honour this; everything else keeps the light design. */
+  @media (prefers-color-scheme: dark) {
+    .paper { background:#0d1117 !important; }
+    .card  { background:#161b22 !important; border-color:#262d38 !important; }
+    .ink   { color:#e9edf2 !important; }
+    .ink-2 { color:#aab3bf !important; }
+    .ink-3 { color:#7b8694 !important; }
+    .rule  { border-color:#262d38 !important; }
+    .track { background:#262d38 !important; }
+    .soft  { background:#16242e !important; }
+    .chip  { background:#ffffff !important; }
+  }
+  @media (max-width:620px) {
+    .pad   { padding-left:20px !important; padding-right:20px !important; }
+    .hero  { font-size:50px !important; }
+    /* A td set to display:block still gets laid out in its row unless the
+       table and the row stack too. All three, or nothing stacks. */
+    .rows, .rows > tbody, .rows > tbody > tr { display:block !important; width:100% !important; }
+    /* width:auto, not 100%: these cells carry padding, and without
+       border-box a 100% width plus padding overflows the screen. */
+    .rows > tbody > tr > td { display:block !important; width:auto !important; }
+    .stack { display:block !important; width:auto !important; }
+    .gap   { display:none !important; }
+    .sp    { display:block !important; height:14px !important; font-size:0 !important; line-height:0 !important; }
+    .mhl   { display:block !important; width:auto !important; }
+    .mhr   { display:block !important; width:auto !important; text-align:left !important; padding:18px 0 0 !important; }
+  }
+</style>
+</head>
+
+<body class="paper" style="margin:0;padding:0;background:#f5f6f8;-webkit-font-smoothing:antialiased;">
+
+<!-- inbox preview line. Lead with the headline figure. -->
+<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">
+  438 people visited your website in July.
+  &#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;
+</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="paper" style="background:#f5f6f8;">
+<tr><td align="center" style="padding:28px 12px 40px;">
+
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+
+  <!-- ══ masthead ══════════════════════════════════════════════════════ -->
+  <tr><td style="background:#0a1628;border-radius:18px;padding:22px 26px;" class="pad">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+      <tr>
+        <td class="mhl" align="left" valign="middle">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <!-- A white chip, so ANY client logo reads on the dark masthead —
+                 most arrive as dark ink on transparent. -->
+            <td class="chip" align="center" valign="middle" bgcolor="#ffffff" style="background:#ffffff;border-radius:12px;padding:8px 10px;">
+              <!-- PER CLIENT: point this at the logo on the CLIENT's own site, as an
+                   absolute https URL. A relative path will not load in an inbox. -->
+              <img src="../brand/logo.png" alt="" width="40" height="40"
+                   style="display:block;width:40px;height:40px;border:0;outline:none;">
+            </td>
+            <td width="15" style="font-size:0;line-height:0;">&nbsp;</td>
+            <td valign="middle">
+              <div style="font:600 23px/1.2 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#ffffff;letter-spacing:-.01em;">
+                [Company Name]
+              </div>
+              <div style="font:500 16px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#dfe4ea;padding:6px 0 0;">
+                Monthly report &middot; July 2026
+              </div>
+            </td>
+          </tr></table>
+        </td>
+        <td class="mhr" align="right" valign="middle">
+          <div style="font:600 12px/1 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#aab4c2;letter-spacing:.17em;text-transform:uppercase;padding:0 0 9px;">
+            Prepared by
+          </div>
+          <!-- Hosted permanently. Alt text is styled light so the credit still
+               reads in the ~30% of inboxes that block images. -->
+          <img src="https://icreateyoursite.com/email/icreate-light.png" alt="iCreate Your Site" width="168" height="24"
+               style="display:block;width:168px;height:24px;border:0;outline:none;text-decoration:none;font:600 13px/1 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#ffffff;">
+        </td>
+      </tr>
+    </table>
+  </td></tr>
+  <tr><td height="14" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+
+  <!-- ══ headline ══════════════════════════════════════════════════════
+       VISITORS leads, always. It is the biggest honest number a website
+       produces, and it is the one figure that is never embarrassing.
+       Contacts received used to open the report and must not again: a
+       quiet month would have the client opening an email that says "2"
+       in 54px, which is bad news arriving unasked. Contacts moved to the
+       card directly below, still big, just not the first thing seen.
+       No money figure anywhere in here. Value lives on Analytics.
+  -->
+  <tr><td class="card pad" style="background:#ffffff;border:1px solid #e3e3e4;border-radius:18px;padding:26px 28px 24px;">
+    <!-- WHAT HAPPENED THIS MONTH — the summary at the top. Slots when built:
+           {{DOMAIN}}  {{MONTH}}  {{SUMMARY}}
+         {{SUMMARY}} is written by Gemini during the build and checked before
+         use; if the AI fails or the text fails a check, the code-written line
+         is used instead. Rules: THE SUMMARY AT THE TOP in Report Setup.txt.
+         The text here is a sample matching this file's sample numbers. -->
+    <div class="ink" style="font:600 18px/1.35 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#14181f;">What happened on [clientdomain.com] in July</div>
+    <div class="ink-2" style="font:400 16px/1.6 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;padding:8px 0 0;">Your website had 438 visitors, and 72 of them got in touch. People asked 41 questions in your smart search, and 6 of those questions were in Spanish.</div>
+    <div class="rule" style="border-top:1px solid #e3e3e4;height:0;line-height:0;font-size:0;margin:20px 0 20px;">&nbsp;</div>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="34" valign="top" style="width:34px;"><table role="presentation" width="34" cellpadding="0" cellspacing="0" border="0"><tr><td width="34" height="34" bgcolor="#1a6fa0" align="center" valign="middle" style="background:#1a6fa0;border-radius:10px;width:34px;height:34px;"><img src="icons/visitors.png" width="18" height="18" alt="" style="display:block;margin:0 auto;width:18px;height:18px;border:0;outline:none;"></td></tr></table></td>
+      <td valign="middle" class="ink-3" style="padding:0 0 0 12px;font:600 12px/1 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.15em;text-transform:uppercase;">Visitors</td>
+    </tr></table>
+    <table role="presentation" class="rows" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td class="stack" width="46%" valign="bottom">
+        <div class="ink hero" style="font:400 58px/1.05 Georgia,'Times New Roman',serif;color:#14181f;padding:10px 0 0;letter-spacing:-.01em;">438</div>
+      </td>
+      <td class="sp" height="0" style="font-size:0;line-height:0;">&nbsp;</td>
+      <td class="stack" width="54%" valign="bottom" style="padding:14px 0 6px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:999px;"><tr>
+      <td width="81%" height="14" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:999px 0 0 999px;font-size:0;line-height:0;">&nbsp;</td>
+      <td width="19%" height="14" bgcolor="#a3c5d9" style="background:#a3c5d9;border-radius:0 999px 999px 0;font-size:0;line-height:0;">&nbsp;</td>
+    </tr></table>
+      </td>
+    </tr></table>
+    <table role="presentation" class="rows" width="100%" cellpadding="0" cellspacing="0" border="0" style="padding:14px 0 0;">
+      <tr>
+        <td class="stack" width="50%" valign="top" style="padding:0 10px 9px 0;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="9" valign="middle" style="padding:0 8px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="9" height="9" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:3px;font-size:0;line-height:0;">&nbsp;</td></tr></table></td>
+            <td class="ink-2" valign="middle" style="font:400 15px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">First time here</td>
+            <td class="ink-3" valign="middle" style="font:400 15px/1.4 Georgia,'Times New Roman',serif;color:#14181f;padding:0 0 0 7px;">81%</td>
+          </tr></table>
+        </td>
+        <td class="stack" width="50%" valign="top" style="padding:0 10px 9px 0;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="9" valign="middle" style="padding:0 8px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="9" height="9" bgcolor="#a3c5d9" style="background:#a3c5d9;border-radius:3px;font-size:0;line-height:0;">&nbsp;</td></tr></table></td>
+            <td class="ink-2" valign="middle" style="font:400 15px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">Came back</td>
+            <td class="ink-3" valign="middle" style="font:400 15px/1.4 Georgia,'Times New Roman',serif;color:#14181f;padding:0 0 0 7px;">19%</td>
+          </tr></table>
+        </td>
+      </tr>
+    </table>
+    <div class="ink-2" style="font:400 15px/1.65 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;padding:12px 0 0;">
+      About 14 people a day found their way to your website.
+    </div>
+    <div class="rule" style="border-top:1px solid #e3e3e4;margin:20px 0 0;padding:18px 0 0;">
+    <table role="presentation" class="rows" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td class="stack" width="33%" valign="top">
+        <div class="ink-3" style="font:600 11px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.13em;text-transform:uppercase;">Page views</div>
+        <div class="ink" style="font:400 26px/1.1 Georgia,'Times New Roman',serif;color:#14181f;padding:6px 0 0;">1,197</div>
+      </td>
+      <td class="sp" height="0" style="font-size:0;line-height:0;">&nbsp;</td>
+      <td class="stack" width="33%" valign="top">
+        <div class="ink-3" style="font:600 11px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.13em;text-transform:uppercase;">Pages per visit</div>
+        <div class="ink" style="font:400 26px/1.1 Georgia,'Times New Roman',serif;color:#14181f;padding:6px 0 0;">2.7</div>
+      </td>
+      <td class="sp" height="0" style="font-size:0;line-height:0;">&nbsp;</td>
+      <td class="stack" width="33%" valign="top">
+        <div class="ink-3" style="font:600 11px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.13em;text-transform:uppercase;">Time on site</div>
+        <div class="ink" style="font:400 26px/1.1 Georgia,'Times New Roman',serif;color:#14181f;padding:6px 0 0;">1m 52s</div>
+      </td>
+    </tr></table>
+    </div>
+  </td></tr>
+  <tr><td height="14" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+
+  <!-- ══ contacts received ═══════════════════════════════════════════
+       One column per channel, each with its own icon, so they read at a
+       glance. Second card, never first: see the headline comment above.
+       Show only the channels this client actually has. A WhatsApp column
+       showing 0 for a button they do not have reads as a failure.
+       If it is 0 for a channel they DO have, show 0. Never hide this card.
+  -->
+  <tr><td class="card pad" style="background:#ffffff;border:1px solid #e3e3e4;border-radius:18px;padding:24px 28px 22px;">
+    <table role="presentation" class="rows" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td class="stack" width="33%" valign="top">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td width="34" valign="top" style="width:34px;"><table role="presentation" width="34" cellpadding="0" cellspacing="0" border="0"><tr><td width="34" height="34" bgcolor="#1a6fa0" align="center" valign="middle" style="background:#1a6fa0;border-radius:10px;width:34px;height:34px;"><img src="icons/form.png" width="18" height="18" alt="" style="display:block;margin:0 auto;width:18px;height:18px;border:0;outline:none;"></td></tr></table></td>
+          <td valign="middle" class="ink-3" style="padding:0 0 0 11px;font:600 12px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.14em;text-transform:uppercase;">Form enquiries</td>
+        </tr></table>
+        <div class="ink" style="font:400 44px/1.05 Georgia,'Times New Roman',serif;color:#14181f;padding:12px 0 0;letter-spacing:-.01em;">19</div>
+      </td>
+      <td class="gap" width="16" style="font-size:0;line-height:0;">&nbsp;</td>
+      <td class="sp" height="0" style="font-size:0;line-height:0;">&nbsp;</td>
+      <td class="stack" width="33%" valign="top">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td width="34" valign="top" style="width:34px;"><table role="presentation" width="34" cellpadding="0" cellspacing="0" border="0"><tr><td width="34" height="34" bgcolor="#1a6fa0" align="center" valign="middle" style="background:#1a6fa0;border-radius:10px;width:34px;height:34px;"><img src="icons/phone.png" width="18" height="18" alt="" style="display:block;margin:0 auto;width:18px;height:18px;border:0;outline:none;"></td></tr></table></td>
+          <td valign="middle" class="ink-3" style="padding:0 0 0 11px;font:600 12px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.14em;text-transform:uppercase;">Taps to call</td>
+        </tr></table>
+        <div class="ink" style="font:400 44px/1.05 Georgia,'Times New Roman',serif;color:#14181f;padding:12px 0 0;letter-spacing:-.01em;">41</div>
+      </td>
+      <td class="gap" width="16" style="font-size:0;line-height:0;">&nbsp;</td>
+      <td class="sp" height="0" style="font-size:0;line-height:0;">&nbsp;</td>
+      <td class="stack" width="33%" valign="top">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td width="34" valign="top" style="width:34px;"><table role="presentation" width="34" cellpadding="0" cellspacing="0" border="0"><tr><td width="34" height="34" bgcolor="#1a6fa0" align="center" valign="middle" style="background:#1a6fa0;border-radius:10px;width:34px;height:34px;"><img src="icons/chat.png" width="18" height="18" alt="" style="display:block;margin:0 auto;width:18px;height:18px;border:0;outline:none;"></td></tr></table></td>
+          <td valign="middle" class="ink-3" style="padding:0 0 0 11px;font:600 12px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.14em;text-transform:uppercase;">WhatsApp</td>
+        </tr></table>
+        <div class="ink" style="font:400 44px/1.05 Georgia,'Times New Roman',serif;color:#14181f;padding:12px 0 0;letter-spacing:-.01em;">12</div>
+      </td>
+    </tr></table>
+    <div class="ink-2 rule" style="border-top:1px solid #e3e3e4;margin:18px 0 0;padding:14px 0 0;font:400 15px/1.65 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">72 enquiries, calls and WhatsApp messages came through your website, about 2 a day.</div>
+  </td></tr>
+  <tr><td height="14" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+
+  <!-- ══ busiest days ══════════════════════════════════════════════════
+       Within one month, so it is not a comparison with the month before
+       and cannot read as a drop. It is the most useful chart in here:
+       it tells them which day to be ready for the phone.
+  -->
+  <tr><td class="card pad" style="background:#ffffff;border:1px solid #e3e3e4;border-radius:18px;padding:24px 26px 22px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="34" valign="top" style="width:34px;"><table role="presentation" width="34" cellpadding="0" cellspacing="0" border="0"><tr><td width="34" height="34" bgcolor="#1a6fa0" align="center" valign="middle" style="background:#1a6fa0;border-radius:10px;width:34px;height:34px;"><img src="icons/calendar.png" width="18" height="18" alt="" style="display:block;margin:0 auto;width:18px;height:18px;border:0;outline:none;"></td></tr></table></td>
+      <td valign="middle" style="padding:0 0 0 13px;">
+          <div class="ink" style="font:600 18px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#14181f;">Your busiest days</div>
+          <div class="ink-3" style="font:400 15px/1.5 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;padding:3px 0 0;">Friday was your busiest day, with 94 visitors.</div>
+      </td>
+    </tr></table>
+    <div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="14%" valign="bottom" align="center" style="padding:0 3px;">
+        <div class="ink-3" style="font:400 13px/1.2 Georgia,'Times New Roman',serif;color:#4f5a68;padding:0 0 5px;">62</div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr><td height="29" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+          <tr><td height="55" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:5px 5px 0 0;font-size:0;line-height:0;">&nbsp;</td></tr>
+        </table>
+        <div class="ink-3" style="font:600 12px/1.2 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;padding:7px 0 0;letter-spacing:.06em;text-transform:uppercase;">Mon</div>
+      </td>
+      <td width="14%" valign="bottom" align="center" style="padding:0 3px;">
+        <div class="ink-3" style="font:400 13px/1.2 Georgia,'Times New Roman',serif;color:#4f5a68;padding:0 0 5px;">71</div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr><td height="21" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+          <tr><td height="63" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:5px 5px 0 0;font-size:0;line-height:0;">&nbsp;</td></tr>
+        </table>
+        <div class="ink-3" style="font:600 12px/1.2 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;padding:7px 0 0;letter-spacing:.06em;text-transform:uppercase;">Tue</div>
+      </td>
+      <td width="14%" valign="bottom" align="center" style="padding:0 3px;">
+        <div class="ink-3" style="font:400 13px/1.2 Georgia,'Times New Roman',serif;color:#4f5a68;padding:0 0 5px;">58</div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr><td height="32" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+          <tr><td height="52" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:5px 5px 0 0;font-size:0;line-height:0;">&nbsp;</td></tr>
+        </table>
+        <div class="ink-3" style="font:600 12px/1.2 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;padding:7px 0 0;letter-spacing:.06em;text-transform:uppercase;">Wed</div>
+      </td>
+      <td width="14%" valign="bottom" align="center" style="padding:0 3px;">
+        <div class="ink-3" style="font:400 13px/1.2 Georgia,'Times New Roman',serif;color:#4f5a68;padding:0 0 5px;">83</div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr><td height="10" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+          <tr><td height="74" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:5px 5px 0 0;font-size:0;line-height:0;">&nbsp;</td></tr>
+        </table>
+        <div class="ink-3" style="font:600 12px/1.2 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;padding:7px 0 0;letter-spacing:.06em;text-transform:uppercase;">Thu</div>
+      </td>
+      <td width="14%" valign="bottom" align="center" style="padding:0 3px;">
+        <div class="ink-3" style="font:400 13px/1.2 Georgia,'Times New Roman',serif;color:#4f5a68;padding:0 0 5px;">94</div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr><td height="0" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+          <tr><td height="84" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:5px 5px 0 0;font-size:0;line-height:0;">&nbsp;</td></tr>
+        </table>
+        <div class="ink-3" style="font:600 12px/1.2 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;padding:7px 0 0;letter-spacing:.06em;text-transform:uppercase;">Fri</div>
+      </td>
+      <td width="14%" valign="bottom" align="center" style="padding:0 3px;">
+        <div class="ink-3" style="font:400 13px/1.2 Georgia,'Times New Roman',serif;color:#4f5a68;padding:0 0 5px;">41</div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr><td height="47" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+          <tr><td height="37" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:5px 5px 0 0;font-size:0;line-height:0;">&nbsp;</td></tr>
+        </table>
+        <div class="ink-3" style="font:600 12px/1.2 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;padding:7px 0 0;letter-spacing:.06em;text-transform:uppercase;">Sat</div>
+      </td>
+      <td width="14%" valign="bottom" align="center" style="padding:0 3px;">
+        <div class="ink-3" style="font:400 13px/1.2 Georgia,'Times New Roman',serif;color:#4f5a68;padding:0 0 5px;">29</div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr><td height="58" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+          <tr><td height="26" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:5px 5px 0 0;font-size:0;line-height:0;">&nbsp;</td></tr>
+        </table>
+        <div class="ink-3" style="font:600 12px/1.2 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;padding:7px 0 0;letter-spacing:.06em;text-transform:uppercase;">Sun</div>
+      </td>
+    </tr></table>
+  </td></tr>
+  <tr><td height="14" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+
+  <!-- ══ found on google ═══════════════════════════════════════════════ -->
+  <tr><td class="card pad" style="background:#ffffff;border:1px solid #e3e3e4;border-radius:18px;padding:24px 26px 22px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="34" valign="top" style="width:34px;"><table role="presentation" width="34" cellpadding="0" cellspacing="0" border="0"><tr><td width="34" height="34" bgcolor="#1a6fa0" align="center" valign="middle" style="background:#1a6fa0;border-radius:10px;width:34px;height:34px;"><img src="icons/search.png" width="18" height="18" alt="" style="display:block;margin:0 auto;width:18px;height:18px;border:0;outline:none;"></td></tr></table></td>
+      <td valign="middle" style="padding:0 0 0 13px;">
+          <div class="ink" style="font:600 18px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#14181f;">Found on Google</div>
+          <div class="ink-3" style="font:400 15px/1.5 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;padding:3px 0 0;">People saw you on Google 6,302 times and clicked through 403 times.</div>
+      </td>
+    </tr></table>
+    <div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>
+    <table role="presentation" class="rows" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td class="stack" width="25%" valign="top">
+        <div class="ink-3" style="font:600 11px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.13em;text-transform:uppercase;">Impressions</div>
+        <div class="ink" style="font:400 26px/1.1 Georgia,'Times New Roman',serif;color:#14181f;padding:6px 0 0;">6,302</div>
+      </td>
+      <td class="sp" height="0" style="font-size:0;line-height:0;">&nbsp;</td>
+      <td class="stack" width="25%" valign="top">
+        <div class="ink-3" style="font:600 11px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.13em;text-transform:uppercase;">Clicks</div>
+        <div class="ink" style="font:400 26px/1.1 Georgia,'Times New Roman',serif;color:#14181f;padding:6px 0 0;">403</div>
+      </td>
+      <td class="sp" height="0" style="font-size:0;line-height:0;">&nbsp;</td>
+      <td class="stack" width="25%" valign="top">
+        <div class="ink-3" style="font:600 11px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.13em;text-transform:uppercase;">Click rate</div>
+        <div class="ink" style="font:400 26px/1.1 Georgia,'Times New Roman',serif;color:#14181f;padding:6px 0 0;">6.4%</div>
+      </td>
+      <td class="sp" height="0" style="font-size:0;line-height:0;">&nbsp;</td>
+      <td class="stack" width="25%" valign="top">
+        <div class="ink-3" style="font:600 11px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.13em;text-transform:uppercase;">Avg position</div>
+        <div class="ink" style="font:400 26px/1.1 Georgia,'Times New Roman',serif;color:#14181f;padding:6px 0 0;">6.4</div>
+      </td>
+    </tr></table>
+    <div class="ink-3 rule" style="border-top:1px solid #e3e3e4;font:600 11px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.13em;text-transform:uppercase;margin:22px 0 0;padding:18px 0 0;">Top search terms</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+      <tr>
+        <td class="ink-2" style="padding:0 0 6px;font:400 16px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">deep clean near me</td>
+        <td class="ink-3" align="right" style="padding:0 0 6px;font:400 16px/1.4 Georgia,'Times New Roman',serif;color:#4f5a68;">96 clicks &middot; pos 4.2</td>
+      </tr>
+      <tr><td colspan="2" style="padding:0 0 13px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="track" style="background:#eff0f2;border-radius:999px;"><tr>
+          <td width="100%" height="6" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:999px;font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+      </td></tr>
+      <tr>
+        <td class="ink-2" style="padding:0 0 6px;font:400 16px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">protective coating cost</td>
+        <td class="ink-3" align="right" style="padding:0 0 6px;font:400 16px/1.4 Georgia,'Times New Roman',serif;color:#4f5a68;">71 clicks &middot; pos 5.8</td>
+      </tr>
+      <tr><td colspan="2" style="padding:0 0 13px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="track" style="background:#eff0f2;border-radius:999px;"><tr>
+          <td width="74%" height="6" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:999px;font-size:0;line-height:0;">&nbsp;</td><td width="26%" height="6" style="font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+      </td></tr>
+      <tr>
+        <td class="ink-2" style="padding:0 0 6px;font:400 16px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">boat detailing miami</td>
+        <td class="ink-3" align="right" style="padding:0 0 6px;font:400 16px/1.4 Georgia,'Times New Roman',serif;color:#4f5a68;">58 clicks &middot; pos 3.1</td>
+      </tr>
+      <tr><td colspan="2" style="padding:0 0 13px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="track" style="background:#eff0f2;border-radius:999px;"><tr>
+          <td width="60%" height="6" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:999px;font-size:0;line-height:0;">&nbsp;</td><td width="40%" height="6" style="font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+      </td></tr>
+      <tr>
+        <td class="ink-2" style="padding:0 0 6px;font:400 16px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">ceramic coating vs wax</td>
+        <td class="ink-3" align="right" style="padding:0 0 6px;font:400 16px/1.4 Georgia,'Times New Roman',serif;color:#4f5a68;">44 clicks &middot; pos 11.4</td>
+      </tr>
+      <tr><td colspan="2" style="padding:0 0 13px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="track" style="background:#eff0f2;border-radius:999px;"><tr>
+          <td width="46%" height="6" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:999px;font-size:0;line-height:0;">&nbsp;</td><td width="54%" height="6" style="font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+      </td></tr>
+      <tr>
+        <td class="ink-2" style="padding:0 0 6px;font:400 16px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">yacht cleaning service</td>
+        <td class="ink-3" align="right" style="padding:0 0 6px;font:400 16px/1.4 Georgia,'Times New Roman',serif;color:#4f5a68;">31 clicks &middot; pos 8.6</td>
+      </tr>
+      <tr><td colspan="2" style="">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="track" style="background:#eff0f2;border-radius:999px;"><tr>
+          <td width="32%" height="6" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:999px;font-size:0;line-height:0;">&nbsp;</td><td width="68%" height="6" style="font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+      </td></tr>
+    </table>
+  </td></tr>
+  <tr><td height="14" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+
+  <!-- ══ smart search ══════════════════════════════════════════════════
+       ONLY for clients who have the AI smart search. No search, no card.
+       Source: the site's own search log (ai_searches), never GA4.
+         questions = rows in the month, status ok
+         people    = distinct visitor hash
+         most searched for = the page answers sent people to most (link_url)
+       The questions: 3 or 4 REAL ones, picked by hand. Never one carrying a
+       name, phone, email or address. Shown as typed (first letter capitalised
+       only, no rewording). Prefer full questions that show what customers
+       want over bare product names; include a Spanish one if the site is
+       bilingual, with the ES tag. Drop the "In Spanish" figure for an
+       English-only site.
+       No "counted from" or caveat notes. Show the month's numbers as they are.
+  -->
+  <tr><td class="card pad" style="background:#ffffff;border:1px solid #e3e3e4;border-radius:18px;padding:24px 26px 22px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="34" valign="top" style="width:34px;"><table role="presentation" width="34" cellpadding="0" cellspacing="0" border="0"><tr><td width="34" height="34" bgcolor="#1a6fa0" align="center" valign="middle" style="background:#1a6fa0;border-radius:10px;width:34px;height:34px;"><img src="icons/smartsearch.png" width="18" height="18" alt="" style="display:block;margin:0 auto;width:18px;height:18px;border:0;outline:none;"></td></tr></table></td>
+      <td valign="middle" style="padding:0 0 0 13px;">
+          <div class="ink" style="font:600 18px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#14181f;">Smart search</div>
+          <div class="ink-3" style="font:400 15px/1.5 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;padding:3px 0 0;">27 people asked your website a question, 41 questions in all.</div>
+      </td>
+    </tr></table>
+    <div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>
+    <table role="presentation" class="rows" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td class="stack" width="33%" valign="top">
+        <div class="ink-3" style="font:600 11px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.13em;text-transform:uppercase;">Questions asked</div>
+        <div class="ink" style="font:400 26px/1.1 Georgia,'Times New Roman',serif;color:#14181f;padding:6px 0 0;">41</div>
+      </td>
+      <td class="sp" height="0" style="font-size:0;line-height:0;">&nbsp;</td>
+      <td class="stack" width="33%" valign="top">
+        <div class="ink-3" style="font:600 11px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.13em;text-transform:uppercase;">People who asked</div>
+        <div class="ink" style="font:400 26px/1.1 Georgia,'Times New Roman',serif;color:#14181f;padding:6px 0 0;">27</div>
+      </td>
+      <td class="sp" height="0" style="font-size:0;line-height:0;">&nbsp;</td>
+      <td class="stack" width="33%" valign="top">
+        <div class="ink-3" style="font:600 11px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.13em;text-transform:uppercase;">In Spanish</div>
+        <div class="ink" style="font:400 26px/1.1 Georgia,'Times New Roman',serif;color:#14181f;padding:6px 0 0;">6</div>
+      </td>
+    </tr></table>
+    <div class="ink-3 rule" style="border-top:1px solid #e3e3e4;font:600 11px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.13em;text-transform:uppercase;margin:22px 0 0;padding:18px 0 12px;">Searched for the most</div>
+    <table role="presentation" class="soft" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#e8f1f6" style="background:#e8f1f6;border-radius:12px;"><tr>
+      <td style="padding:15px 18px;">
+        <a href="https://example.com/ceramic-coating" style="font:600 20px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#1a6fa0;text-decoration:none;">Ceramic coating &rarr;</a>
+        <div class="ink-2" style="font:400 15px/1.5 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;padding:4px 0 0;">9 questions led customers to your Ceramic coating page.</div>
+      </td>
+    </tr></table>
+    <div class="ink-3 rule" style="border-top:1px solid #e3e3e4;font:600 11px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.13em;text-transform:uppercase;margin:22px 0 0;padding:18px 0 12px;">A few things people asked</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+      <tr><td style="padding:0 0 8px;">
+        <table role="presentation" class="soft" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5f6f8" style="background:#f5f6f8;border-radius:12px;"><tr>
+          <td class="ink-2" valign="middle" style="padding:13px 16px;font:400 16px/1.45 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">&ldquo;How long does a ceramic coating last?&rdquo;</td>
+          <td width="6" style="font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+      </td></tr>
+      <tr><td style="padding:0 0 8px;">
+        <table role="presentation" class="soft" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5f6f8" style="background:#f5f6f8;border-radius:12px;"><tr>
+          <td class="ink-2" valign="middle" style="padding:13px 16px;font:400 16px/1.45 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">&ldquo;Do you come to the marina or do I bring the boat in?&rdquo;</td>
+          <td width="6" style="font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+      </td></tr>
+      <tr><td style="padding:0 0 8px;">
+        <table role="presentation" class="soft" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5f6f8" style="background:#f5f6f8;border-radius:12px;"><tr>
+          <td class="ink-2" valign="middle" style="padding:13px 16px;font:400 16px/1.45 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">&ldquo;¿Hacen detallado de yates?&rdquo;</td><td width="1" valign="middle" style="padding:0 0 0 10px;"><span style="display:inline-block;font:700 11px/1 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:.06em;color:#1a6fa0;background:#e8f1f6;border-radius:999px;padding:5px 8px;">ES</span></td>
+          <td width="6" style="font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+      </td></tr>
+      <tr><td style="padding:0 0 8px;">
+        <table role="presentation" class="soft" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5f6f8" style="background:#f5f6f8;border-radius:12px;"><tr>
+          <td class="ink-2" valign="middle" style="padding:13px 16px;font:400 16px/1.45 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">&ldquo;How much is a full detail for a 30 ft boat?&rdquo;</td>
+          <td width="6" style="font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+      </td></tr>
+    </table>
+  </td></tr>
+  <tr><td height="14" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+
+  <!-- ══ most visited pages ════════════════════════════════════════════ -->
+  <tr><td class="card pad" style="background:#ffffff;border:1px solid #e3e3e4;border-radius:18px;padding:24px 26px 22px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="34" valign="top" style="width:34px;"><table role="presentation" width="34" cellpadding="0" cellspacing="0" border="0"><tr><td width="34" height="34" bgcolor="#1a6fa0" align="center" valign="middle" style="background:#1a6fa0;border-radius:10px;width:34px;height:34px;"><img src="icons/pages.png" width="18" height="18" alt="" style="display:block;margin:0 auto;width:18px;height:18px;border:0;outline:none;"></td></tr></table></td>
+      <td valign="middle" style="padding:0 0 0 13px;">
+          <div class="ink" style="font:600 18px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#14181f;">Most visited pages</div>
+          <div class="ink-3" style="font:400 15px/1.5 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;padding:3px 0 0;">Your homepage was the most visited page, with 512 views.</div>
+      </td>
+    </tr></table>
+    <div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+      <tr>
+        <td class="ink-2" style="padding:0 0 6px;font:400 16px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">Home</td>
+        <td class="ink-3" align="right" style="padding:0 0 6px;font:400 16px/1.4 Georgia,'Times New Roman',serif;color:#4f5a68;">512</td>
+      </tr>
+      <tr><td colspan="2" style="padding:0 0 13px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="track" style="background:#eff0f2;border-radius:999px;"><tr>
+          <td width="100%" height="6" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:999px;font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+      </td></tr>
+      <tr>
+        <td class="ink-2" style="padding:0 0 6px;font:400 16px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">Services</td>
+        <td class="ink-3" align="right" style="padding:0 0 6px;font:400 16px/1.4 Georgia,'Times New Roman',serif;color:#4f5a68;">268</td>
+      </tr>
+      <tr><td colspan="2" style="padding:0 0 13px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="track" style="background:#eff0f2;border-radius:999px;"><tr>
+          <td width="52%" height="6" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:999px;font-size:0;line-height:0;">&nbsp;</td><td width="48%" height="6" style="font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+      </td></tr>
+      <tr>
+        <td class="ink-2" style="padding:0 0 6px;font:400 16px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">Contact</td>
+        <td class="ink-3" align="right" style="padding:0 0 6px;font:400 16px/1.4 Georgia,'Times New Roman',serif;color:#4f5a68;">173</td>
+      </tr>
+      <tr><td colspan="2" style="padding:0 0 13px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="track" style="background:#eff0f2;border-radius:999px;"><tr>
+          <td width="34%" height="6" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:999px;font-size:0;line-height:0;">&nbsp;</td><td width="66%" height="6" style="font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+      </td></tr>
+      <tr>
+        <td class="ink-2" style="padding:0 0 6px;font:400 16px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">About us</td>
+        <td class="ink-3" align="right" style="padding:0 0 6px;font:400 16px/1.4 Georgia,'Times New Roman',serif;color:#4f5a68;">121</td>
+      </tr>
+      <tr><td colspan="2" style="padding:0 0 13px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="track" style="background:#eff0f2;border-radius:999px;"><tr>
+          <td width="24%" height="6" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:999px;font-size:0;line-height:0;">&nbsp;</td><td width="76%" height="6" style="font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+      </td></tr>
+      <tr>
+        <td class="ink-2" style="padding:0 0 6px;font:400 16px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">Gallery</td>
+        <td class="ink-3" align="right" style="padding:0 0 6px;font:400 16px/1.4 Georgia,'Times New Roman',serif;color:#4f5a68;">96</td>
+      </tr>
+      <tr><td colspan="2" style="">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="track" style="background:#eff0f2;border-radius:999px;"><tr>
+          <td width="19%" height="6" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:999px;font-size:0;line-height:0;">&nbsp;</td><td width="81%" height="6" style="font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+      </td></tr>
+    </table>
+  </td></tr>
+  <tr><td height="14" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+
+  <!-- ══ where visitors came from ══════════════════════════════════════
+       One stacked bar and a legend, not five separate bars. Shorter, and
+       it shows the split at a glance, which five bars never did.
+       AI assistants get the gold so they stand out from the blues.
+       THE COLOURS are fixed for every client: #1a6fa0 #6aa1c1 #a3c5d9
+       #cddfea, plus gold #c9a84c for AI. Never swap in a client's brand
+       colour. Don't space the blues closer than this: at a 14px bar height
+       anything tighter reads as one block.
+  -->
+  <tr><td class="card pad" style="background:#ffffff;border:1px solid #e3e3e4;border-radius:18px;padding:24px 26px 22px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="34" valign="top" style="width:34px;"><table role="presentation" width="34" cellpadding="0" cellspacing="0" border="0"><tr><td width="34" height="34" bgcolor="#1a6fa0" align="center" valign="middle" style="background:#1a6fa0;border-radius:10px;width:34px;height:34px;"><img src="icons/sources.png" width="18" height="18" alt="" style="display:block;margin:0 auto;width:18px;height:18px;border:0;outline:none;"></td></tr></table></td>
+      <td valign="middle" style="padding:0 0 0 13px;">
+          <div class="ink" style="font:600 18px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#14181f;">Where your visitors came from</div>
+          <div class="ink-3" style="font:400 15px/1.5 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;padding:3px 0 0;">Most of your visitors found you through a Google search.</div>
+      </td>
+    </tr></table>
+    <div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:999px;"><tr>
+      <td width="61%" height="14" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:999px 0 0 999px;font-size:0;line-height:0;">&nbsp;</td>
+      <td width="21%" height="14" bgcolor="#6aa1c1" style="background:#6aa1c1;font-size:0;line-height:0;">&nbsp;</td>
+      <td width="9%" height="14" bgcolor="#c9a84c" style="background:#c9a84c;font-size:0;line-height:0;">&nbsp;</td>
+      <td width="6%" height="14" bgcolor="#a3c5d9" style="background:#a3c5d9;font-size:0;line-height:0;">&nbsp;</td>
+      <td width="3%" height="14" bgcolor="#cddfea" style="background:#cddfea;border-radius:0 999px 999px 0;font-size:0;line-height:0;">&nbsp;</td>
+    </tr></table>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="padding:14px 0 0;">
+      <tr>
+        <td width="50%" valign="top" style="padding:0 10px 9px 0;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="9" valign="middle" style="padding:0 8px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="9" height="9" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:3px;font-size:0;line-height:0;">&nbsp;</td></tr></table></td>
+            <td class="ink-2" valign="middle" style="font:400 15px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">Google search</td>
+            <td class="ink-3" valign="middle" style="font:400 15px/1.4 Georgia,'Times New Roman',serif;color:#14181f;padding:0 0 0 7px;">61%</td>
+          </tr></table>
+        </td>
+        <td width="50%" valign="top" style="padding:0 10px 9px 0;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="9" valign="middle" style="padding:0 8px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="9" height="9" bgcolor="#6aa1c1" style="background:#6aa1c1;border-radius:3px;font-size:0;line-height:0;">&nbsp;</td></tr></table></td>
+            <td class="ink-2" valign="middle" style="font:400 15px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">Typed your address in</td>
+            <td class="ink-3" valign="middle" style="font:400 15px/1.4 Georgia,'Times New Roman',serif;color:#14181f;padding:0 0 0 7px;">21%</td>
+          </tr></table>
+        </td>
+      </tr>
+      <tr>
+        <td width="50%" valign="top" style="padding:0 10px 9px 0;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="9" valign="middle" style="padding:0 8px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="9" height="9" bgcolor="#c9a84c" style="background:#c9a84c;border-radius:3px;font-size:0;line-height:0;">&nbsp;</td></tr></table></td>
+            <td class="ink-2" valign="middle" style="font:400 15px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">AI assistants</td>
+            <td class="ink-3" valign="middle" style="font:400 15px/1.4 Georgia,'Times New Roman',serif;color:#14181f;padding:0 0 0 7px;">9%</td>
+          </tr></table>
+        </td>
+        <td width="50%" valign="top" style="padding:0 10px 9px 0;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="9" valign="middle" style="padding:0 8px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="9" height="9" bgcolor="#a3c5d9" style="background:#a3c5d9;border-radius:3px;font-size:0;line-height:0;">&nbsp;</td></tr></table></td>
+            <td class="ink-2" valign="middle" style="font:400 15px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">Social media</td>
+            <td class="ink-3" valign="middle" style="font:400 15px/1.4 Georgia,'Times New Roman',serif;color:#14181f;padding:0 0 0 7px;">6%</td>
+          </tr></table>
+        </td>
+      </tr>
+      <tr>
+        <td width="50%" valign="top" style="padding:0 10px 9px 0;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="9" valign="middle" style="padding:0 8px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="9" height="9" bgcolor="#cddfea" style="background:#cddfea;border-radius:3px;font-size:0;line-height:0;">&nbsp;</td></tr></table></td>
+            <td class="ink-2" valign="middle" style="font:400 15px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">Other sites</td>
+            <td class="ink-3" valign="middle" style="font:400 15px/1.4 Georgia,'Times New Roman',serif;color:#14181f;padding:0 0 0 7px;">3%</td>
+          </tr></table>
+        </td>
+        <td width="50%">&nbsp;</td>
+      </tr>
+    </table>
+    <div class="ink-3 rule" style="border-top:1px solid #e3e3e4;font:600 11px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;letter-spacing:.13em;text-transform:uppercase;margin:22px 0 0;padding:18px 0 0;">What they browsed on</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:999px;"><tr>
+      <td width="68%" height="10" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:999px 0 0 999px;font-size:0;line-height:0;">&nbsp;</td>
+      <td width="27%" height="10" bgcolor="#6aa1c1" style="background:#6aa1c1;font-size:0;line-height:0;">&nbsp;</td>
+      <td width="5%" height="10" bgcolor="#a3c5d9" style="background:#a3c5d9;border-radius:0 999px 999px 0;font-size:0;line-height:0;">&nbsp;</td>
+    </tr></table>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="padding:14px 0 0;">
+      <tr>
+        <td width="33%" valign="top" style="padding:0 10px 9px 0;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="9" valign="middle" style="padding:0 8px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="9" height="9" bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:3px;font-size:0;line-height:0;">&nbsp;</td></tr></table></td>
+            <td class="ink-2" valign="middle" style="font:400 15px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">Phone</td>
+            <td class="ink-3" valign="middle" style="font:400 15px/1.4 Georgia,'Times New Roman',serif;color:#14181f;padding:0 0 0 7px;">68%</td>
+          </tr></table>
+        </td>
+        <td width="33%" valign="top" style="padding:0 10px 9px 0;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="9" valign="middle" style="padding:0 8px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="9" height="9" bgcolor="#6aa1c1" style="background:#6aa1c1;border-radius:3px;font-size:0;line-height:0;">&nbsp;</td></tr></table></td>
+            <td class="ink-2" valign="middle" style="font:400 15px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">Computer</td>
+            <td class="ink-3" valign="middle" style="font:400 15px/1.4 Georgia,'Times New Roman',serif;color:#14181f;padding:0 0 0 7px;">27%</td>
+          </tr></table>
+        </td>
+        <td width="33%" valign="top" style="padding:0 10px 9px 0;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td width="9" valign="middle" style="padding:0 8px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="9" height="9" bgcolor="#a3c5d9" style="background:#a3c5d9;border-radius:3px;font-size:0;line-height:0;">&nbsp;</td></tr></table></td>
+            <td class="ink-2" valign="middle" style="font:400 15px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#2b3440;">Tablet</td>
+            <td class="ink-3" valign="middle" style="font:400 15px/1.4 Georgia,'Times New Roman',serif;color:#14181f;padding:0 0 0 7px;">5%</td>
+          </tr></table>
+        </td>
+      </tr>
+    </table>
+  </td></tr>
+  <tr><td height="14" style="font-size:0;line-height:0;">&nbsp;</td></tr>
+
+  <!-- ══ looking after your site — the only inverted card ══════════════
+       Filled entirely by code. Nothing in this card is typed by hand and
+       nothing is written by AI. Checks and time online come from monitoring.
+       "Issues we found and fixed" is counted from the site log ('site_log'):
+       entries this month with "Kind: fix" that went live. Never from monitoring.
+       NEVER show a 0 for our work: when that count is 0, leave the whole
+       row out (no "0", no "no issues" wording).
+       "Times you used your iCreate Your Site connector": ONLY for clients with
+       an AI Agent connector, from its log ('connector_log'): lines this month
+       with event "commit", "undo", "change" or "request". Left out at 0, like the row above.
+       Whichever row ends up last gets the last-row style
+       (no border-bottom, padding:12px 0 0).
+       The line under the title:
+         uptime 100%  ->  "We checked your website N times and it stayed online all month."
+         below 100%   ->  "We checked your website N times. It was online 99.8% of the month."
+       Don't count dashboard support requests here: clients email me directly,
+       so that number is nearly always 0 and undersells the work.
+  -->
+  <tr><td class="pad" style="background:#0a1628;border-radius:18px;padding:26px 26px 24px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="34" valign="top" style="width:34px;"><table role="presentation" width="34" cellpadding="0" cellspacing="0" border="0"><tr><td width="34" height="34" bgcolor="#1a6fa0" align="center" valign="middle" style="background:#1a6fa0;border-radius:10px;width:34px;height:34px;"><img src="icons/care.png" width="18" height="18" alt="" style="display:block;margin:0 auto;width:18px;height:18px;border:0;outline:none;"></td></tr></table></td>
+      <td valign="middle" style="padding:0 0 0 13px;">
+          <div style="font:600 18px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#ffffff;">Looking after your site</div>
+          <div style="font:400 15px/1.5 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#d6dce4;padding:3px 0 0;">We checked your website 3,162 times and it stayed online all month.</div>
+      </td>
+    </tr></table>
+    <div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="padding:16px 0 0;">
+      <tr>
+        <td style="border-bottom:1px solid #202b3b;padding:0 0 12px;font:400 16px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#d6dce4;">Checks run on your website</td>
+        <td align="right" style="border-bottom:1px solid #202b3b;padding:0 0 12px;font:400 20px/1.4 Georgia,'Times New Roman',serif;color:#ffffff;">3,162</td>
+      </tr>
+      <tr>
+        <td style="border-bottom:1px solid #202b3b;padding:12px 0;font:400 16px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#d6dce4;">Time your site was online</td>
+        <td align="right" style="border-bottom:1px solid #202b3b;padding:12px 0;font:400 20px/1.4 Georgia,'Times New Roman',serif;color:#ffffff;">100%</td>
+      </tr>
+      <tr>
+        <td style="border-bottom:1px solid #202b3b;padding:12px 0;font:400 16px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#d6dce4;">Issues we found and fixed</td>
+        <td align="right" style="border-bottom:1px solid #202b3b;padding:12px 0;font:400 20px/1.4 Georgia,'Times New Roman',serif;color:#ffffff;">1</td>
+      </tr>
+      <tr>
+        <td style="padding:12px 0 0;font:400 16px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#d6dce4;">Times you used your iCreate Your Site connector</td>
+        <td align="right" style="padding:12px 0 0;font:400 20px/1.4 Georgia,'Times New Roman',serif;color:#ffffff;">7</td>
+      </tr>
+    </table>
+  </td></tr>
+
+  <!-- ══ call to action ════════════════════════════════════════════════ -->
+  <tr><td class="pad" align="center" style="padding:32px 26px 30px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td bgcolor="#1a6fa0" style="background:#1a6fa0;border-radius:12px;padding:0;">
+        <a href="https://example.com/login" style="display:inline-block;padding:16px 30px;font:600 17px/1.3 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#ffffff;text-decoration:none;letter-spacing:.01em;text-align:center;">
+          See the detail in your dashboard
+        </a>
+      </td>
+    </tr></table>
+    <div class="ink-3" style="font:400 14px/1.6 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;padding:15px 0 0;">
+      Every enquiry and every message, kept for you.
+    </div>
+  </td></tr>
+
+  <!-- ══ footer ════════════════════════════════════════════════════════ -->
+  <tr><td class="pad rule" style="border-top:1px solid #e3e3e4;padding:22px 26px 24px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td class="stack ink-3" valign="top" style="font:400 14px/1.7 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#4f5a68;">
+        <strong class="ink-2" style="color:#2b3440;font-weight:600;">[Company Name]</strong><br>
+        [clientdomain.com] &middot; [phone]
+      </td>
+      <td class="stack" align="right" valign="top">
+        <div class="ink-3" style="font:400 13px/1 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#5d6775;padding:0 0 8px;">
+          Built and looked after by
+        </div>
+        <a href="https://icreateyoursite.com" style="text-decoration:none;">
+          <!-- Hosted permanently. -->
+          <img src="https://icreateyoursite.com/email/icreate-dark.png" alt="iCreate Your Site" width="119" height="17"
+               style="display:inline-block;width:119px;height:17px;border:0;outline:none;text-decoration:none;font:600 13px/1 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#1a6fa0;">
+        </a>
+      </td>
+    </tr></table>
+  </td></tr>
+
+</table>
+
+<div style="font:400 13px/1.6 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#5d6775;padding:18px 12px 0;max-width:600px;">
+  You receive this once a month because we look after your website.
+</div>
+
+</td></tr>
+</table>
+</body>
+</html>

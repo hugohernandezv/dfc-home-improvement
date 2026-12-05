@@ -31,6 +31,14 @@
 		reverse_proxy {$API_UPSTREAM:dfc-api.railway.internal:8080}
 	}
 
+	# Client dashboard (iCreate Dashboard 3.0) at /login: also served by dfc-api, which keeps its
+	# database and stored reports on its /data volume. Never cached, never indexed.
+	@dash path /login /login/*
+	handle @dash {
+		header X-Robots-Tag "noindex, nofollow"
+		reverse_proxy {$API_UPSTREAM:dfc-api.railway.internal:8080}
+	}
+
 	# Static marketing site (everything else).
 	handle {
 		# Serve trailing-slash URLs (/page/ → page.html). Ad platforms and inbound

@@ -371,6 +371,14 @@
     fd.append('page_url', location.href);
     fd.append('submitted_at', new Date().toISOString());
 
+    // a copy for the dashboard's Messages tab (never blocks or changes the email)
+    try {
+      fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({
+        name: val('#aipName'), email: val('#aipEmail'), phone: val('#aipPhone'), service: 'Kitchen design', source: 'AI Kitchen Inspiration',
+        message: [ORDER.map(k => k + ': ' + (answers[k] || 'not given')).join('\n'), notes ? 'Notes: ' + notes : '', 'Address: ' + val('#aipAddress'), savedURL ? 'Design: ' + savedURL : ''].filter(Boolean).join('\n')
+      }) }).catch(() => {});
+    } catch (e) { /* the email below still goes out */ }
+
     try {
       const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
       const j = await r.json().catch(() => ({}));
