@@ -246,6 +246,73 @@ FOOTER = f"""<footer class="site-footer">
 # ---------------------------------------------------------------- ARTICLES
 ARTICLES = [
     {
+        "slug": "year-end-home-review-2027",
+        "tag": "Planning",
+        "title": "Before the Year Ends: A One Hour Home Review That Sets Up 2027",
+        "card_title": "Before the year ends: a one hour home review that sets up 2027",
+        "desc": "A December walk-through for Northern Virginia, DC and Richmond homeowners: the age of the big systems, a photo inventory for insurance, the safety dates, the list of what the house has been telling you, and how to put the 2027 projects on a calendar that works backwards from spring. From a Class A licensed design-build contractor.",
+        "card_desc": "The age of your big systems, a photo inventory, the safety dates, and how to turn this year's list into a 2027 plan.",
+        "hero": "/assets/img/wholehome-gallery-02.jpg",
+        "hero_alt": "Bright remodeled living room with a brass chandelier, a charcoal accent wall and a dining nook with bay windows by DFC Home Improvement",
+        "date": "2026-12-01",
+        "date_disp": "December 2026",
+        "body": """
+    <p>The last weeks of the year are a strange, useful pause. The house just hosted everyone, the weather has pushed you inside, and the list of things you noticed all year is still fresh. Before it gets buried under January, give the house one hour with a notepad and your phone. Not a repair session. A review. Here is the one we walk clients through, in the order that makes the rest of 2027 easier.</p>
+
+    <h2>1. Write down the age of the big systems</h2>
+    <p>Most emergencies in a house are really scheduled events that nobody wrote down. Find the manufacture date on each of these and put it in one note on your phone:</p>
+    <ul>
+      <li><strong>Water heater.</strong> The data plate shows the serial number; the first digits usually encode the month and year. A tank water heater typically lasts 10 to 12 years. If yours is past that and sits over a finished floor, plan the replacement rather than wait for the puddle.</li>
+      <li><strong>Furnace and air conditioner.</strong> The label is on the cabinet or inside the service panel. Furnaces commonly run 15 to 20 years, outdoor A/C units 12 to 15. Equipment in that range deserves a planned replacement with options compared, not a swap in the first heat wave of July.</li>
+      <li><strong>Roof.</strong> If you do not know the year, look at the closing documents or the last permit. Architectural shingles usually give 20 to 25 years in our climate; icicles along the same edge every winter and granules in the gutters are the early signs.</li>
+      <li><strong>Windows, sump pump, garage door opener.</strong> Less dramatic, but each has a service life, and each is easier to budget when you know where it stands.</li>
+    </ul>
+    <p>None of this needs action today. The point is to know which of these will come up in 2027 or 2028 so the money and the timing are yours to choose.</p>
+
+    <h2>2. Walk every room with your phone</h2>
+    <p>Open the camera and walk the house, room by room, including closets, the garage, the basement and the attic hatch. Take a wide shot of each room and a few closer ones of anything valuable: electronics, furniture, tools, jewelry, art. Open drawers and cabinets. Save the photos to the cloud, not only on the phone.</p>
+    <p>This is the home inventory insurers ask for after a fire, a burst pipe or a break-in, and it is nearly impossible to reconstruct from memory afterward. Our <a href="/blog/water-damage-first-48-hours.html">water damage guide</a> explains how those photos become the backbone of a claim. Fifteen minutes in December saves weeks of arguing later.</p>
+
+    <h2>3. Read the declarations page of your insurance policy</h2>
+    <p>Renewals arrive and get filed unread. Pull the declarations page and look at three lines: the dwelling coverage, the deductible, and whether the policy includes replacement cost or actual cash value for contents. Rebuilding costs in Northern Virginia and DC have moved a lot in the last few years, and a dwelling limit set when you bought the house may no longer rebuild it. We covered why premiums are rising and what to ask your agent in <a href="/blog/nova-home-insurance-rising-2026.html">this post on home insurance</a>. If you finished a basement, added a bathroom or remodeled a kitchen this year, tell your agent; the house is worth more to rebuild than it was.</p>
+
+    <h2>4. The safety dates</h2>
+    <ul>
+      <li><strong>Smoke alarms</strong> have a manufacture date on the back. The NFPA says to replace the whole unit at 10 years, not just the battery. Many houses are running alarms from the year they were built.</li>
+      <li><strong>Carbon monoxide alarms</strong> have shorter lives, often 5 to 7 years, printed on the unit. One is needed on each level and near the bedrooms, especially in a house with a gas furnace, gas water heater or an attached garage.</li>
+      <li><strong>Fire extinguisher</strong> in the kitchen: check the gauge is in the green and that everyone in the house knows where it is.</li>
+      <li><strong>Main water shutoff.</strong> Find it, turn it a quarter turn to make sure it still moves, and show it to everyone over the age of twelve. Our <a href="/blog/winter-home-freeze-protection.html">hard freeze guide</a> explains why this matters most in January.</li>
+      <li><strong>Dryer vent.</strong> If the dryer takes two cycles to dry a load, the vent is packed with lint. It is one of the most common causes of house fires and one of the cheapest things to fix.</li>
+      <li><strong>GFCI outlets</strong> in kitchens, bathrooms, garage and outdoors: press test, confirm the power cuts, press reset.</li>
+    </ul>
+
+    <h2>5. Write the list the house has been giving you</h2>
+    <p>Every house keeps a running list, and the holidays bring it to the surface: the kitchen that ran out of counter space with six people in it, the guest bathroom you apologized for, the basement nobody goes into, the drafty bedroom over the garage, the front door that sticks. Write all of it down in one place, without judging it. Then sort it into three columns:</p>
+    <ul>
+      <li><strong>Fix in January.</strong> Small repairs and handyman items: the sticking door, the running toilet, the loose railing, the caulk in the shower, the bathroom fan that does nothing. A single visit knocks out most of these.</li>
+      <li><strong>Plan for 2027.</strong> The real projects: a kitchen, a primary bathroom, finishing the basement, an addition, a deck or a screened porch. These need design, selections and often a permit before anyone picks up a tool.</li>
+      <li><strong>Someday.</strong> Keep it on the list so it does not get lost, and revisit it next December.</li>
+    </ul>
+    <p>If the kitchen made the second column, <a href="/blog/what-your-kitchen-told-you-this-thanksgiving.html">this post</a> walks through what a holiday reveals about a layout, and our free <a href="/ai-kitchen-inspiration.html">kitchen visualizer</a> lets you upload a photo of your kitchen as it is today and see it remodeled in a few seconds.</p>
+
+    <h2>6. Put the 2027 projects on a calendar, backwards</h2>
+    <p>A kitchen or bathroom that should be done by next Thanksgiving does not start in September. It starts with design in January or February, selections and the permit in late winter, and construction in spring or early summer, when crews and inspectors are not yet booked solid. We laid out the whole sequence in <a href="/blog/remodel-timeline-before-the-holidays.html">the remodel timeline post</a>, and <a href="/blog/winter-interior-remodel-projects.html">this one</a> explains why interior work fits the cold months so well.</p>
+    <p>The practical step this month is small: pick the one project that matters most, decide which month you want it finished, and count backwards. If that lands design in January, the first conversation belongs in December. A <a href="/blog/see-it-before-you-build-it-3d-design.html">3D design</a> is where most of our clients start, because it settles the layout, the finishes and the budget conversation before anything is torn out.</p>
+
+    <h2>7. Decide how it gets paid for, before you fall in love with a plan</h2>
+    <p>Knowing the funding path early changes the design conversation for the better. Savings on a milestone schedule, a home equity line, a renovation loan rolled into a refinance, or financing arranged through the contractor each fit a different situation and a different calendar. <a href="/blog/how-to-pay-for-a-remodel.html">How homeowners pay for a remodel</a> walks through each one, including the financing available through DFC and how a project gets designed to a budget instead of the other way around. A quick conversation with your lender or your bank in December means that in February you are choosing tile, not waiting on paperwork.</p>
+
+    <h2>8. One folder for the paperwork</h2>
+    <p>Finally, make one physical or digital folder for the house: appliance manuals and warranties, the roof and HVAC paperwork, permits and final inspections for any work done, and receipts for every improvement. Those receipts matter twice: when something fails under warranty, and when you sell, because documented improvements add to your cost basis and reduce the taxable gain. The IRS explains this in Publication 523; your tax professional can tell you what applies to you. Every project we finish comes with its permit record and warranty in writing. If you do not have yours from a past contractor, ask for it now, while they are still easy to reach.</p>
+
+    <div class="callout">
+      <p><strong>Have a column two project for 2027?</strong> December and January are the best months to start the design, so construction lands in spring. Send us a few photos of the space and what you want it to do, and we will tell you what the process looks like and when to begin. Call <a href="tel:+17035968375">(703) 596-8375</a>, <a href="/contact.html">request a free consultation</a>, or see how we work on <a href="/our-process.html">our process page</a>.</p>
+    </div>
+
+    <p class="article-sources">This article is general home maintenance and planning information. Confirm insurance questions with your agent and tax questions with a tax professional, and call a licensed professional for gas, electrical or structural concerns. Sources: <a href="https://www.nfpa.org/education-and-research/home-fire-safety/smoke-alarms" target="_blank" rel="noopener">NFPA: Smoke Alarms</a> &middot; <a href="https://www.nfpa.org/education-and-research/home-fire-safety/carbon-monoxide" target="_blank" rel="noopener">NFPA: Carbon Monoxide</a> &middot; <a href="https://www.iii.org/article/how-to-create-a-home-inventory" target="_blank" rel="noopener">Insurance Information Institute: How to Create a Home Inventory</a> &middot; <a href="https://www.irs.gov/publications/p523" target="_blank" rel="noopener">IRS Publication 523: Selling Your Home</a></p>
+""",
+    },
+    {
         "slug": "winter-home-freeze-protection",
         "tag": "Maintenance",
         "title": "Before the Hard Freeze: How to Protect Your Pipes, Roof and Family This Winter",
