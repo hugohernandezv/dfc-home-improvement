@@ -8,7 +8,7 @@ trailing slashes under Caddy's try_files).
 """
 import html, json, os
 
-ROOT = "/Users/hugohernandez/Documentos/DFC/website/dfc-site"
+ROOT = os.environ.get("DFC_SITE_ROOT", "/Users/hugohernandez/Documentos/DFC/website/dfc-site")
 SITE = "https://www.dfchomeimprovement.com"
 PHONE_DISP = "(703) 596-8375"
 PHONE_TEL = "+17035968375"
@@ -16,7 +16,7 @@ EMAIL = "admin@dfchomeimprovement.com"
 
 # Cache-busting version for styles.css / *.js links. Bump on any CSS or JS change,
 # or browsers keep serving their cached copy (Caddy sends no Cache-Control).
-ASSET_VER = "20261120b"
+ASSET_VER = "20261205h"
 
 GTAG = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QRMHK61G1N"></script>
@@ -120,7 +120,15 @@ HEADER = f"""<header class="site-header" id="siteHeader">
     <a href="/new-construction.html">New Construction</a>
     <a href="/renovations.html">Renovations</a>
     <a href="/portfolio.html">Portfolio</a>
-    <a href="/blog/" class="current">Blog</a>
+    <div class="nav-drop current">
+        <button class="nav-drop-btn" type="button" aria-haspopup="true">About <i class="nav-caret" aria-hidden="true"></i></button>
+        <div class="nav-drop-menu nav-drop-menu--list">
+          <a href="/about.html">About Us</a>
+          <a href="/our-process.html">Our Process</a>
+          <a href="/index.html#areas">Service Areas</a>
+          <a href="/blog/" class="current">Blog</a>
+        </div>
+      </div>
     <div class="nav-drop">
         <button class="nav-drop-btn" type="button" aria-haspopup="true">Tools <i class="nav-caret" aria-hidden="true"></i></button>
         <div class="nav-drop-menu nav-drop-menu--feature">
@@ -141,12 +149,14 @@ HEADER = f"""<header class="site-header" id="siteHeader">
       </div>
     <a href="/contact.html">Contact</a>
   </nav>
+  <button class="ai-nav-btn" type="button" data-ai-open aria-label="Ask our AI a question about your project"><span class="ai-nav-ic" aria-hidden="true"></span><span class="ai-nav-lbl"><span class="lbl-long">Click here to ask anything.</span><span class="lbl-short">Ask anything</span></span></button>
   <div class="header-right">
     <a class="header-phone" href="tel:{PHONE_TEL}">{PHONE_DISP}</a>
+    <span class="header-fin"><a href="https://express-fin.com/application-form/?recordId=001UR00000uUkhtYAC" target="_blank" rel="noopener" aria-describedby="finTip">Financing Available</a><span class="header-fin-tip" id="finTip" role="tooltip"><strong>Soft credit check</strong>It will not affect your credit score.</span></span>
     <a class="btn header-cta" href="/contact.html">Free Consultation</a>
+    <button class="ai-quick" type="button" data-ai-open aria-label="Ask our AI a question about your project"><span class="ai-nav-ic" aria-hidden="true"></span></button>
     <a class="header-quick" href="tel:{PHONE_TEL}" aria-label="Call {PHONE_DISP}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a>
     <a class="header-quick" href="sms:{PHONE_TEL}" aria-label="Text {PHONE_DISP}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.8L3 20.5l1.4-4.6A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg><span>Text</span></a>
-    <a class="header-portal" href="/employee/" rel="nofollow" title="Employee portal" aria-label="Open employee portal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3.2"/><path d="M6.3 18.5c1.3-2.2 3.3-3.4 5.7-3.4s4.4 1.2 5.7 3.4"/></svg></a>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
@@ -158,6 +168,9 @@ HEADER = f"""<header class="site-header" id="siteHeader">
     <a href="/new-construction.html">New Construction</a>
     <a href="/renovations.html">Renovations</a>
     <a href="/portfolio.html">Portfolio</a>
+    <a href="/about.html">About Us</a>
+    <a href="/our-process.html">Our Process</a>
+    <a href="/index.html#areas">Service Areas</a>
     <a href="/blog/">Blog</a>
     <a href="/ai-kitchen-inspiration.html">AI Kitchen Inspiration</a>
     <a href="/contact.html">Contact</a>
@@ -200,6 +213,7 @@ FOOTER = f"""<footer class="site-footer">
       <div class="footer-col">
         <h4>Explore</h4>
         <a href="/index.html">Home</a>
+        <a href="/about.html">About Us</a>
         <a href="/renovations.html">Renovations</a>
         <a href="/portfolio.html">Portfolio</a>
         <a href="/blog/">Blog</a>
@@ -223,12 +237,13 @@ FOOTER = f"""<footer class="site-footer">
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 DFC Home Improvement. Class A Licensed &amp; Insured. &middot; <a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms of Service</a></span>
+      <span>&copy; 2026 DFC Home Improvement. Class A Licensed &amp; Insured. &middot; <a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms of Service</a> &middot; <a href="/employee/" rel="nofollow">Employee Portal</a></span>
     </div>
   </div>
 </footer>
 <script src="/assets/js/track.js?v={ASSET_VER}" defer></script>
 <script src="/assets/js/script.js?v={ASSET_VER}" defer></script>
+<script src="/assets/js/ai-search.js?v={ASSET_VER}" defer></script>
 </body>
 </html>"""
 
@@ -438,6 +453,89 @@ ARTICLES = [
     </div>
 
     <p class="article-sources">This article is general information, not financial or tax advice. Loan availability, terms and tax treatment depend on your situation; confirm them with your lender and tax professional. Sources: <a href="https://www.hud.gov/program_offices/housing/sfh/203k" target="_blank" rel="noopener">HUD: 203(k) Rehabilitation Mortgage Insurance</a> &middot; <a href="https://singlefamily.fanniemae.com/originating-underwriting/mortgage-products/homestyle-renovation" target="_blank" rel="noopener">Fannie Mae: HomeStyle Renovation</a> &middot; <a href="https://www.irs.gov/publications/p936" target="_blank" rel="noopener">IRS Publication 936: Home Mortgage Interest Deduction</a></p>
+""",
+    },
+    {
+        "slug": "how-to-read-a-remodeling-quote",
+        "tag": "Hiring",
+        "title": "How to Read a Remodeling Quote: The Five Lines That Tell You Whether a Bid Is Honest",
+        "card_title": "How to read a remodeling quote, and the free guide we wrote about it",
+        "desc": "What a good remodeling quote has to show you, the five places a bad bid hides its gaps, and a free ebook from DFC Home Improvement on reading quotes before you sign.",
+        "card_desc": "The five lines that separate an honest quote from a cheap one, plus our free ebook, The Honest Quote.",
+        "hero": "/assets/img/kitchen-thomas-jefferson.jpg",
+        "hero_alt": "White kitchen with a farmhouse sink and brass hardware remodeled by DFC Home Improvement",
+        "date": "2026-10-19",
+        "date_disp": "October 2026",
+        "body": """
+    <p>Most homeowners compare quotes by the number at the bottom. That is the one line a contractor can make say anything. The lines above it are where you find out whether two bids are even for the same project, and whether the lower one will still be lower when the work is done.</p>
+
+    <h2>The five lines to read first</h2>
+    <ol>
+      <li><strong>Scope, written as what is included and what is not.</strong> "Bathroom remodel" is not a scope. "Remove and replace tub with a 60-inch shower base and wall kit, new valve, new drain, tile floor, existing window stays" is. If the exclusions are not written, assume they are not included.</li>
+      <li><strong>Allowances, with a number.</strong> Tile, fixtures, cabinets and counters are often priced as an allowance. A $4 per square foot tile allowance and a $12 one are two different bathrooms. Ask what the allowance buys at a real store.</li>
+      <li><strong>Permits and inspections, by name.</strong> Moving plumbing, electrical or a wall in Fairfax, Loudoun or Arlington County means a permit. A quote that does not mention it is either skipping it or planning to bill it later.</li>
+      <li><strong>The payment schedule.</strong> A deposit, then draws tied to milestones you can see: demo done, rough-in inspected, tile set. Large payments ahead of work are the most common complaint we hear from people who call us after another contractor.</li>
+      <li><strong>Change orders.</strong> Every project has one. The quote should say how a change is priced and approved, in writing, before the work happens.</li>
+    </ol>
+
+    <h2>Where a cheap bid hides the difference</h2>
+    <p>It is rarely in the labor rate. It is in a missing exclusion (haul-away, drywall patching, paint), an allowance set below what you would actually choose, a permit left out, or a line that says "as needed." When two bids are more than 20 percent apart, the gap is almost always one of those four, and you can find it in ten minutes with the quotes side by side.</p>
+
+    <h2>We wrote the guide, and it is free</h2>
+    <p>Over the years we have answered the same questions enough times that we put them in a short book: <em>The Honest Quote</em>, eleven chapters on how a residential quote is built, what each line should say, and the questions to ask before you sign anything, with anyone. It is free to download, no email required, in PDF and EPUB.</p>
+    <p>If you are earlier than that, still deciding what you can afford, the <em>Project Cost Planner</em> on the same page walks a wish list into a budget with room for the unknowns.</p>
+
+    <div class="callout">
+      <p><strong>Download The Honest Quote free</strong> at <a href="https://bidright-pro.vercel.app/store">our downloads page</a>. And if you want a quote you can read this way, <a href="/contact.html">send us a few photos and what you want the space to do better</a>.</p>
+    </div>
+
+    <p class="article-sources">Permit requirements vary by county and by the scope of work; the county building department confirms them for a specific project. Allowance examples are illustrative; actual selections set the number.</p>
+""",
+    },
+    {
+        "slug": "the-estimate-sheet-we-use-on-every-job",
+        "tag": "For Contractors",
+        "title": "The estimate sheet we use on every job",
+        "card_title": "The estimate sheet we use on every job",
+        "desc": "A contractor's walkthrough of scope, quantities, labor assumptions, payment milestones and change orders, with the QuoteCraft Estimate Workbook from DFC.",
+        "card_desc": "Scope first, quantities second, price third. A practical estimating workflow and the five-sheet QuoteCraft workbook built from DFC's quoting standards.",
+        "hero": "/assets/img/kitchen-polecat-warm.jpg",
+        "hero_alt": "Finished kitchen with white cabinetry and warm wood floors by DFC Home Improvement",
+        "date": "2026-10-19",
+        "date_disp": "October 19, 2026",
+        "body": """
+    <p>A useful estimate sheet has to answer more than &ldquo;What's the total?&rdquo; It should show what you are building, how much work you measured, what the price assumes, and what happens when the scope changes. For contractors, that is the difference between a number you can explain and a number you have to reconstruct later.</p>
+    <p>QuoteCraft turns DFC's estimating standards and template library into a new, standalone workbook other contractors can adapt. It packages the estimating structure behind our quoting process; the downloadable spreadsheet does not replace the detailed costing and scope review required for a DFC customer quote.</p>
+
+    <h2>1. Write the scope before you enter a price</h2>
+    <p>&ldquo;Paint two rooms&rdquo; leaves questions unanswered. Are you painting walls only? How many coats? Is ceiling or trim work included? What preparation is allowed for? Write the boundaries before you compare a price with another job.</p>
+    <p>In QuoteCraft, the Price Book gives you twenty editable starter prices across twelve trade groups. Each code has a defined unit and scope. A package price is for that package, not a square-foot rate you can apply to any room. Review the assumptions, adapt the rates to your market, and put project-specific qualifications and exclusions on the Estimate sheet.</p>
+
+    <h2>2. Keep quantity, time and nonlabor assumptions visible</h2>
+    <p>The Estimate sheet has sixteen lines. Choose a scope code, enter the quantity, and review the estimated person-days and nonlabor amount for that unit. One person-day means one person working eight hours. The amber cells identify inputs; the linked formulas carry the calculation through to the quote.</p>
+    <p>The workbook compares the starter selling price with a selling floor: estimated person-days multiplied by the daily floor, plus nonlabor. It uses the higher amount as the unit rate. The daily floor starts at $800 per person-day and is editable. That is a selling-floor input, not an employee wage or a promise of profit. Check your actual costs and required margin separately.</p>
+    <div class="callout">
+      <p><strong>A simple example, using made-up inputs:</strong> a $900 starter price, one person-day at an $800 floor, and $150 in nonlabor produce a $950 applied rate. Two units total $1,900 before tax. The $150 is already included in that rate; do not add it again.</p>
+    </div>
+    <p>Some add-ons need you to enter their time and nonlabor assumptions. If an active row shows an input error, resolve the missing or invalid entry before using the total. A blank assumption should not quietly become free work.</p>
+
+    <h2>3. Give the client a clear quote</h2>
+    <p>The Quote sheet pulls the estimate into a printable client view, including your qualifications and exclusions. Review the job details, quantities, scope and totals before exporting it. The spreadsheet can carry the numbers; you still need to confirm that the written scope describes the work you intend to deliver.</p>
+    <p>The tax input defaults to zero and applies the selected rate to the entire subtotal. If your estimate mixes taxable and exempt work, handle that calculation separately rather than treating one rate as a complete answer.</p>
+
+    <h2>4. Plan payments against the work</h2>
+    <p>The Payments sheet calculates a deposit, progress draws and the remaining balance from the estimate. Edit the milestones, dates and percentages for the project, then check that the final balance reconciles. Record payments manually as they arrive.</p>
+    <p>The starting percentages are planning defaults to review for your agreement. A worksheet does not establish the terms of your contract or confirm that materials have been ordered.</p>
+
+    <h2>5. Keep changes separate from the original estimate</h2>
+    <p>When a client adds work or removes an item, use the Change Order sheet to price the addition or credit, note the schedule impact, and record approval. Save an approved copy of each change. The revised amount does not overwrite the original estimate or automatically revise its payment schedule, so review the remaining payments after a change is agreed.</p>
+
+    <h2>Start with one job you already understand</h2>
+    <p>Before using a new estimating tool on a live proposal, save a fresh copy and work through a familiar scope. Check the units, replace starter assumptions with your own, and compare the output with a manual calculation. Keep an untouched template so you can start clean on the next project.</p>
+    <p>The QuoteCraft download is an XLSX file with five connected sheets: Price Book, Estimate, Quote, Payments and Change Order. It uses ordinary formulas without macros. Use it in Excel or Numbers, or import it into Google Sheets; review dropdowns and print settings after import.</p>
+    <div class="callout">
+      <p><strong>Want the workbook?</strong> <a href="https://bidright-pro.vercel.app/store/estimate-workbook">Get the QuoteCraft Estimate Workbook for $29</a>. It is a one-time download from DFC Home Improvement LLC, with no subscription. Review the product details, then adapt the starter rates and scope to your own jobs.</p>
+    </div>
 """,
     },
     {

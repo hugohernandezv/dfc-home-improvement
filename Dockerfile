@@ -19,3 +19,6 @@ COPY cost /usr/share/caddy/cost
 COPY blog /usr/share/caddy/blog
 # FB ad landing page at /summer (self-contained: own index.html + img/).
 COPY summer /usr/share/caddy/summer
+# Images the dashboard's emails load by full https:// address (logo + report icons). Emails
+# cannot use relative paths, so these must stay in the source and ship with every deploy.
+COPY email /usr/share/caddy/email

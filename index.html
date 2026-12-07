@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="assets/logo/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261120b">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261205h">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "DFC Home Improvement", "image": "https://www.dfchomeimprovement.com/assets/img/kitchen-thomas-jefferson.jpg", "url": "https://www.dfchomeimprovement.com/", "telephone": "+17035968375", "priceRange": "$$$", "slogan": "Your home should feel like a vacation.", "description": "Class A licensed design-build general contractor for custom homes, new construction, additions and whole-home renovations across Northern Virginia, Richmond and Washington DC.", "address": {"@type": "PostalAddress", "streetAddress": "3060 Williams Drive Suite 300", "addressLocality": "Fairfax", "addressRegion": "VA", "postalCode": "22031", "addressCountry": "US"}, "sameAs": ["https://www.instagram.com/dfchomeimprovement/", "https://www.facebook.com/DFCHome"], "areaServed": ["Northern Virginia", "Fairfax", "Fairfax Station", "Vienna", "Oakton", "McLean", "Arlington", "Alexandria", "Falls Church", "Annandale", "Burke", "Springfield", "Centreville", "Chantilly", "Herndon", "Reston", "Washington DC", "Fredericksburg", "Stafford", "Richmond"], "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": "63"}}</script>
 <!-- Meta Pixel Code -->
 <script>
@@ -56,8 +56,15 @@ src="https://www.facebook.com/tr?id=1029300153267702&ev=PageView&noscript=1"/></
       <a href="new-construction.html">New Construction</a>
       <a href="renovations.html">Renovations</a>
       <a href="portfolio.html">Portfolio</a>
-      <a href="our-process.html">Our Process</a>
-      <a href="index.html#areas">Service Areas</a>
+      <div class="nav-drop">
+        <button class="nav-drop-btn" type="button" aria-haspopup="true">About <i class="nav-caret" aria-hidden="true"></i></button>
+        <div class="nav-drop-menu nav-drop-menu--list">
+          <a href="about.html">About Us</a>
+          <a href="our-process.html">Our Process</a>
+          <a href="index.html#areas">Service Areas</a>
+          <a href="blog/">Blog</a>
+        </div>
+      </div>
       <div class="nav-drop">
         <button class="nav-drop-btn" type="button" aria-haspopup="true">Tools <i class="nav-caret" aria-hidden="true"></i></button>
         <div class="nav-drop-menu nav-drop-menu--feature">
@@ -76,15 +83,16 @@ src="https://www.facebook.com/tr?id=1029300153267702&ev=PageView&noscript=1"/></
           </a>
         </div>
       </div>
-      <a href="blog/">Blog</a>
       <a href="contact.html">Contact</a>
   </nav>
+  <button class="ai-nav-btn" type="button" data-ai-open aria-label="Ask our AI a question about your project"><span class="ai-nav-ic" aria-hidden="true"></span><span class="ai-nav-lbl"><span class="lbl-long">Click here to ask anything.</span><span class="lbl-short">Ask anything</span></span></button>
   <div class="header-right">
     <a class="header-phone" href="tel:+17035968375">(703) 596-8375</a>
+    <span class="header-fin"><a href="https://express-fin.com/application-form/?recordId=001UR00000uUkhtYAC" target="_blank" rel="noopener" aria-describedby="finTip">Financing Available</a><span class="header-fin-tip" id="finTip" role="tooltip"><strong>Soft credit check</strong>It will not affect your credit score.</span></span>
     <a class="btn header-cta" href="https://clienthub.getjobber.com/client_hubs/2fd5e64e-6cab-4257-bd4e-f0e85b523082/public/work_request/new" target="_blank" rel="noopener">Free Consultation</a>
+    <button class="ai-quick" type="button" data-ai-open aria-label="Ask our AI a question about your project"><span class="ai-nav-ic" aria-hidden="true"></span></button>
     <a class="header-quick" href="tel:+17035968375" aria-label="Call (703) 596-8375"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a>
     <a class="header-quick" href="sms:+17035968375" aria-label="Text (703) 596-8375"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.8L3 20.5l1.4-4.6A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg><span>Text</span></a>
-    <a class="header-portal" href="/employee/" rel="nofollow" title="Employee portal" aria-label="Open employee portal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3.2"/><path d="M6.3 18.5c1.3-2.2 3.3-3.4 5.7-3.4s4.4 1.2 5.7 3.4"/></svg></a>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
@@ -96,10 +104,11 @@ src="https://www.facebook.com/tr?id=1029300153267702&ev=PageView&noscript=1"/></
         <a href="new-construction.html">New Construction</a>
         <a href="renovations.html">Renovations</a>
         <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About Us</a>
         <a href="our-process.html">Our Process</a>
         <a href="index.html#areas">Service Areas</a>
-        <a href="ai-kitchen-inspiration.html">AI Kitchen Inspiration</a>
         <a href="blog/">Blog</a>
+        <a href="ai-kitchen-inspiration.html">AI Kitchen Inspiration</a>
         <a href="contact.html">Contact</a>
   </nav>
   <div class="m-foot">
@@ -214,20 +223,37 @@ src="https://www.facebook.com/tr?id=1029300153267702&ev=PageView&noscript=1"/></
         </a></div></div>
     </div>
   </section>
-  <script src="assets/js/google.js?v=20261120b" defer></script>
+  <script src="assets/js/google.js?v=20261205h" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var w = document.querySelector('.who-video'); if (!w) return;
+      var v = w.querySelector('video'), b = w.querySelector('.vid-play');
+      b.addEventListener('click', function () {
+        w.classList.add('playing'); v.controls = true; v.play();
+        if (window.dfcTrack) window.dfcTrack('video_play', { video_title: 'How we work', link_location: 'who_we_are' }, 'VideoPlay');
+      });
+    });
+  </script>
 
-  <!-- WHO WE ARE (sage) -->
+  <!-- WHO WE ARE (sage): title across the top, then the "How we work" video (about 60%) with the text beside it -->
   <section class="section bg-sage who">
-    <div class="wrap">
-      <div class="split split--center">
-        <div class="reveal">
-          <p class="eyebrow">Who we are</p>
-          <h2>A more deliberate way to build, remodel and invest in your home.</h2>
+    <div class="wrap who-wrap">
+      <div class="who-head reveal">
+        <p class="eyebrow">Who we are</p>
+        <h2>A more deliberate way to build, remodel and invest in your home.</h2>
+      </div>
+      <div class="who-grid">
+        <div class="who-video reveal">
+          <video preload="none" playsinline poster="assets/video/dfc-how-we-work-poster-v3.jpg?v=20261205h" aria-label="How DFC Home Improvement works, a 70 second video">
+            <source src="assets/video/dfc-how-we-work.mp4?v=20261205h" type="video/mp4">
+          </video>
+          <span class="vid-tag" aria-hidden="true">How we work</span>
+          <button class="vid-play" type="button" aria-label="Play the video: how we work"></button>
         </div>
         <div class="body reveal d1">
-          <p>DFC Home Improvement is a Class A licensed general contractor and design-build specialist serving homeowners across Northern Virginia, including Fairfax, Arlington, Alexandria, Falls Church, Vienna and McLean, as well as Washington DC and the Richmond area. We handle kitchen and bathroom remodeling, whole-home renovations, additions and custom construction with one team coordinating the project from planning through final walkthrough.</p>
-          <p>From 3D design and permitting to materials, construction and project management, the process stays with one accountable team so homeowners are not left coordinating multiple companies.</p>
-          <p style="margin-top:1.6em"><a class="link-arrow" href="renovations.html">Explore what we do <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+          <p>We are Brian Stone and the team at DFC Home Improvement, a Class A licensed design-build firm serving homeowners across Northern Virginia, including Fairfax, Arlington, Alexandria, Falls Church, Vienna and McLean, as well as Washington DC and the Richmond area. When you invite us into your home, we treat it with the care and respect we would want for our own.</p>
+          <p>One team takes your project from the first conversation through 3D design and planning, permits, construction and the final walkthrough. You have one team to call, and we coordinate every designer, trade and inspection for you. <a class="who-more" href="about.html">Get to know us</a></p>
+          <div class="who-ctas"><a class="btn btn--sage" href="ai-kitchen-inspiration.html">Preview your kitchen with AI</a><a class="btn" href="contact.html">Contact us</a></div>
         </div>
       </div>
     </div>
@@ -317,7 +343,7 @@ src="https://www.facebook.com/tr?id=1029300153267702&ev=PageView&noscript=1"/></
         <p>Spread the cost of your project into simple monthly payments through our financing partner, Express Financing Solutions, so you can start the remodel you want now.</p>
       </div>
       <div class="fin-action">
-        <a class="btn btn--sage" href="https://express-fin.com/application-form?recordId=001UR00000uUkhtYAC" target="_blank" rel="noopener">Check your financing options <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--sage" href="https://express-fin.com/application-form/?recordId=001UR00000uUkhtYAC" target="_blank" rel="noopener">Check your financing options <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <span class="fin-note">Opens our financing partner's application in a new tab.</span>
       </div>
     </div>
@@ -379,43 +405,79 @@ src="https://www.facebook.com/tr?id=1029300153267702&ev=PageView&noscript=1"/></
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section wrap" id="faq">
-    <div class="head-row simple reveal" style="display:block;max-width:60ch;margin-bottom:clamp(34px,4vw,56px)">
-      <p class="eyebrow">FAQs</p><h2>Home remodeling questions, answered.</h2>
-    </div>
-    <div class="faq reveal" style="margin-inline:0">
+  <!-- FAQ: question cards beside an intro, a project photo and a contact card -->
+  <section class="section faq-sec" id="faq">
+    <div class="wrap faq-layout">
+      <aside class="faq-side reveal">
+        <p class="eyebrow">FAQs</p>
+        <h2>Your <span class="nowrap">design-build</span> questions, <span class="accent">answered.</span></h2>
+        <p class="faq-intro">Straight answers about how we work, from the first conversation to the final walkthrough.</p>
+        <div class="faq-photo"><img src="assets/img/kitchen-north-ave.jpg" alt="Finished white kitchen with a marble island by DFC Home Improvement" loading="lazy"></div>
+        <div class="faq-call">
+          <p class="fc-eyebrow">Still have a question?</p>
+          <a class="fc-phone" href="tel:+17035968375">(703) 596-8375</a>
+          <p>Call or text us, or request a free consultation and we will walk you through it.</p>
+          <div class="fc-links"><a href="sms:+17035968375">Text us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a href="contact.html">Free consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </aside>
+      <div class="faq faq--cards reveal d1">
+        <form class="faq-ask" data-ai-dock autocomplete="off">
+          <span class="ai-nav-ic" aria-hidden="true"></span>
+          <input type="text" maxlength="500" placeholder="Ask your own question&hellip;" aria-label="Ask your own question">
+          <button type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        </form>
         <details open>
-          <summary>What areas does DFC Home Improvement serve?</summary>
-          <div class="faq-a"><p>DFC Home Improvement serves homeowners throughout Northern Virginia, including Fairfax, Vienna, McLean, Reston, Arlington, Alexandria, Falls Church and surrounding communities. We also take projects in Washington DC, Fredericksburg, Stafford and the Richmond area.</p></div>
+          <summary>What does design-build mean, and why does it matter?</summary>
+          <div class="faq-a"><p>It means one team designs and builds your project. At DFC, the same people take you from the first conversation through 3D design and planning, permits, construction and the final walkthrough. You have one point of contact who knows every detail of your home and your plans, and we coordinate the designers, trades and inspections for you, so your project moves forward smoothly.</p></div>
         </details>
         <details>
-          <summary>What types of home remodeling projects do you handle?</summary>
-          <div class="faq-a"><p>We handle kitchen remodeling, bathroom remodeling, whole-home renovations, home additions, basement finishing, decks and outdoor living projects, as well as custom homes and new construction. Our team can also coordinate plumbing, electrical, HVAC and other work required for the project.</p></div>
+          <summary>Who will I be working with?</summary>
+          <div class="faq-a"><p>You work with Brian Stone and the DFC team from the first conversation. The people who plan your project are the people who see it through, so you always know who to call, and your questions are answered by someone who knows your home.</p></div>
         </details>
         <details>
-          <summary>Do you handle both the design and construction?</summary>
-          <div class="faq-a"><p>Yes. DFC Home Improvement is a design-build general contractor, which means one team can coordinate planning, design, permits, materials, construction and project management from the initial concept through the final walkthrough.</p></div>
+          <summary>Can I see my project before construction starts?</summary>
+          <div class="faq-a"><p>Yes. We design your project in photoreal 3D, so you can see the finished space, compare layouts and finishes, and make changes while they are still easy to make. It is a big part of how we make sure the finished room is exactly what you pictured.</p></div>
         </details>
         <details>
-          <summary>Can I see what my renovation will look like before construction starts?</summary>
-          <div class="faq-a"><p>Yes. DFC Home Improvement uses photoreal 3D design and detailed material planning to help homeowners understand the proposed layout, finishes and overall direction of the project before construction begins.</p></div>
+          <summary>How do you price a project? Will there be surprises?</summary>
+          <div class="faq-a"><p>We believe in honest pricing and clear communication. Once we understand your goals, we walk you through a detailed, transparent estimate. If a decision would change the cost or the timeline along the way, we explain it to you first, so the choice is always yours.</p></div>
         </details>
         <details>
-          <summary>Do you build home additions in Northern Virginia?</summary>
-          <div class="faq-a"><p>Yes. We design and build home additions throughout Northern Virginia, including the Fairfax area. Our team can coordinate the design, permits, materials, construction and trades needed to add functional living space to an existing home.</p></div>
+          <summary>Do you take care of permits and inspections?</summary>
+          <div class="faq-a"><p>Yes. We handle the permits and inspections as part of your project, along with the materials, scheduling and trades, so you can focus on your family while we take care of the details.</p></div>
         </details>
         <details>
-          <summary>Does DFC Home Improvement build custom homes?</summary>
-          <div class="faq-a"><p>Yes. DFC Home Improvement provides custom home and new construction services, with one team coordinating the project from early planning and design through permits, construction and final completion.</p></div>
+          <summary>What kinds of projects do you take on?</summary>
+          <div class="faq-a"><p>Inside the home, we remodel kitchens, bathrooms, basements and attics and take on whole-home renovations. We also build home additions, custom homes and new construction, along with roofing, siding, decks and patios, garages and foundations. We handle the systems behind the walls too, including plumbing, electrical and HVAC, so everything behind the walls gets the same care as the finishes you see.</p></div>
         </details>
         <details>
-          <summary>Is DFC Home Improvement licensed and insured?</summary>
-          <div class="faq-a"><p>Yes. DFC Home Improvement is a Class A licensed contractor in Virginia and is licensed in Washington DC. The company is bonded and insured and is also a BBB Accredited Business with an A+ rating.</p></div>
+          <summary>How will we stay in touch while the work is underway?</summary>
+          <div class="faq-a"><p>Clear communication is one of our promises. You will know what is happening in your home, what comes next and who to call with a question. We keep a clean job site and treat your home and your family with respect from the first day to the last.</p></div>
         </details>
+        <details>
+          <summary>What happens when the project is finished?</summary>
+          <div class="faq-a"><p>We walk through the finished project together, complete every punch-list item and leave your home clean. Our work is backed by a one-year workmanship warranty, and we are here for you after the project is complete.</p></div>
+        </details>
+        <details>
+          <summary>What areas do you serve?</summary>
+          <div class="faq-a"><p>We serve homeowners throughout Northern Virginia, including Fairfax, Vienna, McLean, Reston, Arlington, Alexandria and Falls Church, and we take on projects in Washington DC, Fredericksburg, Stafford and the Richmond area.</p></div>
+        </details>
+        <details>
+          <summary>Are you licensed and insured?</summary>
+          <div class="faq-a"><p>Yes. DFC Home Improvement is a Class A licensed contractor in Virginia and is licensed in Washington DC. We are bonded and insured, and we are a BBB Accredited Business with an A+ rating.</p></div>
+        </details>
+        <details>
+          <summary>Do you offer financing?</summary>
+          <div class="faq-a"><p>Yes. Through our financing partner, Express Financing Solutions, you can spread the cost of your project into monthly payments. Checking your options is a soft credit check, so it will not affect your credit score.</p></div>
+        </details>
+        <details>
+          <summary>How do we get started?</summary>
+          <div class="faq-a"><p>Request a free consultation online or call us at (703) 596-8375. We will talk through your project, then set up a visit to your home to see the space and talk about your goals. The consultation is free, with no obligation.</p></div>
+        </details>
+      </div>
     </div>
   </section>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What areas does DFC Home Improvement serve?", "acceptedAnswer": {"@type": "Answer", "text": "DFC Home Improvement serves homeowners throughout Northern Virginia, including Fairfax, Vienna, McLean, Reston, Arlington, Alexandria, Falls Church and surrounding communities. We also take projects in Washington DC, Fredericksburg, Stafford and the Richmond area."}}, {"@type": "Question", "name": "What types of home remodeling projects do you handle?", "acceptedAnswer": {"@type": "Answer", "text": "We handle kitchen remodeling, bathroom remodeling, whole-home renovations, home additions, basement finishing, decks and outdoor living projects, as well as custom homes and new construction. Our team can also coordinate plumbing, electrical, HVAC and other work required for the project."}}, {"@type": "Question", "name": "Do you handle both the design and construction?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. DFC Home Improvement is a design-build general contractor, which means one team can coordinate planning, design, permits, materials, construction and project management from the initial concept through the final walkthrough."}}, {"@type": "Question", "name": "Can I see what my renovation will look like before construction starts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. DFC Home Improvement uses photoreal 3D design and detailed material planning to help homeowners understand the proposed layout, finishes and overall direction of the project before construction begins."}}, {"@type": "Question", "name": "Do you build home additions in Northern Virginia?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We design and build home additions throughout Northern Virginia, including the Fairfax area. Our team can coordinate the design, permits, materials, construction and trades needed to add functional living space to an existing home."}}, {"@type": "Question", "name": "Does DFC Home Improvement build custom homes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. DFC Home Improvement provides custom home and new construction services, with one team coordinating the project from early planning and design through permits, construction and final completion."}}, {"@type": "Question", "name": "Is DFC Home Improvement licensed and insured?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. DFC Home Improvement is a Class A licensed contractor in Virginia and is licensed in Washington DC. The company is bonded and insured and is also a BBB Accredited Business with an A+ rating."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does design-build mean, and why does it matter?", "acceptedAnswer": {"@type": "Answer", "text": "It means one team designs and builds your project. At DFC, the same people take you from the first conversation through 3D design and planning, permits, construction and the final walkthrough. You have one point of contact who knows every detail of your home and your plans, and we coordinate the designers, trades and inspections for you, so your project moves forward smoothly."}}, {"@type": "Question", "name": "Who will I be working with?", "acceptedAnswer": {"@type": "Answer", "text": "You work with Brian Stone and the DFC team from the first conversation. The people who plan your project are the people who see it through, so you always know who to call, and your questions are answered by someone who knows your home."}}, {"@type": "Question", "name": "Can I see my project before construction starts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We design your project in photoreal 3D, so you can see the finished space, compare layouts and finishes, and make changes while they are still easy to make. It is a big part of how we make sure the finished room is exactly what you pictured."}}, {"@type": "Question", "name": "How do you price a project? Will there be surprises?", "acceptedAnswer": {"@type": "Answer", "text": "We believe in honest pricing and clear communication. Once we understand your goals, we walk you through a detailed, transparent estimate. If a decision would change the cost or the timeline along the way, we explain it to you first, so the choice is always yours."}}, {"@type": "Question", "name": "Do you take care of permits and inspections?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We handle the permits and inspections as part of your project, along with the materials, scheduling and trades, so you can focus on your family while we take care of the details."}}, {"@type": "Question", "name": "What kinds of projects do you take on?", "acceptedAnswer": {"@type": "Answer", "text": "Inside the home, we remodel kitchens, bathrooms, basements and attics and take on whole-home renovations. We also build home additions, custom homes and new construction, along with roofing, siding, decks and patios, garages and foundations. We handle the systems behind the walls too, including plumbing, electrical and HVAC, so everything behind the walls gets the same care as the finishes you see."}}, {"@type": "Question", "name": "How will we stay in touch while the work is underway?", "acceptedAnswer": {"@type": "Answer", "text": "Clear communication is one of our promises. You will know what is happening in your home, what comes next and who to call with a question. We keep a clean job site and treat your home and your family with respect from the first day to the last."}}, {"@type": "Question", "name": "What happens when the project is finished?", "acceptedAnswer": {"@type": "Answer", "text": "We walk through the finished project together, complete every punch-list item and leave your home clean. Our work is backed by a one-year workmanship warranty, and we are here for you after the project is complete."}}, {"@type": "Question", "name": "What areas do you serve?", "acceptedAnswer": {"@type": "Answer", "text": "We serve homeowners throughout Northern Virginia, including Fairfax, Vienna, McLean, Reston, Arlington, Alexandria and Falls Church, and we take on projects in Washington DC, Fredericksburg, Stafford and the Richmond area."}}, {"@type": "Question", "name": "Are you licensed and insured?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. DFC Home Improvement is a Class A licensed contractor in Virginia and is licensed in Washington DC. We are bonded and insured, and we are a BBB Accredited Business with an A+ rating."}}, {"@type": "Question", "name": "Do you offer financing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Through our financing partner, Express Financing Solutions, you can spread the cost of your project into monthly payments. Checking your options is a soft credit check, so it will not affect your credit score."}}, {"@type": "Question", "name": "How do we get started?", "acceptedAnswer": {"@type": "Answer", "text": "Request a free consultation online or call us at (703) 596-8375. We will talk through your project, then set up a visit to your home to see the space and talk about your goals. The consultation is free, with no obligation."}}]}</script>
 
   <section class="section cta-band">
     <div class="wrap reveal">
@@ -447,6 +509,7 @@ src="https://www.facebook.com/tr?id=1029300153267702&ev=PageView&noscript=1"/></
         <a href="new-construction.html">New Construction</a>
         <a href="renovations.html">Renovations</a>
         <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About Us</a>
         <a href="our-process.html">Our Process</a>
         <a href="blog/">Blog</a>
         <a href="contact.html">Contact</a>
@@ -470,12 +533,13 @@ src="https://www.facebook.com/tr?id=1029300153267702&ev=PageView&noscript=1"/></
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 DFC Home Improvement. Class A Licensed &amp; Insured. · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></span>
+      <span>© 2026 DFC Home Improvement. Class A Licensed &amp; Insured. · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a> &middot; <a href="/employee/" rel="nofollow">Employee Portal</a></span>
       <span class="fb-right"><a href="index.html#areas">Northern Virginia · Fairfax · Arlington · Alexandria · Falls Church · Vienna · McLean · Richmond · Washington DC</a></span>
     </div>
   </div>
 </footer>
-<script src="assets/js/track.js?v=20261120b" defer></script>
-<script src="assets/js/script.js?v=20261120b" defer></script>
+<script src="assets/js/track.js?v=20261205h" defer></script>
+<script src="assets/js/script.js?v=20261205h" defer></script>
+<script src="assets/js/ai-search.js?v=20261205h" defer></script>
 </body>
 </html>
