@@ -375,7 +375,7 @@ footer a:hover{color:#fff}
   ];
   D.sort(function(a,b){return a[0]<b[0]?-1:1});
   var ST = {video:['ready','Ready to watch'], ready:['ready','Ready: sample sent'], prod:['','In production'], review:['','Topic for review'], needs:['needs',"Needs Brian's recording"]};
-  var VID = {'2026-12-15':'dec15','2026-12-16':'dec16','2026-12-17':'dec17-v2','2026-12-18':'dec18','2026-12-19':'dec19','2026-12-20':'dec20','2026-12-21':'dec21','2026-12-22':'dec22','2026-12-23':'dec23','2026-12-24':'dec24','2026-12-25':'dec25','2026-12-26':'dec26','2026-12-27':'dec27','2026-12-28':'dec28','2026-12-29':'dec29','2026-12-30':'dec30','2026-12-31':'dec31'};
+  var VID = {'2026-12-15':'dec15','2026-12-16':'dec16-cta','2026-12-17':'dec17-cta','2026-12-18':'dec18','2026-12-19':'dec19-cta','2026-12-20':'dec20-cta','2026-12-21':'dec21-cta','2026-12-22':'dec22-cta','2026-12-23':'dec23-cta','2026-12-24':'dec24','2026-12-25':'dec25-cta','2026-12-26':'dec26','2026-12-27':'dec27-cta','2026-12-28':'dec28-cta','2026-12-29':'dec29-cta','2026-12-30':'dec30-cta','2026-12-31':'dec31-cta'};
   var VDIR = 'assets/social-calendar/video/';
   var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -425,7 +425,7 @@ footer a:hover{color:#fff}
   }
   var dec = D.filter(function(r){return r[0]<'2027'}), jan = D.filter(function(r){return r[0]>'2027'});
   document.getElementById('rounds').innerHTML =
-      '<div class="round"><div class="round-head rv"><h2>Round 1: December 15 to 31</h2><p>All 17 are ready to watch, and in your <a href="https://drive.google.com/drive/folders/1dM282rFg3s_HDILn9Lb7VEagDMqDqt5W" target="_blank" rel="noopener">Drive folder</a>, ready to post.</p></div><div class="cards">'+dec.map(card).join('')+'</div></div>'
+      '<div class="round"><div class="round-head rv"><h2>Round 1: December 15 to 31</h2><p>All 17 are ready to watch, and in your <a href="https://drive.google.com/drive/folders/1dM282rFg3s_HDILn9Lb7VEagDMqDqt5W" target="_blank" rel="noopener">Drive folder</a>, ready to post with their <a href="https://docs.google.com/document/d/1sTdGpyrEBG7zsyzpoF1PKhWZCIx3KQHIE-AMN5CxgBg/edit" target="_blank" rel="noopener">captions and hashtags</a>.</p></div><div class="cards">'+dec.map(card).join('')+'</div></div>'
     + '<div class="round"><div class="round-head rv"><h2>Round 2: January 1 to 13</h2><p>Topics for your review. Production starts after your notes.</p></div><div class="cards">'+jan.map(card).join('')+'</div></div>';
 
   // video popup
