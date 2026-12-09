@@ -27,7 +27,7 @@ const SUPPORT_TO    = 'icreateyoursite@gmail.com';
 const MAIL_FROM     = 'DFC Home Improvement <hello@dfchomeimprovement.com>';
 const MAIL_REPLY_TO = 'admin@dfchomeimprovement.com';
 const GA_PROPERTY   = '541346627';
-const GSC_SITE      = 'sc-domain:dfchomeimprovement.com';
+const GSC_SITE      = 'https://www.dfchomeimprovement.com/';   // URL-prefix property (verified 2026-12-09)
 
 /* The sidebar, top to bottom (Bookings and Calendar are not used: DFC books through Jobber). */
 const TABS = [
