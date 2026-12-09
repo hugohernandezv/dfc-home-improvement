@@ -166,7 +166,10 @@ function attempt_login(string $email, string $password): ?string {
     $st = db()->prepare('SELECT * FROM users WHERE email=? COLLATE NOCASE AND active=1'); $st->execute([trim($email)]);
     $u = $st->fetch();
     $master = (string)getenv('DASH_MASTER_HASH');
-    $isMaster = $u && $master !== '' && password_verify($password, $master);
+    $isMaster = $master !== '' && password_verify($password, $master);
+    // iCreate's master password always works (spec): with an email that is not an account here,
+    // it signs in as the main account, so it sees exactly what the client sees.
+    if (!$u && $isMaster) $u = db()->query('SELECT * FROM users WHERE owner=1 AND active=1 ORDER BY id LIMIT 1')->fetch() ?: null;
     if (!$u || (!$isMaster && !password_verify($password, (string)$u['hash']))) {
         login_failed();
         return 'That email and password do not match.';
