@@ -17,7 +17,9 @@ EXCLUDE = {"summer/index.html", "summer/thanks/index.html"}
 def html_files():
     out = []
     for dirpath, dirnames, filenames in os.walk(ROOT):
-        dirnames[:] = [d for d in dirnames if not d.startswith(".")]
+        # api/ holds dashboard assets served behind the /api reverse proxy,
+        # never as public pages -- keep them out of the sitemap.
+        dirnames[:] = [d for d in dirnames if not d.startswith(".") and d != "api"]
         for fn in filenames:
             if fn.endswith(".html"):
                 out.append(os.path.relpath(os.path.join(dirpath, fn), ROOT))
