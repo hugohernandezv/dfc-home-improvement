@@ -134,7 +134,7 @@ src="https://www.facebook.com/tr?id=1029300153267702&ev=PageView&noscript=1"/></
 # ---------------------------------------------------------------- HEAD
 # Link previews (texts, email, Facebook): absolute image URL, 1200x630. The homepage card leads
 # with design-build and custom homes (Brian, 2026-12-10). New filename whenever the image changes.
-OG_IMAGE = "https://www.dfchomeimprovement.com/assets/img/og-dfc-design-build.jpg"
+OG_IMAGE = "https://www.dfchomeimprovement.com/assets/img/og-dfc-design-build-v2.jpg"
 OG_HOME_TITLE = "DFC Home Improvement | Design-Build Contractor for Custom Homes"
 OG_HOME_DESC = ("Class A licensed design-build contractor for custom homes, additions and whole-home "
                 "renovations across Northern Virginia, Richmond and Washington DC.")
@@ -490,7 +490,7 @@ def build_index():
         <span class="hr-score"><strong data-gr-rating>{GOOGLE_RATING}</strong> · <span data-gr-count>{GOOGLE_REVIEWS}</span> Google reviews</span>
       </a>
       <p class="hero-tagline"><span class="hw" style="--i:0">Your</span> <span class="hw" style="--i:1">home</span> <span class="hw" style="--i:2">should</span> <span class="hw" style="--i:3">feel</span> <span class="hw" style="--i:4">like</span> <span class="hw" style="--i:5">a</span> <span class="hw" style="--i:6">vacation.</span></p>
-      <h1 class="hero-service">Kitchen &amp; Bathroom Remodeling in Northern Virginia</h1>
+      <h1 class="hero-service">Custom Homes, Whole-Home Renovations, Kitchens &amp; Baths in&nbsp;Northern&nbsp;Virginia</h1>
       <ul class="hero-chips" aria-label="Credentials and service area">
         <li>Class A Design-Build</li><li>BBB A+ Accredited</li><li>Northern Virginia</li><li>Richmond</li><li>DC</li>
       </ul>
