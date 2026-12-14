@@ -120,17 +120,6 @@ function view_analytics(array $u): string {
 }
 
 /* ---------------------------------------------------------------- Reports */
-function report_recipients(): array {
-    $list = [];
-    foreach (db()->query('SELECT * FROM users WHERE active=1 ORDER BY owner DESC, id')->fetchAll() as $usr) {
-        $tabs = $usr['owner'] ? array_keys(TABS) : (array)json_decode($usr['tabs'], true);
-        if (in_array('analytics', $tabs, true)) $list[strtolower($usr['email'])] = ['email' => $usr['email'], 'team' => true, 'sub' => $usr['owner'] ? 'Main contact' : 'Can open Analytics. Change this in Team.'];
-    }
-    foreach (db()->query('SELECT * FROM report_recipients ORDER BY id')->fetchAll() as $r) {
-        if (!isset($list[strtolower($r['email'])])) $list[strtolower($r['email'])] = ['email' => $r['email'], 'team' => false, 'sub' => 'Added ' . date('j F', strtotime($r['added_at']))];
-    }
-    return array_values($list);
-}
 
 function view_reports(array $u): string {
     $reps = db()->query('SELECT * FROM reports ORDER BY month DESC LIMIT 12')->fetchAll();

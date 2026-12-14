@@ -269,6 +269,21 @@ function send_mail(string $to, string $subject, string $html, array $opt = []): 
     return ['status' => 'failed', 'id' => null, 'error' => (string)($data['message'] ?? ('HTTP ' . $code))];
 }
 
+/* Who gets the monthly report: the Reports tab's list. Team members who can open Analytics are on it automatically
+   (changed in Team), plus the addresses added on the Reports tab. Here, not in views.php, because report/send.php
+   reads the same list from the command line. */
+function report_recipients(): array {
+    $list = [];
+    foreach (db()->query('SELECT * FROM users WHERE active=1 ORDER BY owner DESC, id')->fetchAll() as $usr) {
+        $tabs = $usr['owner'] ? array_keys(TABS) : (array)json_decode($usr['tabs'], true);
+        if (in_array('analytics', $tabs, true)) $list[strtolower($usr['email'])] = ['email' => $usr['email'], 'team' => true, 'sub' => $usr['owner'] ? 'Main contact' : 'Can open Analytics. Change this in Team.'];
+    }
+    foreach (db()->query('SELECT * FROM report_recipients ORDER BY id')->fetchAll() as $r) {
+        if (!isset($list[strtolower($r['email'])])) $list[strtolower($r['email'])] = ['email' => $r['email'], 'team' => false, 'sub' => 'Added ' . date('j F', strtotime($r['added_at']))];
+    }
+    return array_values($list);
+}
+
 /* The review request email, from the same template the Reviews tab previews. DFC's gated flow (Hugo, 2026-12-14):
    4 or 5 stars go straight to Google; 1 to 3 stars open dfchomeimprovement.com/review with the rating and first name,
    where the comment box is ready and the comment is emailed privately to admin@. */
