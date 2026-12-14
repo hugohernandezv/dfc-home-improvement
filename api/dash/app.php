@@ -137,7 +137,7 @@ if (str_starts_with($sub, '/api/')) {
             if ($before && empty($in['confirm'])) json_out(['ok' => false, 'confirm' => true, 'error' => 'You already asked ' . $email . ' on ' . fmt_date((string)$before) . '. Send again?']);
             $day = db()->query("SELECT COUNT(*) FROM reviews WHERE created_at >= '" . date('c', strtotime('-1 day')) . "'")->fetchColumn();
             if ((int)$day >= 50) json_out(['ok' => false, 'error' => 'That is a lot of requests for one day. Please try again tomorrow.'], 429);
-            $r = send_mail($email, 'How did we do?', review_email_html($name));
+            $r = send_mail($email, 'How was your experience?', review_email_html($name));
             db()->prepare('INSERT INTO reviews(created_at,name,email,status,provider_id,error,sent_by) VALUES(?,?,?,?,?,?,?)')->execute([now(), $name, $email, $r['status'], $r['id'], $r['error'], $u['id']]);
             json_out(['ok' => $r['status'] !== 'failed', 'status' => $r['status'], 'error' => $r['status'] === 'failed' ? 'The email did not go through. Please try again later.' : null,
                       'msg' => $r['status'] === 'sent' ? 'Sent to ' . $email . '.' : 'Saved. It will be sent as soon as email sending is switched on.']);
