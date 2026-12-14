@@ -22,7 +22,8 @@ const SITE_NAME     = 'DFC Home Improvement';
 const SITE_DOMAIN   = 'dfchomeimprovement.com';
 const SITE_URL      = 'https://www.dfchomeimprovement.com';
 const SITE_PHONE    = '(703) 596-8375';
-const REVIEW_URL    = 'https://search.google.com/local/writereview?placeid=ChIJZ7xnE0YlaoQRIwPSJ2LbNgc';
+const REVIEW_URL    = 'https://g.page/r/CSMD0idi2zYHEBM/review';   // Google review page (4 or 5 stars)
+const FEEDBACK_URL  = 'https://www.dfchomeimprovement.com/review';  // DFC's gated page (1 to 3 stars: private comment to admin@)
 const SUPPORT_TO    = 'icreateyoursite@gmail.com';
 const MAIL_FROM     = 'DFC Home Improvement <hello@dfchomeimprovement.com>';
 const MAIL_REPLY_TO = 'admin@dfchomeimprovement.com';
@@ -268,11 +269,18 @@ function send_mail(string $to, string $subject, string $html, array $opt = []): 
     return ['status' => 'failed', 'id' => null, 'error' => (string)($data['message'] ?? ('HTTP ' . $code))];
 }
 
-/* The review request email, from the same template the Reviews tab previews. */
+/* The review request email, from the same template the Reviews tab previews. DFC's gated flow (Hugo, 2026-12-14):
+   4 or 5 stars go straight to Google; 1 to 3 stars open dfchomeimprovement.com/review with the rating and first name,
+   where the comment box is ready and the comment is emailed privately to admin@. */
 function review_email_html(string $name): string {
     $t = (string)file_get_contents(__DIR__ . '/assets/emails/review.html');
-    $hi = trim($name) !== '' ? 'Hi ' . h(first_name($name)) . ',' : 'Hi there,';
-    return strtr($t, ['{{GREETING}}' => $hi, '{{REVIEW_URL}}' => h(REVIEW_URL)]);
+    $first = trim($name) !== '' ? first_name($name) : '';
+    return strtr($t, [
+        '{{FIRST}}'        => $first !== '' ? h($first) : 'there',
+        '{{NAME_Q}}'       => $first !== '' ? '&amp;name=' . rawurlencode($first) : '',
+        '{{FEEDBACK_URL}}' => h(FEEDBACK_URL),
+        '{{GOOGLE_URL}}'   => h(REVIEW_URL),
+    ]);
 }
 
 /* ---------------------------------------------------------------- counts for the sidebar */
