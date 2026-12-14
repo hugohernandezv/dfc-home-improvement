@@ -103,7 +103,7 @@ function view_messages(array $u): string {
 function view_emails(array $u): string {
     $card = fn($title, $p, $src, $tall = false) => '<div class="ics-card"><div class="ics-card__head"><h3>' . $title . '</h3><p>' . $p . '</p></div><iframe class="ics-mailframe' . ($tall ? ' ics-mailframe--tall' : '') . '" src="' . $src . '" title="' . h($title) . ' preview" loading="lazy"></iframe></div>';
     return head_block('Your emails', 'The messages your website sends on your behalf. These are the real thing, not mock-ups.')
-        . $card('Review request', 'Sent to a customer when you ask them for a Google review.', DASH_BASE . '/preview/review')
+        . $card('Review request', 'Sent to a customer when you ask for a review. 4 or 5 stars opens Google; 1 to 3 sends you a private comment.', DASH_BASE . '/preview/review')
         . $card('Monthly report', 'Emailed to you on the 2nd with last month&rsquo;s website numbers.', DASH_BASE . '/preview/report', true)
         . '<div class="ics-note">Want any of the wording changed? Send us a note on the <a href="' . DASH_BASE . '/support">Support</a> tab and we will update it for you.</div>';
 }
@@ -120,17 +120,6 @@ function view_analytics(array $u): string {
 }
 
 /* ---------------------------------------------------------------- Reports */
-function report_recipients(): array {
-    $list = [];
-    foreach (db()->query('SELECT * FROM users WHERE active=1 ORDER BY owner DESC, id')->fetchAll() as $usr) {
-        $tabs = $usr['owner'] ? array_keys(TABS) : (array)json_decode($usr['tabs'], true);
-        if (in_array('analytics', $tabs, true)) $list[strtolower($usr['email'])] = ['email' => $usr['email'], 'team' => true, 'sub' => $usr['owner'] ? 'Main contact' : 'Can open Analytics. Change this in Team.'];
-    }
-    foreach (db()->query('SELECT * FROM report_recipients ORDER BY id')->fetchAll() as $r) {
-        if (!isset($list[strtolower($r['email'])])) $list[strtolower($r['email'])] = ['email' => $r['email'], 'team' => false, 'sub' => 'Added ' . date('j F', strtotime($r['added_at']))];
-    }
-    return array_values($list);
-}
 
 function view_reports(array $u): string {
     $reps = db()->query('SELECT * FROM reports ORDER BY month DESC LIMIT 12')->fetchAll();
@@ -186,7 +175,7 @@ function view_reviews(array $u): string {
     }
     if ($log === '') $log = '<li><div class="ics-empty"><p>Requests you send will be listed here.</p></div></li>';
     return head_block('Ask a customer for a review', 'Reviews are the single biggest thing that makes new customers choose you. Send a request right after a good job.')
-        . '<div class="ics-grid--2"><div><div class="ics-card"><div class="ics-card__head"><h3>Send a request</h3><p>They get a short, friendly email with a button straight to your Google review page.</p></div>'
+        . '<div class="ics-grid--2"><div><div class="ics-card"><div class="ics-card__head"><h3>Send a request</h3><p>They get a short email and tap a star. 4 or 5 stars opens your Google review page. 1 to 3 stars opens a private comment box, and the comment is emailed to admin@dfchomeimprovement.com.</p></div>'
         . '<form class="ics-form" id="rev-form"><label class="ics-field"><span>Customer name <span class="ics-opt">(optional)</span></span><input class="ics-input" type="text" name="name" placeholder="e.g. Sam" autocomplete="off" maxlength="80"></label>'
         . '<label class="ics-field"><span>Customer email</span><input class="ics-input" type="email" name="email" placeholder="customer@email.com" required autocomplete="off" maxlength="160"></label>'
         . '<button class="ics-btn" type="submit">Send review request</button><p class="ics-msg" id="rev-msg" role="status"></p></form></div>'

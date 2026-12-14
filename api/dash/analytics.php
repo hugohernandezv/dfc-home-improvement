@@ -39,6 +39,10 @@ function analytics_payload(int $days): array {
 
     // ---- traffic
     $t = ga_totals($days);
+    if ($t === null) {   // key is set but Google refuses it (access not granted yet) or is not answering: say so, never blank panels
+        $wait = '<div class="ics-card"><div class="ics-empty">' . icon('chart', 28) . '<h4>Your Google Analytics is being connected</h4><p>Visitors, pages, where people come from and Google search numbers will show here as soon as the connection is finished.</p></div></div>';
+        return ['ok' => true, 'label' => $label, 'val' => $val, 'traffic' => $wait, 'gsc' => ''];
+    }
     $taps = ga_events($days, ['phone_call_click', 'text_click']);
     $pill = function (int $cur, int $prev): string {
         $p = pct_change($cur, $prev); if ($p === null) return '';

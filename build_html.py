@@ -132,6 +132,14 @@ src="https://www.facebook.com/tr?id=1029300153267702&ev=PageView&noscript=1"/></
 <!-- End Meta Pixel Code -->"""
 
 # ---------------------------------------------------------------- HEAD
+# Link previews (texts, email, Facebook): absolute image URL, 1200x630. The homepage card leads
+# with design-build and custom homes (Brian, 2026-12-10). New filename whenever the image changes.
+OG_IMAGE = "https://www.dfchomeimprovement.com/assets/img/og-dfc-design-build-v2.jpg"
+OG_HOME_TITLE = "DFC Home Improvement | Design-Build Contractor for Custom Homes"
+OG_HOME_DESC = ("Class A licensed design-build contractor for custom homes, additions and whole-home "
+                "renovations across Northern Virginia, Richmond and Washington DC.")
+
+
 def head(title, desc, page):
     jsonld = {
         "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness",
@@ -149,6 +157,7 @@ def head(title, desc, page):
         "areaServed": SCHEMA_AREAS,
         "aggregateRating": {"@type": "AggregateRating", "ratingValue": GOOGLE_RATING, "reviewCount": GOOGLE_REVIEWS},
     }
+    og_url = '\n<meta property="og:url" content="https://www.dfchomeimprovement.com/">' if page == "home" else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -158,10 +167,15 @@ def head(title, desc, page):
 <script>document.documentElement.classList.add('js');</script>
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<meta property="og:title" content="{html.escape(title)}">
-<meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:type" content="website">
-<meta property="og:image" content="assets/img/kitchen-thomas-jefferson.jpg">
+<meta property="og:site_name" content="DFC Home Improvement">
+<meta property="og:title" content="{html.escape(OG_HOME_TITLE if page == 'home' else title)}">
+<meta property="og:description" content="{html.escape(OG_HOME_DESC if page == 'home' else desc)}">
+<meta property="og:type" content="website">{og_url}
+<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DFC Home Improvement: custom homes, additions and whole-home renovations">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#313d2c">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/logo/favicon-64.png">
@@ -476,7 +490,7 @@ def build_index():
         <span class="hr-score"><strong data-gr-rating>{GOOGLE_RATING}</strong> · <span data-gr-count>{GOOGLE_REVIEWS}</span> Google reviews</span>
       </a>
       <p class="hero-tagline"><span class="hw" style="--i:0">Your</span> <span class="hw" style="--i:1">home</span> <span class="hw" style="--i:2">should</span> <span class="hw" style="--i:3">feel</span> <span class="hw" style="--i:4">like</span> <span class="hw" style="--i:5">a</span> <span class="hw" style="--i:6">vacation.</span></p>
-      <h1 class="hero-service">Kitchen &amp; Bathroom Remodeling in Northern Virginia</h1>
+      <h1 class="hero-service">Custom Homes, Whole-Home Renovations, Kitchens &amp; Baths in&nbsp;Northern&nbsp;Virginia</h1>
       <ul class="hero-chips" aria-label="Credentials and service area">
         <li>Class A Design-Build</li><li>BBB A+ Accredited</li><li>Northern Virginia</li><li>Richmond</li><li>DC</li>
       </ul>
